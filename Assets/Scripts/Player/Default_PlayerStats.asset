@@ -30,9 +30,9 @@ MonoBehaviour:
   CoyoteTime: 0.15
   JumpBufferingTime: 0.15
   Gravity: -19.614
-  AirAcceleration: 30
+  AirAcceleration: 25
   AirDecceleration: 7
-  AirMaxSpeedMultiplier: 1.1
+  AirMaxSpeedMultiplier: 1
   HeadBonkDownwardsVelocityMultiplier: 0.3
   SlopeAngleLimit: 45
   SlideSpeed: 30

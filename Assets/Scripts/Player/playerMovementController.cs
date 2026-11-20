@@ -433,12 +433,12 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         groundState.walkableSlope =
             groundState.groundAngle < stats.SlopeAngleLimit;
 
-        // If the player is on an edge, we'll preserve the last ground info,
+        // If the player is on an edge, we'll preserve some of the last ground info,
         // to avoid reading nonexistant hills.
         if (OnEdge())
         {
-            groundState = previousGroundState;
-            Debug.Log("edging");
+            groundState.groundAngle = previousGroundState.groundAngle;
+            groundState.walkableSlope = previousGroundState.walkableSlope;
         }
     }
 
@@ -481,7 +481,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             origin,
             Vector3.down * grounderDistance,
             grounderDistance,
-            stats.NotWalkableLayer,
+            ~stats.NotWalkableLayer,
             QueryTriggerInteraction.Ignore
             );
     } 
