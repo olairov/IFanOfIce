@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa6fb50507a93e949b1edc9c1cd11ef5, type: 3}
+  m_Name: Default_PlayerStats
+  m_EditorClassIdentifier: 
+  Speed: 10
+  Acceleration: 80
+  Deceleration: 67
+  StepHeight: 0.6
+  SideSpeedMultiplier: 0.9
+  BackSpeedMultiplier: 0.8
+  RunningSpeed: 20
+  RunningAcceleration: 133
+  RunningDeceleration: 93
+  TiredSpeed: 5
+  TiredAcceleration: 33
+  TiredDeceleration: 47
+  JumpForce: 3
+  TiredJumpForce: 2
+  SlideJumpForce: 3
+  CoyoteTime: 0.15
+  JumpBufferingTime: 0.15
+  Gravity: -19.614
+  AirAcceleration: 30
+  AirDecceleration: 7
+  AirMaxSpeedMultiplier: 1.1
+  HeadBonkDownwardsVelocityMultiplier: 0.3
+  SlopeAngleLimit: 45
+  SlideSpeed: 30
+  SlideMovementSpeed: 7
+  SlideMovementAcceleration: 27
+  SlideMovementDeceleration: 20
+  NotWalkableLayer:
+    serializedVersion: 2
+    m_Bits: 54
+  GrounderDistance: 0.1
+  GroundSnapForce: 4
