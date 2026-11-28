@@ -357,7 +357,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         // Is the slope Walkable?
         groundState.walkableSlope =
             groundState.groundAngle < stats.SlopeAngleLimit;
-        
+        /*
         // If the player is on an edge, we'll preserve the last ground info,
         // to avoid reading nonexistant hills.
         if (OnEdge())
@@ -365,7 +365,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             groundState.groundAngle = previousGroundState.groundAngle;
             groundState.walkableSlope = previousGroundState.walkableSlope;
             groundState.grounded = true;
-        }
+        }*/
     }
 
     /// <summary> Check if the player is grounded but there isn't ground directly
@@ -510,7 +510,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         // Whether the player is accelerating or decelerating.
         bool accelerating = desiredMovementDirection != Vector3.zero;
 
-        Vector3 currentMovementDirection;
+        Vector3 currentMovementDirection = Vector3.zero;
         //If the slope is unwalkable, substract the uphill direction
         // from the movement direction, to prevent the player from going up.
         if (!groundState.walkableSlope && groundState.grounded)
@@ -810,8 +810,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
         // We apply the ground snap force (will be 0 if not grounded).
         Vector3 groundSnapForce = Vector3.zero;
-        if (groundState.grounded)
-            groundSnapForce = Vector3.down * stats.GroundSnapForce;
+        if (groundState.grounded) groundSnapForce = Vector3.down * stats.GroundSnapForce;
 
         finalVelocity += groundSnapForce;
 

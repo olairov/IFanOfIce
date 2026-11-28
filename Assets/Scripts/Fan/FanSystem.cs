@@ -20,11 +20,10 @@ public class FanSystem : MonoBehaviour
     [SerializeField] private float slopeForceMultiplier;
     [SerializeField] private float forceMultiplierWhenSlowSpeed = 1;
     [SerializeField] private float slowSpeedHelperMaxSpeed = 2;
-    [SerializeField] private LayerMask ignoredMasks;
+    [SerializeField] private LayerMask mobableMask;
 
     private Transform iceTransform;
     private Rigidbody iceRb;
-    private IceBlock iceScript;
 
     private InputSystem_Actions input;
 
@@ -88,7 +87,7 @@ public class FanSystem : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (fanState != FanState.Disabled) DetectIce();
+        if (fanState != FanState.Disabled) DetectObjects();
     }
 
     void ToggleFan(FanState state)
@@ -120,49 +119,66 @@ public class FanSystem : MonoBehaviour
         if (fanAnimator != null) fanAnimator.SetBool("enabled", fanState != FanState.Disabled);
     }
 
-    void DetectIce()
+    void DetectObjects()
     {
         Vector3 direction = transform.forward;
         bool objectDetected = Physics.SphereCast(transform.position, detectionRadius, direction * detectionLength,
-            out RaycastHit hit, detectionLength, ~ignoredMasks);
+            out RaycastHit hit, detectionLength, mobableMask);
 
         Transform detectedTransform = null;
         Rigidbody detectedRb = null;
         float objHeight = 0;
         if (objectDetected)
         {
-            detectedTransform = hit.transform;
-            detectedRb = hit.rigidbody;
             // Getting the total size magnitude of the object
-            objHeight = (new Vector3(
-                hit.collider.bounds.size.x * detectedTransform.localScale.x,
-                hit.collider.bounds.size.y * detectedTransform.localScale.y,
-                hit.collider.bounds.size.z * detectedTransform.localScale.z)
+            objHeight = new Vector3(
+                hit.collider.bounds.size.x * hit.transform.localScale.x,
+                hit.collider.bounds.size.y * hit.transform.localScale.y,
+                hit.collider.bounds.size.z * hit.transform.localScale.z
                 ).magnitude;
+
+            if (hit.transform.CompareTag("IceBlock") &&
+                iceTransform && iceRb)
+            {
+                detectedTransform = iceTransform;
+                detectedRb = iceRb;
+            }
+            else
+            {
+                detectedTransform = hit.transform;
+                detectedRb = hit.rigidbody;
+            }
         }
 
         // The raycast may be starting inside the ice cube, so it might not be detected.
         // This way we ensure the center of the fan is also checked.
         if (!objectDetected)
         {
-            foreach (Collider col in Physics.OverlapSphere(transform.position, 0.1f))
+            foreach (Collider col in Physics.OverlapSphere(transform.position, detectionRadius, mobableMask))
             {
-                if (col.transform == iceTransform)
+                objectDetected = true;
+                objHeight = new Vector3(
+                    col.bounds.size.x * col.transform.localScale.x,
+                    col.bounds.size.y * col.transform.localScale.y,
+                    col.bounds.size.z * col.transform.localScale.z
+                    ).magnitude;
+
+                if (col.CompareTag("IceBlock") &&
+                iceTransform && iceRb)
                 {
-                    objectDetected = true;
-                    detectedTransform = col.transform;
-                    objHeight = (new Vector3(
-                        col.bounds.size.x * detectedTransform.localScale.x,
-                        col.bounds.size.y * detectedTransform.localScale.y,
-                        col.bounds.size.z * detectedTransform.localScale.z)
-                        ).magnitude;
+                    detectedTransform = iceTransform;
+                    detectedRb = iceRb;
                     break;
                 }
+
+                detectedTransform = col.transform;
+                if (col.TryGetComponent<Rigidbody>(out Rigidbody rb))
+                    detectedRb = rb;
+                break;
             }
         }
-        Debug.Log(objHeight);
 
-        // Stopped detecting the ice
+        // Just stopped detecting the ice
         if ((!objectDetected || !detectedTransform.CompareTag("IceBlock")) && detectingIce)
         {
             StopCoolingIce?.Invoke();
@@ -175,18 +191,17 @@ public class FanSystem : MonoBehaviour
         // The detected object is the ice
         if (detectedTransform.CompareTag("IceBlock"))
         {
-            // Started detecting the ice
+            // Just started detecting the ice
             if (!detectingIce)
             {
                 StartCoolingIce?.Invoke();
+                Debug.Log("Ice");
                 detectingIce = true;
 
                 if (!iceTransform)
                     iceTransform = detectedTransform;
                 if (!iceRb && detectedTransform.transform.TryGetComponent<Rigidbody>(out Rigidbody rb))
                     iceRb = rb;
-                if (!iceScript && detectedTransform.transform.TryGetComponent<IceBlock>(out IceBlock script))
-                    iceScript = script;
             }
         }
         // The detected object is NOT the ice
@@ -199,22 +214,16 @@ public class FanSystem : MonoBehaviour
         if (!detectedRb) return;
 
         Vector3 addedForce = direction;
-        if (fanState == FanState.Enabled)
+        // Making sure downwards force is canceled and projected along the sides.
+        if (fanState == FanState.Reverse) addedForce *= -1;
+        if (addedForce.y < 0)
         {
-            // Making sure downwards force is canceled and projected along the sides.
-            if (addedForce.y < 0)
-            {
-                addedForce.y = 0;
-                addedForce.Normalize();
-            }
-        }
-        else
-        {
-            addedForce *= -1;
+            addedForce.y = 0;
+            addedForce.Normalize();
         }
 
         addedForce *= SlowSpeedHelperForce(detectedRb.linearVelocity.magnitude, addedForce, detectedRb.linearVelocity);
-        addedForce += SlopeHelperForce(addedForce, objHeight);
+        addedForce += SlopeHelperForce(addedForce, detectedTransform.position, objHeight);
 
         detectedRb.AddForce(addedForce * windPower, ForceMode.Force);
     }
@@ -237,11 +246,11 @@ public class FanSystem : MonoBehaviour
     }
 
     // Helps the object move in steep slopes
-    private Vector3 SlopeHelperForce(Vector3 originalForce, float objectHeight)
+    private Vector3 SlopeHelperForce(Vector3 originalForce, Vector3 objectPos, float objectHeight)
     {
         // Raycasting the ground to find the normal
         Vector3 direction = Vector3.down * objectHeight;
-        bool groundDetected = Physics.Raycast(iceTransform.position, direction, out RaycastHit hit);
+        bool groundDetected = Physics.Raycast(objectPos, direction, out RaycastHit hit);
         // If no ground is found we do nothing here.
         if (!groundDetected) return Vector3.zero;
 

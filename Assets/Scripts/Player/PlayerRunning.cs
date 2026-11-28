@@ -34,7 +34,8 @@ public class PlayerRunning : MonoBehaviour
 
     void Update()
     {
-        if (input.Player.Sprint.IsPressed() && !tired)
+        if (input.Player.Sprint.IsPressed() && !tired
+            && playerInterface.IsMoving() && !playerInterface.GetCrouched())
         {
             if (!running) StartedRunning?.Invoke();
             running = true;

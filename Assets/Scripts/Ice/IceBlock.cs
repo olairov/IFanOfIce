@@ -17,7 +17,7 @@ public class IceBlock : MonoBehaviour
 
     [SerializeField] private AudioSource myBreakingSound;
 
-    private bool beingCooled;
+    private int coolingSources = 0;
     private float heatingProcessLerp;
     public float CoolingProcessLerp { get { return heatingProcessLerp; } }
     public float TotalTimeToStartMelting { get { return timeToStartMelting; } }
@@ -26,26 +26,22 @@ public class IceBlock : MonoBehaviour
 
     private Vector3 originalSize;
 
-    public static bool canBreak = true;
-
     void Start()
     {
-        canBreak = true;
         originalSize = transform.localScale;
         if (iceParticles) iceParticles.DisableParticles();
 
         if(fanScript == null) return;
         fanScript.StartCoolingIce += StartedCooling;
         fanScript.StopCoolingIce += StoppedCooling;
-        if (GameManager.Instance != null) GameManager.Instance.IceDestroyed += Destroyed;
+        if (GameManager.Instance != null) GameManager.Instance.GameOver += Destroyed;
     }
 
     void Update()
     {
         HeatingLerp();
-        if (canBreak) LoosingLife();
+        LoosingLife();
         ChangeSize();
-
         if (GameManager.Instance != null)
             GameManager.Instance.SavedCubePos = transform.position;
     }
@@ -53,7 +49,7 @@ public class IceBlock : MonoBehaviour
     void HeatingLerp()
     {
         // Handle time until the cube starts loosing life.
-        if (beingCooled) heatingProcessLerp -= Time.deltaTime / timeToStopMelting;
+        if (coolingSources > 0) heatingProcessLerp -= Time.deltaTime / timeToStopMelting;
         else heatingProcessLerp += Time.deltaTime / timeToStartMelting;
         heatingProcessLerp = Mathf.Clamp01(heatingProcessLerp);
 
@@ -63,7 +59,7 @@ public class IceBlock : MonoBehaviour
     void LoosingLife()
     {
         // Damage if not being cooled
-        if (!beingCooled && heatingProcessLerp >= 1)
+        if (coolingSources <= 0 && heatingProcessLerp >= 1)
         {
             if (GameManager.Instance != null)
                 GameManager.Instance.DamageIceBlock(Time.deltaTime * damagePerSecond);
@@ -84,34 +80,28 @@ public class IceBlock : MonoBehaviour
                 originalSize,
                 GameManager.Instance.GetLife
             );
-            if (GameManager.Instance.GetLife <= 0) MeltCompletely();
         }
     }
 
     public void StartedCooling()
     {
-        beingCooled = true;
+        coolingSources++;
         if (iceParticles) iceParticles.EnableParticles();
         if (meltParticles) meltParticles.DisableParticles();
     }
 
     public void StoppedCooling()
     {
-        beingCooled = false;
+        coolingSources--;
+        if (coolingSources < 0) coolingSources = 0;
         if (iceParticles) iceParticles.DisableParticles();
     }
 
-    void MeltCompletely()
-    {
-        if (GameManager.Instance != null) GameManager.Instance.IceBlockMelted();
-        Destroyed();
-        gameObject.SetActive(false);
-    }
-
-    private void Destroyed()
+    private void Destroyed(GameManager.DeathReason deathReason)
     {
         if (iceDeathParticles != null)
             Instantiate(iceDeathParticles, transform.position, Quaternion.identity);
+        gameObject.SetActive(false);
     }
 
     private void OnDestroy()
@@ -121,6 +111,6 @@ public class IceBlock : MonoBehaviour
             fanScript.StartCoolingIce -= StartedCooling;
             fanScript.StopCoolingIce -= StoppedCooling;
         }
-        if (GameManager.Instance != null) GameManager.Instance.IceDestroyed -= Destroyed;
+        if (GameManager.Instance != null) GameManager.Instance.GameOver -= Destroyed;
     }
 }

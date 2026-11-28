@@ -41,6 +41,7 @@ MonoBehaviour:
   SlopeAngleLimit: 45
   SlideStartSpeedBoost: 1.2
   SlideMaxSpeed: 30
+  HeavySlideMaxSpeed: 15
   SlideMovementAcceleration: 27
   SlideZeroAccelerationAngle: -15
   SlideDecelerationAtSlopeLimit: 50
@@ -53,4 +54,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 62
   GrounderDistance: 0.1
-  GroundSnapForce: 4
+  GroundSnapForce: 0.1

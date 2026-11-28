@@ -28,8 +28,6 @@ public class GameManager : MonoBehaviour
     private bool respawningSequenceActive;
     public bool IsDead => respawningSequenceActive;
 
-    public event Action IceDestroyed;
-
     // For when the player enters a gas station
     private Vector3 savedCubePos;
     public Vector3 SavedCubePos {
@@ -121,6 +119,10 @@ public class GameManager : MonoBehaviour
         if (iceBlockLife <= 0)
         {
             iceBlockLife = 0;
+            // Respawn Ice Cube
+            if (respawningSequenceActive) return;
+            lastDeathReason = DeathReason.IceMelt;
+            StartCoroutine(Respawn());
         }
     }
 
@@ -129,7 +131,6 @@ public class GameManager : MonoBehaviour
         if (respawningSequenceActive) return;
         if (cubeDied)
         {
-            IceDestroyed?.Invoke();
             lastDeathReason = DeathReason.IceBreak;
         }
         else lastDeathReason = DeathReason.PlayerFall;
@@ -148,14 +149,6 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
 
         iceBlockLife = Mathf.Max(minRespawnIceBlockLife, iceBlockLifeWhenCheckpoint);
-        Debug.Log(iceBlockLife);
-    }
-
-    public void IceBlockMelted()
-    {
-        if (respawningSequenceActive) return;
-        lastDeathReason = DeathReason.IceMelt;
-        StartCoroutine(Respawn());
     }
 
     public int GetMoney()
