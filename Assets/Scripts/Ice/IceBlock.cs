@@ -2,48 +2,70 @@ using UnityEngine;
 
 public class IceBlock : MonoBehaviour
 {
-    [SerializeField] private FanSystem fanScript;
-
+    [Header("Stats")]
     [SerializeField] private float timeToStartMelting;
     [SerializeField] private float timeToStopMelting;
     [SerializeField] private float damagePerSecond;
+    [SerializeField] private float minSize = 0.15f;
+    [SerializeField] private float yDiePosition = -10;
+    [SerializeField] private float heightRespawnCorrectionRaycastDistance = 10;
 
+    [Header("Visuals")]
     [SerializeField] private Material iceMat;
     [SerializeField] private Color coolColor, heatedColor;
     [SerializeField] private ParticlesContainer iceParticles, meltParticles;
-
     [SerializeField] private GameObject iceDeathParticles;
-    [SerializeField] private float minSize = 0.15f;
 
+    [Header("Sounds")]
     [SerializeField] private AudioSource myBreakingSound;
+
+    [Header("References")]
+    [SerializeField] private GameObject myMesh;
+    [SerializeField] private Collider myCollider;
+    [SerializeField] private Rigidbody myRb;
+    [SerializeField] private LayerMask ignoredMasksForGround;
 
     private int coolingSources = 0;
     private float heatingProcessLerp;
     public float CoolingProcessLerp { get { return heatingProcessLerp; } }
     public float TotalTimeToStartMelting { get { return timeToStartMelting; } }
 
-    public GameObject cube;
-
     private Vector3 originalSize;
+    private FanSystem fanScript;
 
     void Start()
     {
+        if (!myCollider) myCollider = GetComponent<Collider>();
+        if (!myRb) myRb = GetComponent<Rigidbody>();
+
         originalSize = transform.localScale;
         if (iceParticles) iceParticles.DisableParticles();
 
-        if(fanScript == null) return;
-        fanScript.StartCoolingIce += StartedCooling;
-        fanScript.StopCoolingIce += StoppedCooling;
-        if (GameManager.Instance != null) GameManager.Instance.GameOver += Destroyed;
+        if (GameManager.Instance)
+        {
+            GameManager.Instance.GameOver += Destroyed;
+            GameManager.Instance.Respawned += Respawn;
+            fanScript = GameManager.Instance.fanScript;
+            if (fanScript)
+            {
+                fanScript.StartCoolingIce += StartedCooling;
+                fanScript.StopCoolingIce += StoppedCooling;
+            }
+        }
     }
 
     void Update()
     {
+        if (GameManager.Instance && GameManager.Instance.IsDead) return;
+
         HeatingLerp();
         LoosingLife();
         ChangeSize();
-        if (GameManager.Instance != null)
-            GameManager.Instance.SavedCubePos = transform.position;
+
+        if (!GameManager.Instance) return;
+        if (transform.position.y < yDiePosition)
+            GameManager.Instance.IceDied();
+        GameManager.Instance.SavedCubePos = transform.position;
     }
 
     void HeatingLerp()
@@ -73,14 +95,13 @@ public class IceBlock : MonoBehaviour
 
     void ChangeSize()
     {
-        if (GameManager.Instance != null)
-        {
-            transform.localScale = Vector3.Lerp(
-                Vector3.one * minSize,
-                originalSize,
-                GameManager.Instance.GetLife
-            );
-        }
+        if (!GameManager.Instance) return;
+        
+        transform.localScale = Vector3.Lerp(
+            Vector3.one * minSize,
+            originalSize,
+            GameManager.Instance.GetLife
+        );
     }
 
     public void StartedCooling()
@@ -99,18 +120,58 @@ public class IceBlock : MonoBehaviour
 
     private void Destroyed(GameManager.DeathReason deathReason)
     {
-        if (iceDeathParticles != null)
+        if (iceDeathParticles)
             Instantiate(iceDeathParticles, transform.position, Quaternion.identity);
-        gameObject.SetActive(false);
+
+        if (myMesh) myMesh.SetActive(false);
+        if (myCollider) myCollider.enabled = false;
+        if (myRb) myRb.isKinematic = true;
+    }
+
+    private void Respawn(Vector3 myRespawnPos, Vector3 playerRespawnPos)
+    {
+        if (!myRb)
+        {
+            Debug.LogWarning("Ice Block couldn't respawn because RigidBody is not set!");
+            return;
+        }
+
+        coolingSources = 0;
+        ChangeSize();
+
+        if (Physics.Raycast(myRespawnPos, Vector3.down * heightRespawnCorrectionRaycastDistance,
+            out RaycastHit hit, heightRespawnCorrectionRaycastDistance, ~ignoredMasksForGround))
+        {
+            // Correcting respawn height position
+            float halfHeight = transform.localScale.y / 2;
+            myRb.position = myRespawnPos + Vector3.down * (hit.distance - halfHeight);
+        }
+        else
+        {
+            myRb.position = myRespawnPos;
+        }
+
+        myRb.rotation = Quaternion.identity;
+
+        if (myMesh) myMesh.SetActive(true);
+        if (myCollider) myCollider.enabled = true;
+        
+        myRb.isKinematic = false;
+        myRb.linearVelocity = Vector3.zero;
+        myRb.angularVelocity = Vector3.zero;
     }
 
     private void OnDestroy()
     {
-        if(fanScript != null)
+        if (fanScript)
         {
             fanScript.StartCoolingIce -= StartedCooling;
             fanScript.StopCoolingIce -= StoppedCooling;
         }
-        if (GameManager.Instance != null) GameManager.Instance.GameOver -= Destroyed;
+        if (GameManager.Instance)
+        {
+            GameManager.Instance.GameOver -= Destroyed;
+            GameManager.Instance.Respawned -= Respawn;
+        }
     }
 }

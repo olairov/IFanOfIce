@@ -46,6 +46,12 @@ public class FanSystem : MonoBehaviour
         input.Player.Enable();
         ToggleFan(FanState.Disabled);
 
+        if (GameManager.Instance)
+        {
+            iceTransform = GameManager.Instance.iceTransform;
+            if (iceTransform) iceRb = iceTransform.GetComponent<Rigidbody>();
+        }
+
         if (forceCanUseFan)
         {
             canUseFan = true;
@@ -195,7 +201,6 @@ public class FanSystem : MonoBehaviour
             if (!detectingIce)
             {
                 StartCoolingIce?.Invoke();
-                Debug.Log("Ice");
                 detectingIce = true;
 
                 if (!iceTransform)

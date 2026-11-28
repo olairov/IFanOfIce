@@ -27,6 +27,9 @@ public class PlayerLook : MonoBehaviour
 
         input = new();
         input.Player.Look.Enable();
+
+        if (GameManager.Instance)
+            GameManager.Instance.Respawned += Respawn;
     }
 
     void Update()
@@ -50,8 +53,15 @@ public class PlayerLook : MonoBehaviour
         playerTransform.Rotate(Vector3.up * lookInput.x);
     }
 
+    private void Respawn(Vector3 iceRespawnPos, Vector3 playerRespawnPos)
+    {
+        xRotation = 0;
+    }
+
     private void OnDestroy()
     {
         if (input != null) input.Player.Look.Disable();
+        if (GameManager.Instance)
+            GameManager.Instance.Respawned -= Respawn;
     }
 }

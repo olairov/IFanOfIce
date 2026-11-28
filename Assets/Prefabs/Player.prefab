@@ -365,6 +365,7 @@ GameObject:
   - component: {fileID: 6979606580706835366}
   - component: {fileID: 5455029795398927730}
   - component: {fileID: 2968163912675715842}
+  - component: {fileID: 4327295247013140048}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -492,6 +493,20 @@ MonoBehaviour:
   playerScript: {fileID: 7452446910997790225}
   crouchedHeight: 1
   crouchAnimSpeed: 10
+--- !u!114 &4327295247013140048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452446910997790226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e3f9549f1c412b409e7318cd90582ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yDiePosition: -10
+  Controller: {fileID: 0}
 --- !u!1 &7452446911461322810
 GameObject:
   m_ObjectHideFlags: 0

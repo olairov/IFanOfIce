@@ -1,34 +1,48 @@
 using UnityEngine;
 using System.Collections;
 using System;
-using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    [Header("REFERENCES")]
+    [SerializeField] private Transform IceTransform;
+    public Transform iceTransform { get { return IceTransform; } }
+    [SerializeField] private Transform PlayerTransform;
+    public Transform playerTransform { get { return PlayerTransform; } }
+    [SerializeField] private FanSystem FanScript;
+    public FanSystem fanScript { get { return FanScript; } }
+
+    [Header("LIFE")]
     private float maxLife = 1;
     public float GetMaxLife { get { return maxLife; } }
-
     private float iceBlockLife;
     public float GetLife { get { return iceBlockLife; } }
 
-    private int money;
+    [Header("ECONOMY")]
+    private int coins;
 
-    private ushort currentCheckpointIdx;
-    public ushort CheckpointIdx
-    {
-        get
-        {
-            return currentCheckpointIdx;
-        }
-    }
+    [Header("CHECKPOINT")]
+    [SerializeField] private bool AllowPreviousCheckpoints;
+    private int currentCheckpointIdx = -1;
+    private Vector3 currentIceRespawnPos;
+    private Vector3 currentPlayerRespawnPos;
     private float iceBlockLifeWhenCheckpoint = 1;
 
-    private bool respawningSequenceActive;
+    [Header("RESPAWN & DEATH")]
     public bool IsDead => respawningSequenceActive;
+    private bool respawningSequenceActive;
+    [SerializeField] private float timeToSpawnAfterIceBreak = 3;
+    [SerializeField] private float minRespawnIceBlockLife = 0.15f;
+    private DeathReason lastDeathReason = DeathReason.IceBreak;
+    public enum DeathReason
+    {
+        PlayerFall, IceBreak, IceMelt
+    }
 
-    // For when the player enters a gas station
+    [Header("GAME STATE")]
     private Vector3 savedCubePos;
     public Vector3 SavedCubePos {
         set { savedCubePos = value; }
@@ -40,20 +54,15 @@ public class GameManager : MonoBehaviour
         get { return enteredStationIdx; }
     }
 
-    private DeathReason lastDeathReason = DeathReason.IceBreak;
-    public enum DeathReason
-    {
-        PlayerFall, IceBreak, IceMelt
-    }
-
-    public event Action Checkpoint, Respawned;
-    public event Action<DeathReason> GameOver;
-
-    [SerializeField] private float timeToSpawnAfterIceBreak = 3;
-    [SerializeField] private float minRespawnIceBlockLife = 0.15f;
-
     [Header("DANGER ZONE")]
     [SerializeField] private bool eraseAllStats;
+
+    // EVENTS
+    public event Action Checkpoint;
+    public event Action<DeathReason> GameOver;
+    public event Action<Vector3, Vector3> Respawned;
+
+    private List<int> visitedCheckpoints = new();
 
     private void Awake()
     {
@@ -81,7 +90,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            currentCheckpointIdx = 0;
+            currentCheckpointIdx = -1;
             PlayerPrefs.SetInt("CheckpointIdx", currentCheckpointIdx);
         }
 
@@ -96,15 +105,25 @@ public class GameManager : MonoBehaviour
         }
         iceBlockLifeWhenCheckpoint = iceBlockLife;
 
-        money = PlayerPrefs.GetInt("money", 0);
+        coins = PlayerPrefs.GetInt("money", 0);
     }
 
-    public void NewCheckpoint(ushort checkpointIdx)
+    public void NewCheckpoint(int checkpointIdx, Vector3 iceRespawnPos, Vector3 playerRespawnPos)
     {
-        if (checkpointIdx <= currentCheckpointIdx) return;
-        currentCheckpointIdx = checkpointIdx;
-        iceBlockLife += 0.1f;
+        if (checkpointIdx <= currentCheckpointIdx && !AllowPreviousCheckpoints)
+            return;
+
+        if (!visitedCheckpoints.Contains(checkpointIdx))
+        {
+            iceBlockLife += 0.1f;
+            iceBlockLife = Mathf.Clamp01(iceBlockLife);
+            visitedCheckpoints.Add(checkpointIdx);
+        }
         iceBlockLifeWhenCheckpoint = iceBlockLife;
+
+        currentCheckpointIdx = checkpointIdx;
+        currentIceRespawnPos = iceRespawnPos;
+        currentPlayerRespawnPos = playerRespawnPos;
 
         PlayerPrefs.SetInt("CheckpointIdx", currentCheckpointIdx);
         PlayerPrefs.SetFloat("IceBlockLife", iceBlockLife);
@@ -115,50 +134,58 @@ public class GameManager : MonoBehaviour
     public void DamageIceBlock(float damage)
     {
         iceBlockLife -= damage;
+        iceBlockLife = Mathf.Clamp01(iceBlockLife);
 
-        if (iceBlockLife <= 0)
-        {
-            iceBlockLife = 0;
-            // Respawn Ice Cube
-            if (respawningSequenceActive) return;
-            lastDeathReason = DeathReason.IceMelt;
-            StartCoroutine(Respawn());
-        }
-    }
-
-    public void EnteredKillzone(bool cubeDied)
-    {
-        if (respawningSequenceActive) return;
-        if (cubeDied)
-        {
-            lastDeathReason = DeathReason.IceBreak;
-        }
-        else lastDeathReason = DeathReason.PlayerFall;
-
-        StartCoroutine(Respawn());
+        if (iceBlockLife <= 0) IceMelted();
     }
 
     IEnumerator Respawn()
     {
         respawningSequenceActive = true;
-        GameOver?.Invoke(lastDeathReason);
         Time.timeScale = 0.5f;
+
+        GameOver?.Invoke(lastDeathReason);
+
         yield return new WaitForSecondsRealtime(timeToSpawnAfterIceBreak);
-        respawningSequenceActive = false;
-        Respawned?.Invoke();
-        Time.timeScale = 1f;
 
         iceBlockLife = Mathf.Max(minRespawnIceBlockLife, iceBlockLifeWhenCheckpoint);
+        Respawned?.Invoke(currentIceRespawnPos, currentPlayerRespawnPos);
+
+        Time.timeScale = 1f;
+        respawningSequenceActive = false;
     }
 
-    public int GetMoney()
+    // ECONOMY
+    public int GetCoins()
     {
-        return this.money;
+        return coins;
     }
 
-    public void SetMoney(int money)
+    public void AddCoins(int addedCoins)
     {
-        this.money = money;
-        PlayerPrefs.SetInt("money", this.money);
+        coins += addedCoins;
+        PlayerPrefs.SetInt("money", this.coins);
+    }
+
+    // LOSE FUNCTIONS
+    private void IceMelted()
+    {
+        if (respawningSequenceActive) return;
+        lastDeathReason = DeathReason.IceMelt;
+        StartCoroutine(Respawn());
+    }
+
+    public void IceDied()
+    {
+        if (respawningSequenceActive) return;
+        lastDeathReason = DeathReason.IceBreak;
+        StartCoroutine(Respawn());
+    }
+
+    public void PlayerDied()
+    {
+        if (respawningSequenceActive) return;
+        lastDeathReason = DeathReason.PlayerFall;
+        StartCoroutine(Respawn());
     }
 }

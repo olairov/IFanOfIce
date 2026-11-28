@@ -154,19 +154,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e55129f9d6dcb2408e3d1390fed8776, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fanScript: {fileID: 0}
   timeToStartMelting: 2
   timeToStopMelting: 1
   damagePerSecond: 0.1
+  minSize: 0.15
+  yDiePosition: -10
+  heightRespawnCorrectionRaycastDistance: 10
   iceMat: {fileID: 0}
   coolColor: {r: 0, g: 0, b: 0, a: 0}
   heatedColor: {r: 0, g: 0, b: 0, a: 0}
   iceParticles: {fileID: 0}
   meltParticles: {fileID: 0}
   iceDeathParticles: {fileID: 0}
-  minSize: 0.15
   myBreakingSound: {fileID: 0}
-  cube: {fileID: 0}
+  myMesh: {fileID: 1987429699797543822}
+  myCollider: {fileID: 0}
+  myRb: {fileID: 0}
+  ignoredMasksForGround:
+    serializedVersion: 2
+    m_Bits: 126
 --- !u!54 &1667119693721981570
 Rigidbody:
   m_ObjectHideFlags: 0
