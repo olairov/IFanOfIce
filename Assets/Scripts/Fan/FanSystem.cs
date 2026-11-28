@@ -6,24 +6,29 @@ using UnityEngine;
 public class FanSystem : MonoBehaviour
 {
     public float windPower = 5f;
-    [SerializeField] private Transform iceTransform;
-    [SerializeField] private Rigidbody iceRb;
-    [SerializeField] private IceBlock iceScript;
 
+    [Header("Visuals")]
     [SerializeField] private Animator fanAnimator;
     [SerializeField] private ParticlesContainer windParticles;
     [SerializeField] private ParticlesContainer reverseWindParticles;
 
-    [SerializeField] private float slopeHelpForce;
-    [SerializeField] private float raycastLength;
+    [Header("Detection")]
+    [SerializeField] private float detectionLength = 5;
+    [SerializeField] private float detectionRadius = 0.5f;
 
-    [Header("Helper for making the fan move faster")]
+    [Header("Helper for moving the object")]
+    [SerializeField] private float slopeForceMultiplier;
     [SerializeField] private float forceMultiplierWhenSlowSpeed = 1;
     [SerializeField] private float slowSpeedHelperMaxSpeed = 2;
+    [SerializeField] private LayerMask ignoredMasks;
+
+    private Transform iceTransform;
+    private Rigidbody iceRb;
+    private IceBlock iceScript;
 
     private InputSystem_Actions input;
 
-    public bool coolingIce;
+    public bool detectingIce;
     public static bool toggleMode;
     private FanState fanState;
     public enum FanState { Disabled, Enabled, Reverse }
@@ -31,17 +36,22 @@ public class FanSystem : MonoBehaviour
 
     public event Action StartCoolingIce, StopCoolingIce;
     [Header("SaveFanSystem")]
+    [SerializeField] private bool forceCanUseFan = false;
     private const string CAN_USE_FAN = "CanUseFan";
-    public bool canUseFan;
-    public int canUseFanSave;
+    private bool canUseFan;
+    private int canUseFanSave;
 
     private void Start()
     {
         input = new();
-        input.Player.Attack.Enable();
-        input.Player.SecondaryFire.Enable();
+        input.Player.Enable();
         ToggleFan(FanState.Disabled);
 
+        if (forceCanUseFan)
+        {
+            canUseFan = true;
+            return;
+        }
         canUseFanSave = PlayerPrefs.GetInt(CAN_USE_FAN, 0);
         if (canUseFanSave == 1)
             canUseFan = true;
@@ -51,8 +61,8 @@ public class FanSystem : MonoBehaviour
 
     void Update()
     {
-        //if (!canUseFan) return;
-
+        if (!canUseFan) return;
+        
         if (input.Player.Attack.WasPressedThisFrame())
             ToggleFan(FanState.Enabled);
         if (input.Player.SecondaryFire.WasPressedThisFrame())
@@ -78,7 +88,7 @@ public class FanSystem : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (fanState != FanState.Disabled && iceTransform != null) DetectIce();
+        if (fanState != FanState.Disabled) DetectIce();
     }
 
     void ToggleFan(FanState state)
@@ -101,8 +111,8 @@ public class FanSystem : MonoBehaviour
         }
         else
         {
-            if (coolingIce) StopCoolingIce?.Invoke();
-            coolingIce = false;
+            if (detectingIce) StopCoolingIce?.Invoke();
+            detectingIce = false;
 
             if (windParticles != null) windParticles.DisableParticles();
             if (reverseWindParticles != null) reverseWindParticles.DisableParticles();
@@ -113,36 +123,80 @@ public class FanSystem : MonoBehaviour
     void DetectIce()
     {
         Vector3 direction = transform.forward;
-        bool iceHit = Physics.Raycast(transform.position, direction, out RaycastHit hit);
-        Debug.DrawRay(transform.position, direction * raycastLength, Color.red, 0.1f);
+        bool objectDetected = Physics.SphereCast(transform.position, detectionRadius, direction * detectionLength,
+            out RaycastHit hit, detectionLength, ~ignoredMasks);
+
         Transform detectedTransform = null;
-        if (iceHit) detectedTransform = hit.collider.transform;
+        Rigidbody detectedRb = null;
+        float objHeight = 0;
+        if (objectDetected)
+        {
+            detectedTransform = hit.transform;
+            detectedRb = hit.rigidbody;
+            // Getting the total size magnitude of the object
+            objHeight = (new Vector3(
+                hit.collider.bounds.size.x * detectedTransform.localScale.x,
+                hit.collider.bounds.size.y * detectedTransform.localScale.y,
+                hit.collider.bounds.size.z * detectedTransform.localScale.z)
+                ).magnitude;
+        }
 
         // The raycast may be starting inside the ice cube, so it might not be detected.
         // This way we ensure the center of the fan is also checked.
-        if (!iceHit)
+        if (!objectDetected)
         {
             foreach (Collider col in Physics.OverlapSphere(transform.position, 0.1f))
             {
                 if (col.transform == iceTransform)
                 {
-                    iceHit = true;
+                    objectDetected = true;
                     detectedTransform = col.transform;
+                    objHeight = (new Vector3(
+                        col.bounds.size.x * detectedTransform.localScale.x,
+                        col.bounds.size.y * detectedTransform.localScale.y,
+                        col.bounds.size.z * detectedTransform.localScale.z)
+                        ).magnitude;
                     break;
                 }
             }
         }
+        Debug.Log(objHeight);
 
-        if (iceHit && Mathf.Abs((transform.position - iceTransform.position).magnitude) > raycastLength)
-            iceHit = false;
-        Debug.DrawRay(transform.position, direction * raycastLength, Color.red, 0.1f);
-
-        if (!iceHit || !detectedTransform.CompareTag("IceBlock"))
+        // Stopped detecting the ice
+        if ((!objectDetected || !detectedTransform.CompareTag("IceBlock")) && detectingIce)
         {
-            if (coolingIce) StopCoolingIce?.Invoke();
-            coolingIce = false;
-            return;
+            StopCoolingIce?.Invoke();
+            detectingIce = false;
         }
+
+        // If nothing was detected, we'll do nothing more.
+        if (!objectDetected) return;
+        
+        // The detected object is the ice
+        if (detectedTransform.CompareTag("IceBlock"))
+        {
+            // Started detecting the ice
+            if (!detectingIce)
+            {
+                StartCoolingIce?.Invoke();
+                detectingIce = true;
+
+                if (!iceTransform)
+                    iceTransform = detectedTransform;
+                if (!iceRb && detectedTransform.transform.TryGetComponent<Rigidbody>(out Rigidbody rb))
+                    iceRb = rb;
+                if (!iceScript && detectedTransform.transform.TryGetComponent<IceBlock>(out IceBlock script))
+                    iceScript = script;
+            }
+        }
+        // The detected object is NOT the ice
+        else
+        {
+            if (!detectedRb && detectedTransform.transform.TryGetComponent<Rigidbody>(out Rigidbody rb))
+                detectedRb = rb;
+        }
+
+        if (!detectedRb) return;
 
         Vector3 addedForce = direction;
         if (fanState == FanState.Enabled)
@@ -159,32 +213,34 @@ public class FanSystem : MonoBehaviour
             addedForce *= -1;
         }
 
-        addedForce *= SlowSpeedHelperForce(iceRb.linearVelocity.magnitude, addedForce);
-        addedForce += SlopeHelperForce(addedForce);
+        addedForce *= SlowSpeedHelperForce(detectedRb.linearVelocity.magnitude, addedForce, detectedRb.linearVelocity);
+        addedForce += SlopeHelperForce(addedForce, objHeight);
 
-        iceRb.AddForce(addedForce * windPower, ForceMode.Force);
-        if (!coolingIce) StartCoolingIce?.Invoke();
-        coolingIce = true;
+        detectedRb.AddForce(addedForce * windPower, ForceMode.Force);
     }
 
-    private float SlowSpeedHelperForce(float iceSpeed, Vector3 desiredDirection)
+    // Helps the object start moving in the beginning
+    private float SlowSpeedHelperForce(float objectSpeed, Vector3 desiredDirection, Vector3 currentVelocity)
     {
-        float speedHelperLerp = Mathf.Clamp01(iceSpeed / slowSpeedHelperMaxSpeed);
+        float speedHelperLerp = Mathf.Clamp01(objectSpeed / slowSpeedHelperMaxSpeed);
+        // The faster the object is going, the less speedHelperMultiplier will boost it:
         float speedHelperMultiplier = Mathf.Lerp(forceMultiplierWhenSlowSpeed, 1, speedHelperLerp);
 
-        float vectorsDot = Vector3.Dot(desiredDirection, iceRb.linearVelocity);
+        // How much the ice ice is moving towards the moving direction.
+        float vectorsDot = Vector3.Dot(desiredDirection, currentVelocity);
+        // Ranging the dot product from 0 to 1.
         float directionHelperLerp = Mathf.Clamp01(vectorsDot + 1f / 2f);
+        // Deciding how much of the helper force is applied based on direction.
         float directionHelperMultiplier = Mathf.Lerp(forceMultiplierWhenSlowSpeed, 1, directionHelperLerp);
         
         return Mathf.Max(speedHelperMultiplier, directionHelperMultiplier);
     }
 
-    private Vector3 SlopeHelperForce(Vector3 originalForce)
+    // Helps the object move in steep slopes
+    private Vector3 SlopeHelperForce(Vector3 originalForce, float objectHeight)
     {
-        Vector3 helperForce = Vector3.up * slopeHelpForce;
-
         // Raycasting the ground to find the normal
-        Vector3 direction = Vector3.down * iceScript.ActualHeight;
+        Vector3 direction = Vector3.down * objectHeight;
         bool groundDetected = Physics.Raycast(iceTransform.position, direction, out RaycastHit hit);
         // If no ground is found we do nothing here.
         if (!groundDetected) return Vector3.zero;
@@ -193,6 +249,8 @@ public class FanSystem : MonoBehaviour
         Vector3 uphillDirection = -hit.normal;
         uphillDirection.y = 0;
         uphillDirection.Normalize();
+
+        Vector3 helperForce = originalForce * slopeForceMultiplier;
 
         // Proceessing the original force to remove its verticality.
         Vector3 originalFlattenedForce = originalForce;
@@ -210,8 +268,7 @@ public class FanSystem : MonoBehaviour
     {
         if (input != null)
         {
-            input.Player.Attack.Disable();
-            input.Player.SecondaryFire.Disable();
+            input.Player.Disable();
         }
     }
 }

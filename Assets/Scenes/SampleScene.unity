@@ -1272,7 +1272,7 @@ GameObject:
   - component: {fileID: 1411128614}
   m_Layer: 0
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: IceBlock
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1336,7 +1336,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1411128613}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: fa9c998d988e35d4d978391c54b32fb3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1482,6 +1482,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1899872065940304771, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3917906666923943824, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4988861024927519881, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5148451069318807968, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7452446910997790226, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1525,6 +1541,14 @@ PrefabInstance:
     - target: {fileID: 7452446910997790231, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7452446911461322810, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7452446911491727030, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1708,20 +1732,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed67a61cf4d4ca042842831dba25514b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  windPower: 5
-  iceTransform: {fileID: 1411128619}
-  iceRb: {fileID: 1411128614}
-  iceScript: {fileID: 1411128615}
+  windPower: 10
   fanAnimator: {fileID: 0}
   windParticles: {fileID: 0}
   reverseWindParticles: {fileID: 0}
-  slopeHelpForce: 0
-  raycastLength: 0
-  forceMultiplierWhenSlowSpeed: 1
+  detectionLength: 5
+  detectionRadius: 0.5
+  slopeHelpForce: 0.5
+  forceMultiplierWhenSlowSpeed: 2
   slowSpeedHelperMaxSpeed: 2
-  coolingIce: 0
-  canUseFan: 0
-  canUseFanSave: 0
+  ignoredMasks:
+    serializedVersion: 2
+    m_Bits: 54
+  detectingIce: 0
+  forceCanUseFan: 1
 --- !u!1 &2138582389
 GameObject:
   m_ObjectHideFlags: 0

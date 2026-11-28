@@ -25,11 +25,6 @@ public class IceBlock : MonoBehaviour
     public GameObject cube;
 
     private Vector3 originalSize;
-    public float ActualHeight => Vector3.Lerp(
-                Vector3.one * minSize,
-                originalSize,
-                GameManager.Instance.GetLife
-            ).y;
 
     public static bool canBreak = true;
 
