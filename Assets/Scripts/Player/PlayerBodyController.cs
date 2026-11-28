@@ -30,9 +30,9 @@ public class PlayerBodyController : MonoBehaviour
     {
         if (!canMove) return;
 
-        if (playerInterface.IsWalking())
+        if (playerInterface.IsMoving())
         {
-            savedMoment += Time.deltaTime * stepMovementSpeed * playerInterface.WalkingSpeed();
+            savedMoment += Time.deltaTime * stepMovementSpeed * playerInterface.GetTotalSpeed();
             transform.localPosition = offset + new Vector3(
                 CalculateStepMovement(savedMoment, false) * stepMovementAmplitude.x,
                 CalculateStepMovement(savedMoment, true) * stepMovementAmplitude.y,

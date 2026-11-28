@@ -3,8 +3,6 @@ using System;
 
 public class PlayerMovementController : MonoBehaviour, IPlayer
 {
-    // General
-
     #region External References
 
     [Header("Stats")]
@@ -41,12 +39,13 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
     struct MovementState
     {
-        public Vector3 flatMovement;
         public Vector3 movement;
+        public Vector3 flatMovement;
         public Vector3 dynamicVelocity;
         public bool jumping;
         public MovementType movementType;
         public bool sliding;
+        public bool crouched;
     }
 
     struct PlayerState
@@ -59,14 +58,15 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     #region Interface
 
     // Base Actions Check
-    public bool IsWalking()
+    public bool IsMoving()
     {
-        return movementState.movement != Vector3.zero && playerState.canMove && groundState.grounded;
+        return movementState.movement != Vector3.zero &&
+            playerState.canMove && groundState.grounded &&
+            !movementState.sliding;
     }
-    public float WalkingSpeed()
+    public bool AddingMovementInput()
     {
-        if (!IsWalking()) return 0;
-        return Mathf.Clamp01(movementState.flatMovement.magnitude / GetCurrentSpeed());
+        return inputFrame.movement != Vector2.zero;
     }
     public bool IsGrounded()
     {
@@ -74,9 +74,19 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     }
 
     // Basic Restrictions
-    public void CanMove(bool canMove)
+    public void SetCanMove(bool canMove)
     {
         playerState.canMove = canMove;
+    }
+
+    public bool GetCanMove()
+    {
+        return playerState.canMove;
+    }
+
+    public Vector3 GetDynamicVelocity()
+    {
+        return movementState.dynamicVelocity;
     }
 
     // Movement Type
@@ -98,13 +108,53 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     {
         movementState.dynamicVelocity = newVelocity;
     }
+    public Vector3 GetTotalVelocity()
+    {
+        return movementState.movement + movementState.dynamicVelocity;
+    }
+
+    public float GetTotalSpeed()
+    {
+        return (movementState.movement + movementState.dynamicVelocity).magnitude;
+    }
+
+    public void SnapRotationChange(float rotationChange)
+    {
+        Quaternion multiplier = Quaternion.Euler(0, rotationChange, 0);
+        movementState.flatMovement =
+            multiplier * movementState.flatMovement;
+    }
+
+    public bool CanSlide()
+    {
+        return movementState.flatMovement.magnitude > stats.SlideStartSpeedThreshold
+            && movementState.movementType != MovementType.Tired;
+    }
+    public void SetCrouched(bool sliding)
+    {
+        movementState.crouched = sliding;
+        if (sliding && CanSlide())
+        {
+            movementState.flatMovement *= stats.SlideStartSpeedBoost;
+            movementState.sliding = true;
+        }
+        if (!sliding) movementState.sliding = false;
+    }
+    public bool GetCrouched()
+    {
+        return movementState.crouched;
+    }
+    public bool GetSliding()
+    {
+        return movementState.sliding;
+    }
 
 
     // EVENTS
 
     public event Action Jumped;
 
-    public event Action<float> JustGrounded;
+    public event Action JustGrounded;
 
     public event Action JustUngrounded;
 
@@ -141,41 +191,32 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     private void Init()
     {
         controller.slopeLimit = stats.SlopeAngleLimit;
+        controller.stepOffset = stats.StepHeight;
         playerState.canMove = true;
         movementState.movementType = MovementType.Walking;
     }
 
     #endregion
 
-    #region Main Loops
+    #region Main Loop
 
-    // Not external dependency dependant methods.
     void Update()
     {
         if (stats == null || controller == null) return;
 
-        // Gather this frame's input and store it in InputFrame.
+        // Input
         GatherInput();
 
-        // Process flat movement resulting from input.
-        FlatMovement();
-    }
-
-    // Everything in LateUpdate requires external dependencies
-    // to complete their processing before executing.
-    private void LateUpdate()
-    {
-        // Check the state of the ground and other nearby surfaces.
+        // Surroundings Check
         CheckGround();
         CheckRoof();
 
-        // Adapt the input's movement to the ground surface.
-        ProjectMovement();
-
-        // Apply a constant downwards acceleration.
+        // Dynamic
+        HandleDynamicMovement();
         ApplyGravity();
 
-        // Decide if the player can / should jump and perform the jump.
+        // Player Actions
+        Movement();
         JumpingLogic();
 
         // Post Movement Processing
@@ -183,14 +224,9 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
         // Apply Final Velocity
         ApplyVelocity();
-
-        // Debug Zone
-        EndFrameDebug();
     }
 
     #endregion
-
-    // Non External Dependency Dependant
 
     #region Input
 
@@ -206,12 +242,14 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         public Vector2 movement;
         public bool jumpPressed;
         public bool jumpHeld;
+        public bool crouchHeld;
 
-        public InputFrame(Vector2 _movement, bool _jumpPressed, bool _jumpHeld)
+        public InputFrame(Vector2 _movement, bool _jumpPressed, bool _jumpHeld, bool _crouchHeld)
         {
             movement = _movement;
             jumpPressed = _jumpPressed;
             jumpHeld = _jumpHeld;
+            crouchHeld = _crouchHeld;
         }
     }
 
@@ -222,7 +260,8 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         inputFrame = new InputFrame(
             input.Player.Move.ReadValue<Vector2>(),
             input.Player.Jump.WasPerformedThisFrame(),
-            input.Player.Jump.IsPressed()
+            input.Player.Jump.IsPressed(),
+            input.Player.Crouch.IsPressed()
             );
     }
 
@@ -240,11 +279,220 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
     #endregion
 
-    #region Flat Movement
+    #region SurroundingsCheck
 
-    /// <summary> Main method processing the horizontal movement
-    /// resulting from input. </summary>
-    private void FlatMovement()
+    /// <summary> Cast the grounder that collects raw ground data. </summary>
+    /// <returns> The RaycastHit containing the ground's data. </returns>
+    private RaycastHit CastGrounder(Vector3 grounderWorldDirection)
+    {
+        Vector3 normalizedGrounderDir = grounderWorldDirection.normalized;
+
+        // Calculate the grounder sphere origin.
+        Vector3 origin =
+            controller.bounds.center +
+            normalizedGrounderDir *
+            (controller.bounds.extents.y - controller.radius);
+
+        // Cast the capsule that will detect the ground.
+        Physics.SphereCast(
+            origin,
+            controller.radius,
+            normalizedGrounderDir,
+            out RaycastHit hit, // Save the raw ground info in a RaycastHit variable.
+            stats.GrounderDistance,
+            ~stats.GroundExclusionLayer,
+            QueryTriggerInteraction.Ignore
+            );
+
+        return hit;
+    }
+
+    /// <summary> Main function for checking and saving GroundState info. </summary>
+    private void CheckGround()
+    {
+        bool previouslyGrounded = groundState.grounded;
+
+        // We'll collect all important ground state info...
+        CollectGroundState();
+
+        if (groundState.grounded) GroundedConsequences(previouslyGrounded);
+        else UngroundedConsequences(previouslyGrounded);
+    }
+
+    /// <summary> Process and save the ground info into GroundState. </summary>
+    private void CollectGroundState()
+    {
+        RaycastHit hit = CastGrounder(-transform.up);
+        // Detecting whether the player is grounded or not.
+        if (hit.collider != null && movementState.dynamicVelocity.y <= 0)
+        {
+            groundState.grounded = true;
+        }
+        else
+        {
+            // If he's not grounded, we'll reset all ground info,
+            // as if it was a flat surface.
+            groundState.grounded = false;
+            groundState.groundNormal = transform.up;
+            groundState.downhillDir = transform.right;
+            groundState.groundAngle = 0;
+            groundState.walkableSlope = false;
+            return;
+        }
+
+        GroundState previousGroundState = groundState;
+
+        // Normal
+        groundState.groundNormal =
+            hit.normal;
+
+        // Downhill Direction (Tangent)
+        groundState.downhillDir =
+            Vector3.ProjectOnPlane(-transform.up, hit.normal).normalized;
+
+        // Ground Angle
+        groundState.groundAngle =
+            Vector3.Angle(transform.up, hit.normal);
+
+        // Is the slope Walkable?
+        groundState.walkableSlope =
+            groundState.groundAngle < stats.SlopeAngleLimit;
+        
+        // If the player is on an edge, we'll preserve the last ground info,
+        // to avoid reading nonexistant hills.
+        if (OnEdge())
+        {
+            groundState.groundAngle = previousGroundState.groundAngle;
+            groundState.walkableSlope = previousGroundState.walkableSlope;
+            groundState.grounded = true;
+        }
+    }
+
+    /// <summary> Check if the player is grounded but there isn't ground directly
+    /// under the player's center, so it is on the edge of a platform. </summary>
+    private bool OnEdge()
+    {
+        if (!groundState.grounded) return false;
+
+        // The bottom of the player's capsule.
+        Vector3 origin =
+            controller.bounds.center +
+            -transform.up * controller.bounds.extents.y;
+
+        /*
+            Depending on the ground inclination, the grounder raycast
+            will have to be longer, as the ground in the center of the
+            player's capsule will be there, but much further down.
+            We use the Tangent function because it directly gives us the
+            distance at which the raycast will touch the ground with a
+            constant slope angle.
+            We then multiply it with the controller radius because that's
+            the size of the circle we're using to compare the angles.
+         */
+        float grounderDistance =
+            Mathf.Min(
+                stats.GrounderDistance +
+                Mathf.Tan(groundState.groundAngle * Mathf.Deg2Rad)
+                * controller.radius,
+                10);
+
+        Debug.DrawRay(
+            origin,
+            -transform.up * grounderDistance,
+            Color.magenta,
+            0.03f);
+
+        // A simple raycast downwards.
+        return !Physics.Raycast(
+            origin,
+            -transform.up * grounderDistance,
+            grounderDistance,
+            ~stats.GroundExclusionLayer,
+            QueryTriggerInteraction.Ignore
+            );
+    }
+
+    /// <summary> Things to do when the player IS GROUNDED </summary>
+    private void GroundedConsequences(bool previouslyGrounded)
+    {
+        // The player will surely not be jumping.
+        movementState.jumping = false;
+
+        // While grounded, there will not be vertical dynamic velocity applied.
+        movementState.dynamicVelocity.y = 0;
+
+        // If the player just STARTED being grounded.
+        if (!previouslyGrounded)
+        {
+            // Call the interface's action.
+            JustGrounded?.Invoke();
+        }
+    }
+
+    /// <summary> Things to do when the player IS NOT GROUNDED </summary>
+    private void UngroundedConsequences(bool previouslyGrounded)
+    {
+        // If the player just STOPPED being grounded.
+        if (previouslyGrounded)
+        {
+            // Call the interface's action.
+            JustUngrounded?.Invoke();
+
+            // Save the time when we stop being grounded for coyote time.
+            timeWhenGroundLeft = Time.time;
+        }
+    }
+
+    /// <summary> Check if there's a roof over the player's head
+    /// and store this info. </summary>
+    private void CheckRoof()
+    {
+        // If the collider returned from the cast isn't null it means there's a roof.
+        bool roofTouched = CastGrounder(transform.up).collider != null;
+
+        groundState.touchingRoof = roofTouched;
+    }
+
+    #endregion
+
+    #region Dynamic
+
+    private void HandleDynamicMovement()
+    {
+        float dynamicVerticalVelocity = movementState.dynamicVelocity.y;
+
+        movementState.dynamicVelocity = Vector3.MoveTowards(
+            movementState.dynamicVelocity,
+            Vector3.zero, (groundState.grounded ?
+            stats.GroundedDynamicDeceleration :
+            stats.AirborneDynamicDeceleration) * Time.deltaTime
+        );
+
+        movementState.dynamicVelocity.y = dynamicVerticalVelocity;
+    }
+
+    /// <summary> Slightly lower the y value of the velocity
+    /// vector to account for gravity. </summary>
+    private void ApplyGravity()
+    {
+        if (groundState.grounded) return;
+
+        movementState.dynamicVelocity += stats.Gravity * Time.deltaTime * Vector3.up;
+        if (movementState.dynamicVelocity.y < stats.MaxFallingSpeed)
+        {
+            movementState.dynamicVelocity = new Vector3(
+                movementState.dynamicVelocity.x,
+                stats.MaxFallingSpeed,
+                movementState.dynamicVelocity.z);
+        }
+    }
+
+    #endregion
+
+    #region Movement
+
+    /// <summary> Main method handling all horizontal movement. </summary>
+    private void Movement()
     {
         // If the player cannot move, we'll act as if his input was null.
         Vector3 desiredMovementDirection = Vector3.zero;
@@ -257,45 +505,162 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             desiredMovementDirection =
                 (transform.right * inputFrame.movement.x +
                 transform.forward * inputFrame.movement.y).normalized;
-
-            // Get the amount of each direction
-            float sideAmount = Mathf.Abs(Vector3.Dot(desiredMovementDirection, transform.right));
-            float forwardAmount = Vector3.Dot(desiredMovementDirection, transform.forward);
-
-            // If going backwards, the speed multiplier will be different
-            float forwardBackMultiplier = forwardAmount >= 0 ? 1f : stats.BackSpeedMultiplier;
-
-            // Mix the two speeds for smooth transitions
-            float speedMultiplier = Mathf.Lerp(forwardBackMultiplier, stats.SideSpeedMultiplier, sideAmount);
-
-            // Apply the calculated multiplier
-            desiredMovementDirection *= speedMultiplier;
         }
 
         // Whether the player is accelerating or decelerating.
         bool accelerating = desiredMovementDirection != Vector3.zero;
+
+        Vector3 currentMovementDirection;
+        //If the slope is unwalkable, substract the uphill direction
+        // from the movement direction, to prevent the player from going up.
+        if (!groundState.walkableSlope && groundState.grounded)
+        {
+            currentMovementDirection = SteepSlopeMovement(desiredMovementDirection);
+        }
+        else
+        {
+            currentMovementDirection = movementState.sliding ?
+            SlidingMovementCalculation(desiredMovementDirection, accelerating) :
+            DefaultMovementCalculation(desiredMovementDirection, accelerating);
+        }
+
+        // Store last movement direction to allow future interpolation.
+        movementState.flatMovement = currentMovementDirection;
+
+        // The processed movement will be applied.
+        movementState.movement = currentMovementDirection;
+
+        // If the ground isn't flat, we'll rotate the vector.
+        if (groundState.groundAngle == 0) return;
+
+        // We'll make the vector's UP direction be the ground's normal.
+        Quaternion groundRotation =
+            Quaternion.FromToRotation(Vector3.up, groundState.groundNormal);
+
+        // And with this quaternion the vector is rotated
+        // while preserving the magnitude.
+        movementState.movement =
+            groundRotation * currentMovementDirection;
+    }
+
+    private Vector3 DefaultMovementCalculation(
+        Vector3 desiredMovementDirection, bool accelerating)
+    {
         // The current acceleration that will be applied to the movement.
         float acceleration = GetCurrentAcceleration(accelerating);
 
         // The current speed that will be applied to the movement.
         float speed = GetCurrentSpeed();
-        if (!groundState.grounded) speed *= stats.AirMaxSpeedMultiplier;
 
         // Sliding the current velocity towards the desired one.
-        Vector3 currentMovementDirection =
-            Vector3.MoveTowards(
+        return Vector3.MoveTowards(
                 movementState.flatMovement,
                 desiredMovementDirection * speed,
-                acceleration * Time.deltaTime
-            );
+                acceleration * Time.deltaTime);
+    }
 
-        // Store last movement direction to allow future interpolation.
-        movementState.flatMovement = currentMovementDirection;
+    private Vector3 SlidingMovementCalculation(
+        Vector3 desiredMovementDirection, bool playerAccelerating)
+    {
+        Vector3 currentMovement = movementState.flatMovement;
+
+        // Player's input slide's acceleration.
+        if (playerAccelerating)
+        {
+            currentMovement = Vector3.MoveTowards(
+                movementState.flatMovement,
+                desiredMovementDirection * stats.SlideMaxSpeed,
+                stats.SlideMovementAcceleration * Time.deltaTime);
+
+            currentMovement = Vector3.ClampMagnitude(
+                currentMovement, movementState.flatMovement.magnitude);
+        }
+
+        // Calculating current slide acceleration depending on slope.
+        float acceleration = 0;
+
+        Vector3 flatSlopeDir =
+            new Vector3(groundState.downhillDir.x, 0, groundState.downhillDir.z).normalized;
+        // Calculating the movement's (not the ground's) angle
+        // in comparison with the same movement in flat.
+        float slideDirAngle = Vector3.Angle(movementState.movement, movementState.flatMovement);
+
+        if (movementState.movement.y < 0)
+            slideDirAngle *= -1;
+
+        bool slideAccelerating =
+            slideDirAngle < stats.SlideZeroAccelerationAngle;
+
+        Vector3 acceleratedMovement = currentMovement;
+        if (slideAccelerating)
+        {
+            float accelerationAmount = Mathf.Clamp01(
+                (slideDirAngle - stats.SlideZeroAccelerationAngle) /
+                (-90 - stats.SlideZeroAccelerationAngle));
+
+            acceleration = stats.SlideAccelerationDownwards * accelerationAmount;
+
+            // Increasing the current slide velocity.
+            acceleratedMovement = Vector3.MoveTowards(
+                currentMovement,
+                currentMovement.normalized * stats.SlideMaxSpeed,
+                acceleration * Time.deltaTime);
+        }
+        else
+        {
+            float accelerationAmount = Mathf.Clamp01(
+                (slideDirAngle - stats.SlideZeroAccelerationAngle) /
+                (stats.SlopeAngleLimit - stats.SlideZeroAccelerationAngle));
+
+            acceleration = stats.SlideDecelerationAtSlopeLimit * accelerationAmount;
+
+            // Sliding the current slide velocity towards zero.
+            acceleratedMovement = Vector3.MoveTowards(
+                currentMovement, Vector3.zero,
+                acceleration * Time.deltaTime);
+        }
+
+        // Cancelling sliding state when velocity is too low.
+        if (movementState.flatMovement.magnitude
+            < stats.SlideStopSpeedThreshold)
+        {
+            movementState.sliding = false;
+        }
+
+        return acceleratedMovement;
+    }
+
+    private Vector3 SteepSlopeMovement(Vector3 desiredMovementDirection)
+    {
+        Vector3 downhill = new Vector3(
+            groundState.downhillDir.x, 0f, groundState.downhillDir.z).normalized;
+
+        // The axis perpendicular to the downhill direction.
+        Vector3 side = Vector3.Cross(Vector3.up, downhill);
+
+        Vector3 velocity = movementState.flatMovement;
+        float downSpeed = Vector3.Dot(velocity, downhill);
+        float sideSpeed = Vector3.Dot(velocity, side);
+
+        // Always accelerating downhill.
+        downSpeed = Mathf.MoveTowards(
+            downSpeed, stats.HeavySlideMaxSpeed,
+            stats.SlideAccelerationDownwards * Time.deltaTime);
+
+        float sideInput = Vector3.Dot(desiredMovementDirection, side);
+        float targetSideSpeed = sideInput * stats.SlideMaxSpeed;
+        sideSpeed = Mathf.MoveTowards(
+            sideSpeed, targetSideSpeed,
+            stats.SlideMovementAcceleration * Time.deltaTime);
+
+        return downhill * downSpeed + side * sideSpeed;
     }
 
     /// <summary> Get the player's speed depending on movement type. </summary>
     private float GetCurrentSpeed()
     {
+        if (movementState.crouched) return stats.CrouchingSpeed;
+
         switch (movementState.movementType)
         {
             case MovementType.Walking:
@@ -327,6 +692,13 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
                 return stats.AirDecceleration;
         }
 
+        if (movementState.crouched &&
+            movementState.movementType != MovementType.Tired)
+        {
+            if (accelerating) return stats.CrouchingAcceleration;
+            else return stats.CrouchingDeceleration;
+        }
+
         switch (movementState.movementType)
         {
             case MovementType.Walking:
@@ -352,233 +724,13 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
     #endregion
 
-    // External Dependency Dependant
-
-    #region SurroundingsCheck
-
-    /// <summary> Cast the grounder that collects raw ground data. </summary>
-    /// <returns> The RaycastHit containing the ground's data. </returns>
-    private RaycastHit CastGrounder(Vector3 grounderWorldDirection)
-    {
-        Vector3 normalizedGrounderDir = grounderWorldDirection.normalized;
-
-        // Calculate the grounder sphere origin.
-        Vector3 origin =
-            controller.bounds.center +
-            normalizedGrounderDir *
-            (controller.bounds.extents.y - controller.radius);
-
-        // Cast the capsule that will detect the ground.
-        Physics.SphereCast(
-            origin,
-            controller.radius,
-            normalizedGrounderDir,
-            out RaycastHit hit, // Save the raw ground info in a RaycastHit variable.
-            stats.GrounderDistance,
-            ~stats.NotWalkableLayer,
-            QueryTriggerInteraction.Ignore
-            );
-
-        return hit;
-    }
-
-    /// <summary> Main function for checking and saving GroundState info. </summary>
-    private void CheckGround()
-    {
-        bool previouslyGrounded = groundState.grounded;
-
-        // We'll collect all important ground state info...
-        CollectGroundState();
-
-        if (groundState.grounded) GroundedConsequences(previouslyGrounded);
-        else UngroundedConsequences(previouslyGrounded);
-    }
-
-    /// <summary> Process and save the ground info into GroundState. </summary>
-    private void CollectGroundState()
-    {
-        RaycastHit hit = CastGrounder(Vector3.down);
-        // Detecting whether the player is grounded or not.
-        if (hit.collider != null && movementState.dynamicVelocity.y <= 0)
-        {
-            groundState.grounded = true;
-        }
-        else
-        {
-            // If he's not grounded, we'll reset all ground info,
-            // as if it was a flat surface.
-            groundState.grounded = false;
-            groundState.groundNormal = Vector3.up;
-            groundState.downhillDir = Vector3.right;
-            groundState.groundAngle = 0;
-            groundState.walkableSlope = false;
-            return;
-        }
-
-        GroundState previousGroundState = groundState;
-
-        // Normal
-        groundState.groundNormal =
-            hit.normal;
-
-        // Downhill Direction (Tangent)
-        groundState.downhillDir = 
-            Vector3.ProjectOnPlane(Vector3.down, hit.normal).normalized;
-
-        // Ground Angle
-        groundState.groundAngle =
-            Vector3.Angle(Vector3.up, hit.normal);
-
-        // Is the slope Walkable?
-        groundState.walkableSlope =
-            groundState.groundAngle < stats.SlopeAngleLimit;
-
-        // If the player is on an edge, we'll preserve some of the last ground info,
-        // to avoid reading nonexistant hills.
-        if (OnEdge())
-        {
-            groundState.groundAngle = previousGroundState.groundAngle;
-            groundState.walkableSlope = previousGroundState.walkableSlope;
-        }
-    }
-
-    /// <summary> Check if the player is grounded but there isn't ground directly
-    /// under the player's center, so it is on the edge of a platform. </summary>
-    private bool OnEdge()
-    {
-        if (!groundState.grounded) return false;
-
-        // The bottom of the player's capsule.
-        Vector3 origin =
-            controller.bounds.center +
-            Vector3.down * controller.bounds.extents.y;
-
-        /*
-            Depending on the ground inclination, the grounder raycast
-            will have to be longer, as the ground in the center of the
-            player's capsule will be there, but much further down.
-            We use the Tangent function because it directly gives us the
-            distance at which the raycast will touch the ground with a
-            constant slope angle.
-            We then multiply it with the controller radius because that's
-            the size of the circle we're using to compare the angles.
-         */
-        float grounderDistance =
-            Mathf.Min(
-                stats.GrounderDistance + stats.StepHeight +
-                Mathf.Tan(groundState.groundAngle * Mathf.Deg2Rad)
-                * controller.radius,
-                10);
-
-        Debug.DrawRay(
-            origin,
-            Vector3.down * grounderDistance,
-            Color.magenta,
-            0.03f);
-
-        // A simple raycast downwards.
-        return !Physics.Raycast(
-            origin,
-            Vector3.down * grounderDistance,
-            grounderDistance,
-            ~stats.NotWalkableLayer,
-            QueryTriggerInteraction.Ignore
-            );
-    } 
-
-    /// <summary> Things to do when the player IS GROUNDED </summary>
-    private void GroundedConsequences(bool previouslyGrounded)
-    {
-        // The player will surely not be jumping.
-        movementState.jumping = false;
-
-        // If the player just STARTED being grounded.
-        if (!previouslyGrounded)
-        {
-            // Call the interface's action.
-            JustGrounded?.Invoke(movementState.dynamicVelocity.y);
-        }
-
-        // While grounded, there will not be vertical dynamic velocity applied.
-        movementState.dynamicVelocity.y = 0;
-    }
-
-    /// <summary> Things to do when the player IS NOT GROUNDED </summary>
-    private void UngroundedConsequences(bool previouslyGrounded)
-    {
-        // If the player just STOPPED being grounded.
-        if (previouslyGrounded)
-        {
-            // Call the interface's action.
-            JustUngrounded?.Invoke();
-
-            // Save the time when we stop being grounded for coyote time.
-            timeWhenGroundLeft = Time.time;
-
-            // Smooth transition from grounded to airborne,
-            // conserving the vertical velocity the player had while walking.
-            movementState.dynamicVelocity.y += movementState.movement.y;
-        }
-    }
-
-    /// <summary> Check if there's a roof over the player's head
-    /// and store this info. </summary>
-    private void CheckRoof()
-    {
-        // If the collider returned from the cast isn't null it means there's a roof.
-        bool roofTouched = CastGrounder(Vector3.up).collider != null;
-
-        groundState.touchingRoof = roofTouched;
-    }
-
-    #endregion
-
-    #region Project Movement
-
-    /// <summary> Gets the processed input movement and
-    /// adapts it to the ground surface so it runs along its tangent. </summary>
-    private void ProjectMovement()
-    {
-        // The processed movement will be applied.
-        movementState.movement = movementState.flatMovement;
-        // If the ground isn't flat, we'll rotate the vector.
-        if (groundState.groundAngle != 0)
-        {
-            // We'll make the vector's UP direction be the ground's normal.
-            Quaternion groundRotation =
-                Quaternion.FromToRotation(Vector3.up, groundState.groundNormal);
-
-            // And with this quaternion the vector is rotated
-            // while preserving the magnitude.
-            movementState.movement =
-                groundRotation * movementState.flatMovement;
-        }
-    }
-
-    #endregion
-
-    #region Gravity
-
-    /// <summary> Slightly lower the y value of the velocity
-    /// vector to account for gravity. </summary>
-    private void ApplyGravity()
-    {
-        if (groundState.grounded) return;
-
-        movementState.dynamicVelocity += stats.Gravity * Time.deltaTime * Vector3.up;
-    }
-
-    #endregion
-
     #region Jump
 
     private float bufferedJumpMoment = float.MinValue;
     private float timeWhenGroundLeft = float.MinValue;
 
-    private bool JumpBuffered =>
-        Time.time - stats.JumpBufferingTime < bufferedJumpMoment;
-    private bool CanUseCoyoteTime =>
-        Time.time - stats.CoyoteTime < timeWhenGroundLeft && !movementState.jumping;
+    private bool JumpBuffered => Time.time - stats.JumpBufferingTime < bufferedJumpMoment;
+    private bool CanUseCoyoteTime => Time.time - stats.CoyoteTime < timeWhenGroundLeft;
 
     /// <summary> Checking whether the player will jump this frame. </summary>
     void JumpingLogic()
@@ -597,13 +749,15 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             bufferedJumpMoment = Time.time;
         }
 
+        if (!jumpPressed) return;
+
         // If the jump input was just given, it was buffered, or was
         // given while coyote time still applies, we perform the jump.
-        if (jumpPressed &&
-            (groundState.grounded || CanUseCoyoteTime) &&
-            !movementState.sliding)
+        if (groundState.grounded || CanUseCoyoteTime)
         {
             Jump();
+            // Consume the buffered jump
+            bufferedJumpMoment = float.MinValue;
         }
     }
 
@@ -612,13 +766,16 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     void Jump()
     {
         // Formula for the desired jump height: Vel.y = Sqrt(height * -2 * gravity)
-        movementState.dynamicVelocity.y =
-            Mathf.Sqrt((
+        float jumpForce = Mathf.Sqrt((
             movementState.movementType == MovementType.Tired ?
             stats.TiredJumpForce :
             stats.JumpForce
             ) * -2f * stats.Gravity);
-        
+
+        movementState.dynamicVelocity = groundState.walkableSlope ?
+            transform.up * jumpForce :
+            groundState.groundNormal * jumpForce;
+
         // Call the interface's action.
         Jumped?.Invoke();
 
@@ -641,8 +798,6 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
     #endregion
 
-    // Final
-
     #region Apply Velocity
 
     /// <summary> Apply the velocity processed during the frame
@@ -660,6 +815,12 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
         finalVelocity += groundSnapForce;
 
+        Debug.DrawRay(
+            transform.position,
+            finalVelocity,
+            Color.red,
+            0.03f);
+
         // Applying the final movement to the controller.
         controller.Move(finalVelocity * Time.deltaTime);
     }
@@ -667,15 +828,6 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     #endregion
 
     #region Debug
-
-    private void EndFrameDebug()
-    {
-        Debug.DrawRay(
-            transform.position,
-            movementState.movement,
-            Color.red,
-            0.03f);
-    }
 
     private void OnDrawGizmos()
     {
@@ -696,7 +848,6 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 }
 
 #region Inteface Declaration
-
 public enum MovementType { Walking, Running, Tired }
 
 /// <summary>
@@ -707,10 +858,7 @@ public enum MovementType { Walking, Running, Tired }
 public interface IPlayer
 {
     /// <summary> Check whether the player is GROUNDED and MOVING WITH INPUT. </summary>
-    public bool IsWalking();
-    /// <summary> A value from 0 to 1 that indicates how fast the player is walking
-    /// compared to the max walking speed. </summary>
-    public float WalkingSpeed();
+    public bool IsMoving();
     /// <summary> Check if the player is grounded. </summary>
     public bool IsGrounded();
 
@@ -718,7 +866,7 @@ public interface IPlayer
     /// Whether player's input will affect the character controller or not.
     /// If CanMove disabled, player movement will work as if no inputs were given.
     /// </summary>
-    public void CanMove(bool canMove);
+    public void SetCanMove(bool canMove);
 
     /// <summary> Set the player's movement state. </summary>
     public MovementType GetMovementType();
@@ -730,7 +878,20 @@ public interface IPlayer
 
     /// <summary> Set new absolute velocity and override previous velocity. </summary>
     public void SetVelocity(Vector3 newVelocity);
+    /// <summary> Get the total velocity vector, including movement and dynamic. </summary>
+    public Vector3 GetTotalVelocity();
+    /// <summary> Get the total current speed value, including movement and dynamic. </summary>
+    public float GetTotalSpeed();
 
+    public void SnapRotationChange(float rotationChange);
+
+    public bool CanSlide();
+    public void SetCrouched(bool sliding);
+    public bool GetCrouched();
+    public bool GetSliding();
+    public bool GetCanMove();
+    public Vector3 GetDynamicVelocity();
+    public bool AddingMovementInput();
 
     // EVENTS
 
@@ -738,7 +899,7 @@ public interface IPlayer
     public event Action Jumped;
 
     /// <summary> Fires every time the player STARTS being grounded. </summary>
-    public event Action<float> JustGrounded;
+    public event Action JustGrounded;
 
     /// <summary> Fires every time the player STOPS being grounded. </summary>
     public event Action JustUngrounded;

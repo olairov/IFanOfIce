@@ -33,18 +33,33 @@ public class PlayerStats : ScriptableObject
     [SerializeField] public float AirAcceleration = 3f;
     [SerializeField] public float AirDecceleration = 2f;
     [SerializeField] public float AirMaxSpeedMultiplier = 1f;
+    [SerializeField] public float MaxFallingSpeed = -50f;
     [Tooltip("When collided with a roof while jumping, how much of the upwards velocity will be instantly applied downwards?")]
     [SerializeField] public float HeadBonkDownwardsVelocityMultiplier = 0.3f;
 
+    [Header("Crouch")]
+    [SerializeField] public float CrouchingSpeed = 5;
+    [SerializeField] public float CrouchingAcceleration = 5;
+    [SerializeField] public float CrouchingDeceleration = 5;
+
     [Header("Sliding")]
     [SerializeField] public float SlopeAngleLimit = 45f;
-    [SerializeField] public float SlideSpeed = 30f;
-    [SerializeField] public float SlideMovementSpeed = 7f;
-    [SerializeField] public float SlideMovementAcceleration = 4f;
-    [SerializeField] public float SlideMovementDeceleration = 3f;
+    [SerializeField] public float SlideStartSpeedBoost = 1.5f;
+    [SerializeField] public float SlideMaxSpeed = 30f;
+    [SerializeField] public float HeavySlideMaxSpeed = 15f;
+    [SerializeField] public float SlideMovementAcceleration = 10f;
+    [SerializeField] public float SlideZeroAccelerationAngle = -15f;
+    [SerializeField] public float SlideDecelerationAtSlopeLimit = 15f;
+    [SerializeField] public float SlideAccelerationDownwards = 19.614f;
+    [SerializeField] public float SlideStartSpeedThreshold = 5f;
+    [SerializeField] public float SlideStopSpeedThreshold = 2.5f;
 
     [Header("Technical")]
-    [SerializeField] public LayerMask NotWalkableLayer;
+    [SerializeField] public float GroundedDynamicDeceleration = 6;
+    [SerializeField] public float AirborneDynamicDeceleration = 2;
+
+    [Header("Technical")]
+    [SerializeField] public LayerMask GroundExclusionLayer;
     [SerializeField] public float GrounderDistance = 0.1f;
     [SerializeField] public float GroundSnapForce = 4;
 }

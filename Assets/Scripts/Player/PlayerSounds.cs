@@ -32,13 +32,13 @@ public class PlayerSounds : MonoBehaviour
 
     private void StepSounds()
     {
-        if (!playerInterface.IsWalking())
+        if (!playerInterface.IsMoving())
         {
             timeToNextStep = timeBetweenSteps;
             return;
         }
 
-        float timeSubstracted = Time.deltaTime * playerInterface.WalkingSpeed();
+        float timeSubstracted = Time.deltaTime * playerInterface.GetTotalSpeed();
         if (playerInterface.GetMovementType() == MovementType.Running)
             timeSubstracted *= stepSpeedMultiplierRunning;
         else if (playerInterface.GetMovementType() == MovementType.Tired)
@@ -52,7 +52,7 @@ public class PlayerSounds : MonoBehaviour
         }
     }
 
-    private void FallOnGroundSound(float fallSpeed)
+    private void FallOnGroundSound()
     {
         PlayRandomizedSound(fallOnGroundSound);
     }

@@ -33,14 +33,24 @@ MonoBehaviour:
   AirAcceleration: 25
   AirDecceleration: 7
   AirMaxSpeedMultiplier: 1
+  MaxFallingSpeed: -50
   HeadBonkDownwardsVelocityMultiplier: 0.3
+  CrouchingSpeed: 5
+  CrouchingAcceleration: 30
+  CrouchingDeceleration: 30
   SlopeAngleLimit: 45
-  SlideSpeed: 30
-  SlideMovementSpeed: 7
+  SlideStartSpeedBoost: 1.2
+  SlideMaxSpeed: 30
   SlideMovementAcceleration: 27
-  SlideMovementDeceleration: 20
-  NotWalkableLayer:
+  SlideZeroAccelerationAngle: -15
+  SlideDecelerationAtSlopeLimit: 50
+  SlideAccelerationDownwards: 19.614
+  SlideStartSpeedThreshold: 6
+  SlideStopSpeedThreshold: 4
+  GroundedDynamicDeceleration: 50
+  AirborneDynamicDeceleration: 10
+  GroundExclusionLayer:
     serializedVersion: 2
-    m_Bits: 54
+    m_Bits: 62
   GrounderDistance: 0.1
   GroundSnapForce: 4

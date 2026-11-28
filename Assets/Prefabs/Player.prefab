@@ -364,6 +364,7 @@ GameObject:
   - component: {fileID: 7452446910997790225}
   - component: {fileID: 6979606580706835366}
   - component: {fileID: 5455029795398927730}
+  - component: {fileID: 2968163912675715842}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -472,6 +473,25 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &2968163912675715842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452446910997790226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06866a2f402b7474f8e5df59873ce458, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HeightChangingTransform: {fileID: 7994664998226003022}
+  characterController: {fileID: 7452446910997790224}
+  myCollider: {fileID: 0}
+  playerStats: {fileID: 11400000, guid: 9083e01d8bdce8a4388330b76ea4fa69, type: 2}
+  playerScript: {fileID: 7452446910997790225}
+  crouchedHeight: 1
+  crouchAnimSpeed: 10
 --- !u!1 &7452446911461322810
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,7 +699,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBodyController
   canMove: 1
-  stepMovementSpeed: 10
+  stepMovementSpeed: 1
   stepMovementAmplitude: {x: 0.05, y: 0.05}
   jumpAnimator: {fileID: 8258535459581837905}
   playerScript: {fileID: 7452446910997790225}
