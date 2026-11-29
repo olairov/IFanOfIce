@@ -442,8 +442,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   infiniteStamina: 0
-  secondsToLoseStamina: 3
-  secondsToWinStamina: 5
+  secondsToLoseStamina: 4
+  secondsToWinStamina: 3
   secondsToStartRecoveringStamina: 1
   playerScript: {fileID: 7452446910997790225}
   stamina: 1

@@ -4,21 +4,25 @@ using System.Collections.Generic;
 
 public class StaminaDisplayer : MonoBehaviour
 {
-    [SerializeField] private PlayerRunning runningScript;
     [SerializeField] private RectTransform fillerTransform;
     [SerializeField] private float timeToFadeAway, tiredFlickerSpeed;
-
-    private float originalFillerSize;
-
     [SerializeField] private List<Image> images;
+
     private List<TransparentUIObj> uiObjectsList = new();
 
-    private float UIFadeProgress, timeWhenStoppedRunning = float.MinValue;
+    private float UIFadeProgress,
+        timeWhenStoppedRunning = float.MinValue,
+        timeWhenTired = float.MinValue,
+        originalFillerSize;
     private bool fadingIn;
+    private PlayerRunning runningScript;
 
     void Start()
     {
         originalFillerSize = fillerTransform.sizeDelta.x;
+
+        if (GameManager.Instance)
+            runningScript = GameManager.Instance.playerRunningScript;
 
         foreach (Image image in images)
         {
@@ -30,6 +34,7 @@ public class StaminaDisplayer : MonoBehaviour
 
         runningScript.StartedRunning += StartRunning;
         runningScript.StoppedRunning += StopRunning;
+        runningScript.GotTired += Tired;
     }
 
     void Update()
@@ -43,7 +48,9 @@ public class StaminaDisplayer : MonoBehaviour
         if (!runningScript.Tired) FadeUI();
         else
         {
-            float flickerAmount = Mathf.Clamp01((Mathf.Cos(Time.time * tiredFlickerSpeed) + 1f) / 2f);
+            float flickerAmount = Mathf.Clamp01((
+                Mathf.Cos((Time.time - timeWhenTired) * tiredFlickerSpeed)
+                + 1f) / 2f);
             ChangeUITransparency(flickerAmount);
         }
     }
@@ -56,6 +63,11 @@ public class StaminaDisplayer : MonoBehaviour
     void StopRunning()
     {
         timeWhenStoppedRunning = Time.time;
+    }
+
+    void Tired()
+    {
+        timeWhenTired = Time.time;
     }
 
     void FadeUI()
@@ -82,6 +94,7 @@ public class StaminaDisplayer : MonoBehaviour
     {
         runningScript.StartedRunning -= StartRunning;
         runningScript.StoppedRunning -= StopRunning;
+        runningScript.GotTired -= Tired;
     }
 }
 

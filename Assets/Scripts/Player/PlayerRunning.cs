@@ -23,6 +23,7 @@ public class PlayerRunning : MonoBehaviour
 
     public event Action StartedRunning;
     public event Action StoppedRunning;
+    public event Action GotTired;
 
     private void Start()
     {
@@ -40,7 +41,11 @@ public class PlayerRunning : MonoBehaviour
             if (!running) StartedRunning?.Invoke();
             running = true;
             if (!infiniteStamina) stamina -= Time.deltaTime / secondsToLoseStamina;
-            if (stamina <= 0) tired = true;
+            if (stamina <= 0)
+            {
+                tired = true;
+                GotTired?.Invoke();
+            }
         }
         else
         {

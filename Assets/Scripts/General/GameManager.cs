@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
     public Transform iceTransform { get { return IceTransform; } }
     [SerializeField] private Transform PlayerTransform;
     public Transform playerTransform { get { return PlayerTransform; } }
+    [SerializeField] private PlayerRunning PlayerRunningScript;
+    public PlayerRunning playerRunningScript { get { return PlayerRunningScript; } }
     [SerializeField] private FanSystem FanScript;
     public FanSystem fanScript { get { return FanScript; } }
     [SerializeField] private IceBlock IceScript;
