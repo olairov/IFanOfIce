@@ -1,10 +1,11 @@
 using UnityEngine;
-using System.Collections;
 using System;
 using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
+    #region Declarations
+
     public static GameManager Instance { get; private set; }
 
     [Header("REFERENCES")]
@@ -12,6 +13,8 @@ public class GameManager : MonoBehaviour
     public Transform iceTransform { get { return IceTransform; } }
     [SerializeField] private Transform PlayerTransform;
     public Transform playerTransform { get { return PlayerTransform; } }
+    [SerializeField] private PlayerManager PlayerManagerScript;
+    public PlayerManager playerManagerScript { get { return PlayerManagerScript; } }
     [SerializeField] private PlayerRunning PlayerRunningScript;
     public PlayerRunning playerRunningScript { get { return PlayerRunningScript; } }
     [SerializeField] private FanSystem FanScript;
@@ -37,9 +40,8 @@ public class GameManager : MonoBehaviour
     private float iceBlockLifeWhenCheckpoint = 1;
 
     [Header("RESPAWN & DEATH")]
-    public bool IsDead => respawningSequenceActive;
-    private bool respawningSequenceActive;
-    [SerializeField] private float timeToSpawnAfterIceBreak = 3;
+    public bool IsDead => dead;
+    private bool dead;
     [SerializeField] private float minRespawnIceBlockLife = 0.15f;
     private DeathReason lastDeathReason = DeathReason.IceBreak;
     public enum DeathReason
@@ -68,6 +70,10 @@ public class GameManager : MonoBehaviour
     public event Action<Vector3, Vector3> Respawned;
 
     private List<int> visitedCheckpoints = new();
+
+    #endregion
+
+    #region Init
 
     private void Awake()
     {
@@ -113,6 +119,18 @@ public class GameManager : MonoBehaviour
         coins = PlayerPrefs.GetInt("money", 0);
     }
 
+    #endregion
+
+    #region Game Progress
+
+    public void DamageIceBlock(float damage)
+    {
+        iceBlockLife -= damage;
+        iceBlockLife = Mathf.Clamp01(iceBlockLife);
+
+        if (iceBlockLife <= 0) IceMelted();
+    }
+
     public void NewCheckpoint(int checkpointIdx, Vector3 iceRespawnPos, Vector3 playerRespawnPos)
     {
         if (checkpointIdx <= currentCheckpointIdx && !AllowPreviousCheckpoints)
@@ -136,31 +154,10 @@ public class GameManager : MonoBehaviour
         Checkpoint?.Invoke();
     }
 
-    public void DamageIceBlock(float damage)
-    {
-        iceBlockLife -= damage;
-        iceBlockLife = Mathf.Clamp01(iceBlockLife);
+    #endregion
 
-        if (iceBlockLife <= 0) IceMelted();
-    }
+    #region Economy
 
-    IEnumerator Respawn()
-    {
-        respawningSequenceActive = true;
-        Time.timeScale = 0.5f;
-
-        GameOver?.Invoke(lastDeathReason);
-
-        yield return new WaitForSecondsRealtime(timeToSpawnAfterIceBreak);
-
-        iceBlockLife = Mathf.Max(minRespawnIceBlockLife, iceBlockLifeWhenCheckpoint);
-        Respawned?.Invoke(currentIceRespawnPos, currentPlayerRespawnPos);
-
-        Time.timeScale = 1f;
-        respawningSequenceActive = false;
-    }
-
-    // ECONOMY
     public int GetCoins()
     {
         return coins;
@@ -172,25 +169,66 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt("money", this.coins);
     }
 
+    #endregion
+
+    #region Lose
+
     // LOSE FUNCTIONS
     private void IceMelted()
     {
-        if (respawningSequenceActive) return;
+        if (dead) return;
         lastDeathReason = DeathReason.IceMelt;
-        StartCoroutine(Respawn());
+        Lose();
     }
 
     public void IceDied()
     {
-        if (respawningSequenceActive) return;
+        if (dead) return;
         lastDeathReason = DeathReason.IceBreak;
-        StartCoroutine(Respawn());
+        Lose();
     }
 
     public void PlayerDied()
     {
-        if (respawningSequenceActive) return;
+        if (dead) return;
         lastDeathReason = DeathReason.PlayerFall;
-        StartCoroutine(Respawn());
+        Lose();
     }
+
+    private void Lose()
+    {
+        if (dead) return;
+        dead = true;
+        Time.timeScale = 0.5f;
+
+        GameOver?.Invoke(lastDeathReason);
+    }
+
+    #endregion
+
+    #region UI
+
+    public void Respawn()
+    {
+        if (!dead) return;
+
+        if (playerManagerScript) playerManagerScript.UnockPlayer();
+        iceBlockLife = Mathf.Max(minRespawnIceBlockLife, iceBlockLifeWhenCheckpoint);
+        Respawned?.Invoke(currentIceRespawnPos, currentPlayerRespawnPos);
+
+        Time.timeScale = 1f;
+        dead = false;
+    }
+
+    public void Exit()
+    {
+
+    }
+
+    public void Options()
+    {
+
+    }
+
+    #endregion
 }

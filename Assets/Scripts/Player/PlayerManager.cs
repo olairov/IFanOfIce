@@ -4,11 +4,15 @@ public class PlayerManager : MonoBehaviour
 {
     [SerializeField] private float yDiePosition = -10;
     [SerializeField] private CharacterController Controller;
+    [SerializeField] private PlayerMovementController movementScript;
+    [SerializeField] private PlayerLook cameraScript;
 
     void Start()
     {
         if (!Controller)
             Controller = GetComponent<CharacterController>();
+        if (!movementScript)
+            movementScript = GetComponent<PlayerMovementController>();
         if (!Controller)
         {
             Debug.LogWarning("Character Component not found! Destroying Player Manager.");
@@ -22,7 +26,7 @@ public class PlayerManager : MonoBehaviour
     void Update()
     {
         if (transform.position.y < yDiePosition && GameManager.Instance)
-            GameManager.Instance.IceDied();
+            GameManager.Instance.PlayerDied();
     }
 
     private void Respawn(Vector3 iceRespawnPos, Vector3 playerRespawnPos)
@@ -44,5 +48,17 @@ public class PlayerManager : MonoBehaviour
     {
         if (GameManager.Instance)
             GameManager.Instance.Respawned -= Respawn;
+    }
+
+    public void LockPlayer()
+    {
+        if (movementScript) movementScript.SetCanMove(false);
+        if (cameraScript) cameraScript.locked = true;
+    }
+
+    public void UnockPlayer()
+    {
+        if (movementScript) movementScript.SetCanMove(true);
+        if (cameraScript) cameraScript.locked = false;
     }
 }

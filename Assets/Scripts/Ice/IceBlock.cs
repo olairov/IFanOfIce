@@ -56,16 +56,16 @@ public class IceBlock : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.Instance && GameManager.Instance.IsDead) return;
+        if (!GameManager.Instance || GameManager.Instance.IsDead) return;
 
         HeatingLerp();
         LoosingLife();
         ChangeSize();
 
-        if (!GameManager.Instance) return;
-        if (transform.position.y < yDiePosition)
+        if (!myRb) return;
+        if (myRb.position.y < yDiePosition)
             GameManager.Instance.IceDied();
-        GameManager.Instance.SavedCubePos = transform.position;
+        GameManager.Instance.SavedCubePos = myRb.position;
     }
 
     void HeatingLerp()

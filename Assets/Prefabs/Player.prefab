@@ -161,6 +161,7 @@ MonoBehaviour:
   gamepadSensitivity: 100
   minVerticalLookAngle: -70
   maxVerticalLookAngle: 70
+  locked: 0
 --- !u!1 &4988861024927519881
 GameObject:
   m_ObjectHideFlags: 0
@@ -507,6 +508,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   yDiePosition: -10
   Controller: {fileID: 0}
+  movementScript: {fileID: 0}
+  cameraScript: {fileID: 3216355910747854457}
 --- !u!1 &7452446911461322810
 GameObject:
   m_ObjectHideFlags: 0

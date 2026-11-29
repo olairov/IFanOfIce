@@ -20,6 +20,8 @@ public class PlayerLook : MonoBehaviour
 
     public static float sensitivityMultiplyer = 1;
 
+    public bool locked;
+
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -34,7 +36,7 @@ public class PlayerLook : MonoBehaviour
 
     void Update()
     {
-        if (Time.timeScale <= 0) return;
+        if (Time.timeScale <= 0 || locked) return;
 
         // Get Look Input
         Vector2 lookInput = input.Player.Look.ReadValue<Vector2>() * mouseSensitivity;
