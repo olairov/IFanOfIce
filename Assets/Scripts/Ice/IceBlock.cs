@@ -27,7 +27,7 @@ public class IceBlock : MonoBehaviour
 
     private int coolingSources = 0;
     private float heatingProcessLerp;
-    public float CoolingProcessLerp { get { return heatingProcessLerp; } }
+    public float HeatingProcessLerp { get { return heatingProcessLerp; } }
     public float TotalTimeToStartMelting { get { return timeToStartMelting; } }
 
     private Vector3 originalSize;

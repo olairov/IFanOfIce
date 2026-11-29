@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
     public Transform playerTransform { get { return PlayerTransform; } }
     [SerializeField] private FanSystem FanScript;
     public FanSystem fanScript { get { return FanScript; } }
+    [SerializeField] private IceBlock IceScript;
+    public IceBlock iceScript { get { return IceScript; } }
 
     [Header("LIFE")]
     private float maxLife = 1;
@@ -27,6 +29,7 @@ public class GameManager : MonoBehaviour
     [Header("CHECKPOINT")]
     [SerializeField] private bool AllowPreviousCheckpoints;
     private int currentCheckpointIdx = -1;
+    public int CheckpointIdx { get { return currentCheckpointIdx; } }
     private Vector3 currentIceRespawnPos;
     private Vector3 currentPlayerRespawnPos;
     private float iceBlockLifeWhenCheckpoint = 1;
