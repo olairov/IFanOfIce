@@ -176,21 +176,18 @@ public class GameManager : MonoBehaviour
     // LOSE FUNCTIONS
     private void IceMelted()
     {
-        if (dead) return;
         lastDeathReason = DeathReason.IceMelt;
         Lose();
     }
 
     public void IceDied()
     {
-        if (dead) return;
         lastDeathReason = DeathReason.IceBreak;
         Lose();
     }
 
     public void PlayerDied()
     {
-        if (dead) return;
         lastDeathReason = DeathReason.PlayerFall;
         Lose();
     }
