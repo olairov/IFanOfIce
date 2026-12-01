@@ -40,13 +40,13 @@ public class GameManager : MonoBehaviour
     private float iceBlockLifeWhenCheckpoint = 1;
 
     [Header("RESPAWN & DEATH")]
-    public bool IsDead => dead;
+    public bool IsDead => gameOver && dead;
+    private bool gameOver;
     private bool dead;
     [SerializeField] private float minRespawnIceBlockLife = 0.15f;
-    private DeathReason lastDeathReason = DeathReason.IceBreak;
     public enum DeathReason
     {
-        PlayerFall, IceBreak, IceMelt
+        PlayerDie, IceBreak, IceMelt
     }
 
     [Header("GAME STATE")]
@@ -60,6 +60,7 @@ public class GameManager : MonoBehaviour
         set { enteredStationIdx = value; }
         get { return enteredStationIdx; }
     }
+    private int secondsWhenStarted;
 
     [Header("DANGER ZONE")]
     [SerializeField] private bool eraseAllStats;
@@ -68,6 +69,7 @@ public class GameManager : MonoBehaviour
     public event Action Checkpoint;
     public event Action<DeathReason> GameOver;
     public event Action<Vector3, Vector3> Respawned;
+    public event Action<int> Win;
 
     private List<int> visitedCheckpoints = new();
 
@@ -117,6 +119,7 @@ public class GameManager : MonoBehaviour
         iceBlockLifeWhenCheckpoint = iceBlockLife;
 
         coins = PlayerPrefs.GetInt("money", 0);
+        secondsWhenStarted = (int)Time.time;
     }
 
     #endregion
@@ -128,7 +131,7 @@ public class GameManager : MonoBehaviour
         iceBlockLife -= damage;
         iceBlockLife = Mathf.Clamp01(iceBlockLife);
 
-        if (iceBlockLife <= 0) IceMelted();
+        if (iceBlockLife <= 0) Lose(DeathReason.IceMelt);
     }
 
     public void NewCheckpoint(int checkpointIdx, Vector3 iceRespawnPos, Vector3 playerRespawnPos)
@@ -171,34 +174,26 @@ public class GameManager : MonoBehaviour
 
     #endregion
 
-    #region Lose
+    #region Game End
 
     // LOSE FUNCTIONS
-    private void IceMelted()
+    public void Lose(DeathReason endReason)
     {
-        lastDeathReason = DeathReason.IceMelt;
-        Lose();
-    }
-
-    public void IceDied()
-    {
-        lastDeathReason = DeathReason.IceBreak;
-        Lose();
-    }
-
-    public void PlayerDied()
-    {
-        lastDeathReason = DeathReason.PlayerFall;
-        Lose();
-    }
-
-    private void Lose()
-    {
-        if (dead) return;
-        dead = true;
+        if (gameOver) return;
+        gameOver = dead = true;
         Time.timeScale = 0.5f;
 
-        GameOver?.Invoke(lastDeathReason);
+        GameOver?.Invoke(endReason);
+    }
+
+    public void EnterWinZone()
+    {
+        if (gameOver) return;
+        gameOver = true;
+        Time.timeScale = 0.5f;
+
+        int elapsedSeconds = (int)Time.time - secondsWhenStarted;
+        Win?.Invoke(elapsedSeconds);
     }
 
     #endregion
@@ -207,13 +202,15 @@ public class GameManager : MonoBehaviour
 
     public void Respawn()
     {
-        if (!dead) return;
+        if (!gameOver) return;
 
         if (playerManagerScript) playerManagerScript.UnockPlayer();
         iceBlockLife = Mathf.Max(minRespawnIceBlockLife, iceBlockLifeWhenCheckpoint);
         Respawned?.Invoke(currentIceRespawnPos, currentPlayerRespawnPos);
 
         Time.timeScale = 1f;
+        secondsWhenStarted = (int)Time.time;
+        gameOver = false;
         dead = false;
     }
 

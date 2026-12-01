@@ -26,7 +26,7 @@ public class PlayerManager : MonoBehaviour
     void Update()
     {
         if (transform.position.y < yDiePosition && GameManager.Instance)
-            GameManager.Instance.PlayerDied();
+            GameManager.Instance.Lose(GameManager.DeathReason.PlayerDie);
     }
 
     private void Respawn(Vector3 iceRespawnPos, Vector3 playerRespawnPos)

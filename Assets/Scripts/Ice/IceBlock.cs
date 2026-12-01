@@ -64,7 +64,7 @@ public class IceBlock : MonoBehaviour
 
         if (!myRb) return;
         if (myRb.position.y < yDiePosition)
-            GameManager.Instance.IceDied();
+            GameManager.Instance.Lose(GameManager.DeathReason.IceBreak);
         GameManager.Instance.SavedCubePos = myRb.position;
     }
 
