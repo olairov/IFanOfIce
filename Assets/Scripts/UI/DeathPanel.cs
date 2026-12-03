@@ -57,13 +57,13 @@ public class DeathPanel : MonoBehaviour
         if (playerManagerScript) playerManagerScript.LockPlayer();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        if (menuSlider) menuSlider.SlideIn();
+        if (menuSlider) menuSlider.SlideIn(true);
     }
 
     void Respawned(Vector3 iceRespawnPos, Vector3 playerRespawnPos)
     {
         if (deathPanelAnim) deathPanelAnim.SetBool("enabled", false);
-        if (menuSlider) menuSlider.SlideOut();
+        if (menuSlider) menuSlider.SlideOut(false, true);
     }
 
     public void Respawn()

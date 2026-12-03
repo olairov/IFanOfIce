@@ -65,7 +65,9 @@ public class GameManager : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private OptionsController optionsScript;
+    [SerializeField] private MenuSlider pauseMenu;
     private MenuSlider lastMenu;
+    private bool paused;
 
     [Header("DANGER ZONE")]
     [SerializeField] private bool eraseAllStats;
@@ -78,6 +80,8 @@ public class GameManager : MonoBehaviour
 
     private List<int> visitedCheckpoints = new();
 
+    private InputSystem_Actions input;
+
     #endregion
 
     #region Init
@@ -87,7 +91,6 @@ public class GameManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -129,15 +132,31 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        if (optionsScript) optionsScript.OptionsClosed += CloseOptions;
+        if (optionsScript)
+        {
+            optionsScript.gameObject.SetActive(true);
+            optionsScript.OptionsClosed += CloseOptions;
+        }
+        input = new();
+        input.Player.Pause.Enable();
     }
 
     private void OnDestroy()
     {
         if (optionsScript) optionsScript.OptionsClosed -= CloseOptions;
+        input.Player.Pause.Disable();
     }
 
     #endregion
+
+    private void Update()
+    {
+        if (input.Player.Pause.WasPressedThisFrame())
+        {
+            if (paused) Unpause();
+            else Pause();
+        }
+    }
 
     #region Game Progress
 
@@ -196,6 +215,7 @@ public class GameManager : MonoBehaviour
     {
         if (gameOver) return;
         gameOver = dead = true;
+        Unpause();
         Time.timeScale = 0.5f;
 
         GameOver?.Invoke(endReason);
@@ -205,6 +225,7 @@ public class GameManager : MonoBehaviour
     {
         if (gameOver) return;
         gameOver = true;
+        Unpause();
         Time.timeScale = 0.5f;
 
         int elapsedSeconds = (int)Time.time - secondsWhenStarted;
@@ -214,6 +235,26 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region UI
+
+    private void Pause()
+    {
+        if (gameOver || paused) return;
+        if (pauseMenu) pauseMenu.SlideIn();
+        paused = true;
+        if (playerManagerScript) playerManagerScript.LockPlayer();
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        Time.timeScale = 0;
+    }
+
+    public void Unpause()
+    {
+        if (!paused) return;
+        if (pauseMenu) pauseMenu.SlideOut();
+        paused = false;
+        if (playerManagerScript) playerManagerScript.UnockPlayer();
+        Time.timeScale = 1;
+    }
 
     public void Respawn()
     {
@@ -225,12 +266,12 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 1f;
         secondsWhenStarted = (int)Time.time;
-        gameOver = false;
-        dead = false;
+        gameOver = dead = false;
     }
 
     public void Exit()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(0);
     }
 

@@ -52,17 +52,25 @@ public class MenuSlider : MonoBehaviour
         }
     }
 
-    public void SlideIn()
+    public void SlideIn(bool snapToStart = false, bool skipAnimation = false)
     {
-        slidingIn = true;
+        if (!skipAnimation)
+        {
+            slidingIn = true;
+            if (snapToStart) slideLerpValue = 0;
+        }
         if (!canvasGroup) return;
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;
     }
 
-    public void SlideOut()
+    public void SlideOut(bool snapToStart = false, bool skipAnimation = false)
     {
-        slidingIn = false;
+        if (!skipAnimation)
+        {
+            slidingIn = false;
+            if (snapToStart) slideLerpValue = 1;
+        }
         if (!canvasGroup) return;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;

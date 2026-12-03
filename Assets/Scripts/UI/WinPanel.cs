@@ -46,7 +46,7 @@ public class WinPanel : MonoBehaviour
         if (playerManagerScript) playerManagerScript.LockPlayer();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        if (menuSlider) menuSlider.SlideIn(); 
+        if (menuSlider) menuSlider.SlideIn(true); 
     }
 
     public void Exit()

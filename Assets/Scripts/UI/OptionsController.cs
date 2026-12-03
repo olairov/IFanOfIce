@@ -23,10 +23,7 @@ public class OptionsController : MonoBehaviour
 
     void Start()
     {
-        if (scrollbar) scrollbar.value = 1;
         if (!optionsSliderScript) optionsSliderScript = GetComponent<MenuSlider>();
-
-        RefreshSettings();
     }
 
     void RefreshSettings()
@@ -53,6 +50,8 @@ public class OptionsController : MonoBehaviour
     public void OpenOptions()
     {
         optionsSliderScript.SlideIn();
+        RefreshSettings();
+        if (scrollbar) scrollbar.value = 1;
     }
 
     #region Buttons

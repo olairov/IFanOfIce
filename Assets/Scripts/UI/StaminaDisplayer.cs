@@ -21,9 +21,6 @@ public class StaminaDisplayer : MonoBehaviour
     {
         originalFillerSize = fillerTransform.sizeDelta.x;
 
-        if (GameManager.Instance)
-            runningScript = GameManager.Instance.playerRunningScript;
-
         foreach (Image image in images)
         {
             TransparentUIObj newImage = new();
@@ -32,6 +29,10 @@ public class StaminaDisplayer : MonoBehaviour
             uiObjectsList.Add(newImage);
         }
 
+        if (GameManager.Instance)
+            runningScript = GameManager.Instance.playerRunningScript;
+
+        if (!runningScript) return;
         runningScript.StartedRunning += StartRunning;
         runningScript.StoppedRunning += StopRunning;
         runningScript.GotTired += Tired;
@@ -42,6 +43,7 @@ public class StaminaDisplayer : MonoBehaviour
         float fillerSize = originalFillerSize * runningScript.Stamina;
         fillerTransform.sizeDelta = new Vector2(fillerSize, fillerTransform.sizeDelta.y);
 
+        if (!runningScript) return;
         if (Time.time - timeToFadeAway > timeWhenStoppedRunning
             && !runningScript.Running && !runningScript.Tired) fadingIn = false;
 
