@@ -7,13 +7,13 @@ public class DeathPanel : MonoBehaviour
     [SerializeField] private float timeBeforePanel = 1.5f;
     [SerializeField] private Animator deathPanelAnim;
     [SerializeField] private TMP_Text deathReasonText;
-    [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField] private MenuSlider menuSlider;
 
     private PlayerManager playerManagerScript;
 
     private void Start()
     {
-        if (!canvasGroup) canvasGroup = GetComponent<CanvasGroup>();
+        if (!menuSlider) menuSlider = GetComponent<MenuSlider>();
 
         if (GameManager.Instance == null) return;
         GameManager.Instance.Respawned += Respawned;
@@ -57,21 +57,13 @@ public class DeathPanel : MonoBehaviour
         if (playerManagerScript) playerManagerScript.LockPlayer();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        if (canvasGroup)
-        {
-            canvasGroup.blocksRaycasts = true;
-            canvasGroup.interactable = true;
-        }
+        if (menuSlider) menuSlider.SlideIn();
     }
 
     void Respawned(Vector3 iceRespawnPos, Vector3 playerRespawnPos)
     {
         if (deathPanelAnim) deathPanelAnim.SetBool("enabled", false);
-        if (canvasGroup)
-        {
-            canvasGroup.blocksRaycasts = false;
-            canvasGroup.interactable = false;
-        }
+        if (menuSlider) menuSlider.SlideOut();
     }
 
     public void Respawn()
@@ -90,7 +82,8 @@ public class DeathPanel : MonoBehaviour
 
     public void Options()
     {
-        if (!GameManager.Instance) return;
-        GameManager.Instance.Options();
+        if (!GameManager.Instance || !menuSlider) return;
+        GameManager.Instance.Options(menuSlider);
+        menuSlider.SlideOut();
     }
 }

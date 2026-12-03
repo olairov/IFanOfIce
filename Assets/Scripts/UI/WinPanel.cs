@@ -7,13 +7,13 @@ public class WinPanel : MonoBehaviour
     [SerializeField] private float timeBeforePanel = 1.5f;
     [SerializeField] private Animator panelAnim;
     [SerializeField] private TMP_Text timeText;
-    [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField] private MenuSlider menuSlider;
 
     private PlayerManager playerManagerScript;
 
     private void Start()
     {
-        if (!canvasGroup) canvasGroup = GetComponent<CanvasGroup>();
+        if (!menuSlider) menuSlider = GetComponent<MenuSlider>();
 
         if (GameManager.Instance == null) return;
         GameManager.Instance.Win += Win;
@@ -46,11 +46,7 @@ public class WinPanel : MonoBehaviour
         if (playerManagerScript) playerManagerScript.LockPlayer();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        if (canvasGroup)
-        {
-            canvasGroup.blocksRaycasts = true;
-            canvasGroup.interactable = true;
-        }
+        if (menuSlider) menuSlider.SlideIn(); 
     }
 
     public void Exit()
@@ -61,7 +57,8 @@ public class WinPanel : MonoBehaviour
 
     public void Options()
     {
-        if (!GameManager.Instance) return;
-        GameManager.Instance.Options();
+        if (!GameManager.Instance || !menuSlider) return;
+        GameManager.Instance.Options(menuSlider);
+        menuSlider.SlideOut();
     }
 }

@@ -7,6 +7,7 @@ using System;
 public class OptionsController : MonoBehaviour
 {
     [SerializeField] private Scrollbar scrollbar;
+    [SerializeField] private MenuSlider optionsSliderScript;
 
     [Header("Audio")]
     [SerializeField] private AudioMixer audioMixer;
@@ -23,6 +24,7 @@ public class OptionsController : MonoBehaviour
     void Start()
     {
         if (scrollbar) scrollbar.value = 1;
+        if (!optionsSliderScript) optionsSliderScript = GetComponent<MenuSlider>();
 
         RefreshSettings();
     }
@@ -48,11 +50,17 @@ public class OptionsController : MonoBehaviour
         ChangeFanMode(fanMode);
     }
 
+    public void OpenOptions()
+    {
+        optionsSliderScript.SlideIn();
+    }
+
     #region Buttons
 
     public void CloseOptionsMenu()
     {
         OptionsClosed.Invoke();
+        optionsSliderScript.SlideOut();
     }
 
     public void DeleteGame()

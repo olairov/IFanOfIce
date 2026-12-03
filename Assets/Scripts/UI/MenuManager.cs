@@ -1,26 +1,25 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using UnityEngine.Audio;
 
 public class MenuManager : MonoBehaviour
 {
-    public GameObject mainMenu;
+    public MenuSlider mainMenuSlider;
     public GameObject levelMenu;
-    public GameObject optionsMenu;
 
-    public AudioMixer audioMixer;
+    public OptionsController optionsMenu;
 
-    public Slider mainSlider;
-    public Slider musicSlider;
-    public Slider sfxSlider;
-    public Slider sensitivitySlider;
-    public Toggle toggleHold;
-    public bool holdValue;
+    private void Start()
+    {
+        optionsMenu.OptionsClosed += OptionsClosed;
+    }
+    private void OnDestroy()
+    {
+        optionsMenu.OptionsClosed -= OptionsClosed;
+    }
 
     public void StartGame()
     {
-        if (mainMenu) mainMenu.SetActive(false);
+        if (mainMenuSlider) mainMenuSlider.SlideOut();
         if (levelMenu) levelMenu.SetActive(true);
         else LoadGame(1);
     }
@@ -28,13 +27,18 @@ public class MenuManager : MonoBehaviour
     public void CloseLevelSelector()
     {
         if (levelMenu) levelMenu.SetActive(false);
-        if (mainMenu) mainMenu.SetActive(true);
+        if (mainMenuSlider) mainMenuSlider.SlideIn();
     }
 
     public void OpenOptionsMenu()
     {
-        if (mainMenu) mainMenu.SetActive(false);
-        if (optionsMenu) optionsMenu.SetActive(true);
+        if (mainMenuSlider) mainMenuSlider.SlideOut();
+        if (optionsMenu) optionsMenu.OpenOptions();
+    }
+
+    private void OptionsClosed()
+    {
+        if (mainMenuSlider) mainMenuSlider.SlideIn();
     }
 
     public void CloseGame()

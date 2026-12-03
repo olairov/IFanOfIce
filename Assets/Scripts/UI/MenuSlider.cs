@@ -1,0 +1,70 @@
+using System;
+using UnityEngine;
+
+public class MenuSlider : MonoBehaviour
+{
+    [SerializeField] private RectTransform slidedTransform;
+    [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField] private float slideSpeed = 2;
+    [SerializeField] private float slideDistance = 200;
+    [SerializeField] private bool startIn;
+
+    private float originalSlidedTransformPos;
+    private float slideLerpValue, smoothedLerpValue;
+    private bool slidingIn;
+
+    void Start()
+    {
+        if (!canvasGroup) canvasGroup = GetComponent<CanvasGroup>();
+        if (!slidedTransform) slidedTransform = GetComponent<RectTransform>();
+        if (slidedTransform)
+        {
+            originalSlidedTransformPos = slidedTransform.anchoredPosition.y;
+        }
+
+        if (startIn)
+        {
+            SlideIn();
+        }
+        else
+        {
+            if (!canvasGroup) return;
+            canvasGroup.interactable = false;
+            canvasGroup.blocksRaycasts = false;
+        }
+    }
+
+    void Update()
+    {
+        slideLerpValue += (slidingIn ? slideSpeed : -slideSpeed) * Time.unscaledDeltaTime;
+        slideLerpValue = Mathf.Clamp01(slideLerpValue);
+        smoothedLerpValue = Mathf.Clamp01(Mathf.Sin(slideLerpValue * (Mathf.PI * 0.5f)));
+
+        if (slidedTransform)
+        {
+            slidedTransform.anchoredPosition = new Vector2(slidedTransform.anchoredPosition.x,
+            originalSlidedTransformPos - slideDistance * (1 - smoothedLerpValue));
+        }
+        
+        if (canvasGroup)
+        {
+            canvasGroup.alpha = slideLerpValue;
+        }
+    }
+
+    public void SlideIn()
+    {
+        slidingIn = true;
+        if (!canvasGroup) return;
+        canvasGroup.interactable = true;
+        canvasGroup.blocksRaycasts = true;
+    }
+
+    public void SlideOut()
+    {
+        slidingIn = false;
+        if (!canvasGroup) return;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
+    }
+}

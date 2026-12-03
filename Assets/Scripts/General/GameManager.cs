@@ -63,6 +63,10 @@ public class GameManager : MonoBehaviour
     }
     private int secondsWhenStarted;
 
+    [Header("UI")]
+    [SerializeField] private OptionsController optionsScript;
+    private MenuSlider lastMenu;
+
     [Header("DANGER ZONE")]
     [SerializeField] private bool eraseAllStats;
 
@@ -121,6 +125,16 @@ public class GameManager : MonoBehaviour
 
         coins = PlayerPrefs.GetInt("money", 0);
         secondsWhenStarted = (int)Time.time;
+    }
+
+    private void Start()
+    {
+        if (optionsScript) optionsScript.OptionsClosed += CloseOptions;
+    }
+
+    private void OnDestroy()
+    {
+        if (optionsScript) optionsScript.OptionsClosed -= CloseOptions;
     }
 
     #endregion
@@ -220,9 +234,15 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(0);
     }
 
-    public void Options()
+    public void Options(MenuSlider callerMenu)
     {
+        if (optionsScript) optionsScript.OpenOptions();
+        if (callerMenu) lastMenu = callerMenu;
+    }
 
+    private void CloseOptions()
+    {
+        if (lastMenu) lastMenu.SlideIn();
     }
 
     #endregion
