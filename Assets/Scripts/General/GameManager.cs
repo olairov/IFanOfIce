@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -216,7 +217,7 @@ public class GameManager : MonoBehaviour
 
     public void Exit()
     {
-
+        SceneManager.LoadScene(0);
     }
 
     public void Options()

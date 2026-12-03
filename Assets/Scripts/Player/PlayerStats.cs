@@ -53,6 +53,8 @@ public class PlayerStats : ScriptableObject
     [SerializeField] public float SlideAccelerationDownwards = 19.614f;
     [SerializeField] public float SlideStartSpeedThreshold = 5f;
     [SerializeField] public float SlideStopSpeedThreshold = 2.5f;
+    [SerializeField] public float SteepSlopeUphillDragMultiplier = 2f;
+    [SerializeField][Range(0f, 1f)] public float SteepSlopeLandingUphillKeep = 0.5f;
 
     [Header("Technical")]
     [SerializeField] public float GroundedDynamicDeceleration = 6;

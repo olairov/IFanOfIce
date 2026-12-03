@@ -18,6 +18,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     /// <summary> Saves all info regarding nearby surfaces,
     /// such as ground inclination, if there's a roof avobe... </summary>
     private GroundState groundState;
+    private GroundState lastGroundState;
 
     /// <summary> Saves all info regarding current movement,
     /// such as velocity, whether it's jumping, running... </summary>
@@ -340,76 +341,53 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             return;
         }
 
-        GroundState previousGroundState = groundState;
-
         // Normal
-        groundState.groundNormal =
-            hit.normal;
+        groundState.groundNormal = GetSurfaceNormal(hit);
 
         // Downhill Direction (Tangent)
         groundState.downhillDir =
-            Vector3.ProjectOnPlane(-transform.up, hit.normal).normalized;
+            Vector3.ProjectOnPlane(-transform.up, groundState.groundNormal).normalized;
 
         // Ground Angle
         groundState.groundAngle =
-            Vector3.Angle(transform.up, hit.normal);
+            Vector3.Angle(transform.up, groundState.groundNormal);
 
         // Is the slope Walkable?
         groundState.walkableSlope =
             groundState.groundAngle < stats.SlopeAngleLimit;
-        /*
-        // If the player is on an edge, we'll preserve the last ground info,
-        // to avoid reading nonexistant hills.
-        if (OnEdge())
-        {
-            groundState.groundAngle = previousGroundState.groundAngle;
-            groundState.walkableSlope = previousGroundState.walkableSlope;
-            groundState.grounded = true;
-        }*/
+
+        lastGroundState = groundState;
     }
 
-    /// <summary> Check if the player is grounded but there isn't ground directly
-    /// under the player's center, so it is on the edge of a platform. </summary>
-    private bool OnEdge()
+    /// <summary> The SphereCast normal is wrong on corners/edges (it points
+    /// diagonally outward). If it looks steep, probe the actual face next to
+    /// the hit point to find out whether it's really a slope or just an edge. </summary>
+    private Vector3 GetSurfaceNormal(RaycastHit hit)
     {
-        if (!groundState.grounded) return false;
+        float angle = Vector3.Angle(transform.up, hit.normal);
+        if (angle < stats.SlopeAngleLimit) return hit.normal;
 
-        // The bottom of the player's capsule.
-        Vector3 origin =
-            controller.bounds.center +
-            -transform.up * controller.bounds.extents.y;
+        // Horizontal direction the hit normal leans toward (outward at an edge).
+        Vector3 lean = Vector3.ProjectOnPlane(hit.normal, transform.up);
+        if (lean.sqrMagnitude < 0.0001f) return hit.normal;
+        lean.Normalize();
 
-        /*
-            Depending on the ground inclination, the grounder raycast
-            will have to be longer, as the ground in the center of the
-            player's capsule will be there, but much further down.
-            We use the Tangent function because it directly gives us the
-            distance at which the raycast will touch the ground with a
-            constant slope angle.
-            We then multiply it with the controller radius because that's
-            the size of the circle we're using to compare the angles.
-         */
-        float grounderDistance =
-            Mathf.Min(
-                stats.GrounderDistance +
-                Mathf.Tan(groundState.groundAngle * Mathf.Deg2Rad)
-                * controller.radius,
-                10);
+        // move toward the surface's interior
+        const float inset = 0.03f;
+        // start the ray a bit above the hit point
+        const float height = 0.1f;
 
-        Debug.DrawRay(
-            origin,
-            -transform.up * grounderDistance,
-            Color.magenta,
-            0.03f);
+        Vector3 origin = hit.point - lean * inset + transform.up * height;
 
-        // A simple raycast downwards.
-        return !Physics.Raycast(
-            origin,
-            -transform.up * grounderDistance,
-            grounderDistance,
-            ~stats.GroundExclusionLayer,
-            QueryTriggerInteraction.Ignore
-            );
+        if (Physics.Raycast(
+                origin, -transform.up, out RaycastHit probe, height * 2f,
+                ~stats.GroundExclusionLayer, QueryTriggerInteraction.Ignore))
+        {
+            return probe.normal;
+        }
+
+        // Probe found nothing (e.g. a near-vertical wall): keep the original.
+        return hit.normal;
     }
 
     /// <summary> Things to do when the player IS GROUNDED </summary>
@@ -630,22 +608,34 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         return acceleratedMovement;
     }
 
+    private Vector3 FlatDownhill(GroundState state) =>
+    new Vector3(state.downhillDir.x, 0f, state.downhillDir.z).normalized;
+
     private Vector3 SteepSlopeMovement(Vector3 desiredMovementDirection)
     {
-        Vector3 downhill = new Vector3(
-            groundState.downhillDir.x, 0f, groundState.downhillDir.z).normalized;
-
-        // The axis perpendicular to the downhill direction.
+        Vector3 downhill = FlatDownhill(groundState);
         Vector3 side = Vector3.Cross(Vector3.up, downhill);
 
-        Vector3 velocity = movementState.flatMovement;
+        Vector3 velocity = movementState.flatMovement + movementState.dynamicVelocity;
         float downSpeed = Vector3.Dot(velocity, downhill);
         float sideSpeed = Vector3.Dot(velocity, side);
 
-        // Always accelerating downhill.
+        // Going uphill: gravity along the slope removes speed (g * sin(angle)).
+        // Going downhill: normal slide acceleration.
+        float acceleration;
+        if (downSpeed < 0f)
+        {
+            float sin = Mathf.Sin(groundState.groundAngle * Mathf.Deg2Rad);
+            acceleration = Mathf.Abs(stats.Gravity) * sin *
+                           stats.SteepSlopeUphillDragMultiplier;
+        }
+        else
+        {
+            acceleration = stats.SlideAccelerationDownwards;
+        }
+
         downSpeed = Mathf.MoveTowards(
-            downSpeed, stats.HeavySlideMaxSpeed,
-            stats.SlideAccelerationDownwards * Time.deltaTime);
+            downSpeed, stats.HeavySlideMaxSpeed, acceleration * Time.deltaTime);
 
         float sideInput = Vector3.Dot(desiredMovementDirection, side);
         float targetSideSpeed = sideInput * stats.SlideMaxSpeed;
@@ -772,9 +762,9 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             stats.JumpForce
             ) * -2f * stats.Gravity);
 
-        movementState.dynamicVelocity = groundState.walkableSlope ?
+        movementState.dynamicVelocity = lastGroundState.walkableSlope ?
             transform.up * jumpForce :
-            groundState.groundNormal * jumpForce;
+            lastGroundState.groundNormal * jumpForce;
 
         // Call the interface's action.
         Jumped?.Invoke();
