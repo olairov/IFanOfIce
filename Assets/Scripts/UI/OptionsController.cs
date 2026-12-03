@@ -34,7 +34,6 @@ public class OptionsController : MonoBehaviour
         int fanMode = PlayerPrefs.GetInt("fanMode", 0);
         float sensitivity = PlayerPrefs.GetFloat("sensitivity", 1f);
 
-        Debug.Log("second: " + sfxVol);
         if (mainAudioSlider) mainAudioSlider.value = mainVol;
         if (musicSlider) musicSlider.value = musicVol;
         if (sfxSlider) sfxSlider.value = sfxVol;
@@ -50,7 +49,6 @@ public class OptionsController : MonoBehaviour
 
     public void OpenOptions()
     {
-        Debug.Log("FIRST: " + PlayerPrefs.GetFloat("sfxVolume", 0.5f));
         optionsSliderScript.SlideIn();
         RefreshSettings();
         if (scrollbar) scrollbar.value = 1;
