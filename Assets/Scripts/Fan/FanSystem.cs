@@ -28,7 +28,8 @@ public class FanSystem : MonoBehaviour
     private InputSystem_Actions input;
 
     public bool detectingIce;
-    public static bool toggleMode;
+    public static FanMode fanMode;
+    public enum FanMode { Hold, Toggle }
     private FanState fanState;
     public enum FanState { Disabled, Enabled, Reverse }
     public event Action<FanState, FanState> FanToggled;
@@ -73,7 +74,7 @@ public class FanSystem : MonoBehaviour
         if (input.Player.SecondaryFire.WasPressedThisFrame())
             ToggleFan(FanState.Reverse);
 
-        if (toggleMode) return;
+        if (fanMode == FanMode.Toggle) return;
 
         if (input.Player.Attack.WasReleasedThisFrame())
         {
@@ -98,7 +99,7 @@ public class FanSystem : MonoBehaviour
 
     void ToggleFan(FanState state)
     {
-        if (state == fanState && !toggleMode) return;
+        if (state == fanState && fanMode == FanMode.Hold) return;
         FanState previousFanState = fanState;
         if (fanState == state) fanState = FanState.Disabled;
         else fanState = state;

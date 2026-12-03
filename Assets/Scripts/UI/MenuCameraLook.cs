@@ -3,7 +3,7 @@ using UnityEngine;
 public class MenuCameraLook : MonoBehaviour
 {
     [Header("Rotation")]
-    public float maxRotation = 20f; 
+    public float maxRotation = 15f; 
     public float smoothSpeed = 5f;
 
     private float targetY;
@@ -12,7 +12,7 @@ public class MenuCameraLook : MonoBehaviour
     {
         float mouseX = (Input.mousePosition.x / Screen.width) * 2f - 1f;
 
-        targetY = mouseX * maxRotation;
+        targetY = mouseX * maxRotation * PlayerLook.sensitivityMultiplyer;
 
         Quaternion targetRotation = Quaternion.Euler(0f, targetY, 0f);
         transform.localRotation = Quaternion.Lerp(
