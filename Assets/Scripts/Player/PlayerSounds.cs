@@ -8,14 +8,15 @@ public class PlayerSounds : MonoBehaviour
     [SerializeField] private AudioClip fallOnGroundSound;
     [SerializeField] private AudioClip jumpSound;
     [SerializeField] private float timeBetweenSteps,
-        stepSpeedMultiplierRunning, stepSpeedMultiplierTired;
-    [SerializeField] private float maxRandomVolumeDifference,
+        stepSpeedMultiplierRunning, stepSpeedMultiplierTired,
+        dynamicSpeedVelocityThresholdForFallSound,
+        maxRandomVolumeDifference,
         maxRandomPitchDifference, fallSoundCooldown;
 
     [SerializeField] private MonoBehaviour playerScript;
     private IPlayer playerInterface;
 
-    private float timeToNextStep;
+    private float timeToNextStep, lastFallSoundTime;
 
     private void Start()
     {
@@ -38,12 +39,13 @@ public class PlayerSounds : MonoBehaviour
             return;
         }
 
-        float timeSubstracted = Time.deltaTime * playerInterface.GetTotalSpeed();
+        float timeSubstracted = Time.deltaTime * playerInterface.GetMovementSpeedFactor();
+        /*
         if (playerInterface.GetMovementType() == MovementType.Running)
             timeSubstracted *= stepSpeedMultiplierRunning;
         else if (playerInterface.GetMovementType() == MovementType.Tired)
             timeSubstracted *= stepSpeedMultiplierTired;
-
+        */
         timeToNextStep -= timeSubstracted;
         if (timeToNextStep <= 0)
         {
@@ -54,7 +56,15 @@ public class PlayerSounds : MonoBehaviour
 
     private void FallOnGroundSound()
     {
+        // Fall sound cooldown
+        if (Time.time - lastFallSoundTime < fallSoundCooldown ||
+            // Dynamic velocity threshold
+            Mathf.Abs(playerInterface.GetDynamicVelocity().magnitude) <
+            dynamicSpeedVelocityThresholdForFallSound)
+            return;
+
         PlayRandomizedSound(fallOnGroundSound);
+        lastFallSoundTime = Time.time;
     }
 
     private void JumpSound()

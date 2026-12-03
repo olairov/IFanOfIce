@@ -85,11 +85,6 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         return playerState.canMove;
     }
 
-    public Vector3 GetDynamicVelocity()
-    {
-        return movementState.dynamicVelocity;
-    }
-
     // Movement Type
     public MovementType GetMovementType()
     {
@@ -113,10 +108,23 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     {
         return movementState.movement + movementState.dynamicVelocity;
     }
+    public Vector3 GetMovementVelocity()
+    {
+        return movementState.movement;
+    }
+    public Vector3 GetDynamicVelocity()
+    {
+        return movementState.dynamicVelocity;
+    }
 
     public float GetTotalSpeed()
     {
         return (movementState.movement + movementState.dynamicVelocity).magnitude;
+    }
+
+    public float GetMovementSpeedFactor()
+    {
+        return movementState.flatMovement.magnitude / stats.Speed;
     }
 
     public void SnapRotationChange(float rotationChange)
@@ -396,15 +404,17 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         // The player will surely not be jumping.
         movementState.jumping = false;
 
-        // While grounded, there will not be vertical dynamic velocity applied.
-        movementState.dynamicVelocity.y = 0;
-
         // If the player just STARTED being grounded.
         if (!previouslyGrounded)
         {
             // Call the interface's action.
             JustGrounded?.Invoke();
         }
+
+        // While grounded, there will not be vertical dynamic velocity applied.
+        movementState.dynamicVelocity.y = 0;
+
+        if (groundState.walkableSlope) lastHeightJumpedOnSteepSlope = float.MaxValue;
     }
 
     /// <summary> Things to do when the player IS NOT GROUNDED </summary>
@@ -718,6 +728,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
     private float bufferedJumpMoment = float.MinValue;
     private float timeWhenGroundLeft = float.MinValue;
+    private float lastHeightJumpedOnSteepSlope = float.MinValue;
 
     private bool JumpBuffered => Time.time - stats.JumpBufferingTime < bufferedJumpMoment;
     private bool CanUseCoyoteTime => Time.time - stats.CoyoteTime < timeWhenGroundLeft;
@@ -743,7 +754,10 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
         // If the jump input was just given, it was buffered, or was
         // given while coyote time still applies, we perform the jump.
-        if (groundState.grounded || CanUseCoyoteTime)
+        if ((groundState.grounded || CanUseCoyoteTime) &&
+            // Check that if in a steep slope, the player is not climbing upwards.
+            (lastGroundState.walkableSlope ||
+            lastHeightJumpedOnSteepSlope > transform.position.y))
         {
             Jump();
             // Consume the buffered jump
@@ -765,6 +779,9 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         movementState.dynamicVelocity = lastGroundState.walkableSlope ?
             transform.up * jumpForce :
             lastGroundState.groundNormal * jumpForce;
+
+        if (!lastGroundState.walkableSlope)
+            lastHeightJumpedOnSteepSlope = transform.position.y;
 
         // Call the interface's action.
         Jumped?.Invoke();
@@ -867,10 +884,17 @@ public interface IPlayer
 
     /// <summary> Set new absolute velocity and override previous velocity. </summary>
     public void SetVelocity(Vector3 newVelocity);
-    /// <summary> Get the total velocity vector, including movement and dynamic. </summary>
+    /// <summary> Get the total velocity vector, including input movement and dynamic. </summary>
     public Vector3 GetTotalVelocity();
+    /// <summary> Get the input movement velocity vector. </summary>
+    public Vector3 GetMovementVelocity();
+    /// <summary> Get the dynamic velocity vector. </summary>
+    public Vector3 GetDynamicVelocity();
     /// <summary> Get the total current speed value, including movement and dynamic. </summary>
     public float GetTotalSpeed();
+    /// <summary> Get a value from 0 to 1 (or more if speed exceeds max speed)
+    /// which represents the movment speed (not dynamic speed). </summary>
+    public float GetMovementSpeedFactor();
 
     public void SnapRotationChange(float rotationChange);
 
@@ -879,7 +903,6 @@ public interface IPlayer
     public bool GetCrouched();
     public bool GetSliding();
     public bool GetCanMove();
-    public Vector3 GetDynamicVelocity();
     public bool AddingMovementInput();
 
     // EVENTS

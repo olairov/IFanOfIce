@@ -255,9 +255,10 @@ MonoBehaviour:
   timeBetweenSteps: 0.33
   stepSpeedMultiplierRunning: 2
   stepSpeedMultiplierTired: 0.5
+  dynamicSpeedVelocityThresholdForFallSound: 3
   maxRandomVolumeDifference: 0.2
   maxRandomPitchDifference: 0.2
-  fallSoundCooldown: 0.1
+  fallSoundCooldown: 0.2
   playerScript: {fileID: 7452446910997790225}
 --- !u!82 &5611942336674318200
 AudioSource:

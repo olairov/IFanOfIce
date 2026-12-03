@@ -67,7 +67,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private OptionsController optionsScript;
     [SerializeField] private MenuSlider pauseMenu;
     private MenuSlider lastMenu;
-    private bool paused;
+    private bool paused, optionsEnabled;
 
     [Header("DANGER ZONE")]
     [SerializeField] private bool eraseAllStats;
@@ -151,11 +151,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (input.Player.Pause.WasPressedThisFrame())
-        {
-            if (paused) Unpause();
-            else Pause();
-        }
+        HandleExitButton();
     }
 
     #region Game Progress
@@ -236,6 +232,19 @@ public class GameManager : MonoBehaviour
 
     #region UI
 
+    private void HandleExitButton()
+    {
+        if (!input.Player.Pause.WasPressedThisFrame()) return;
+
+        if (optionsEnabled)
+        {
+            optionsScript.CloseOptionsMenu();
+            return;
+        }
+        if (paused) Unpause();
+        else Pause();
+    }
+
     private void Pause()
     {
         if (gameOver || paused) return;
@@ -277,12 +286,14 @@ public class GameManager : MonoBehaviour
 
     public void Options(MenuSlider callerMenu)
     {
+        optionsEnabled = true;
         if (optionsScript) optionsScript.OpenOptions();
         if (callerMenu) lastMenu = callerMenu;
     }
 
     private void CloseOptions()
     {
+        optionsEnabled = false;
         if (lastMenu) lastMenu.SlideIn();
     }
 

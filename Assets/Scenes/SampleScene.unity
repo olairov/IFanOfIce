@@ -202,6 +202,7 @@ GameObject:
   - component: {fileID: 5689167}
   - component: {fileID: 5689169}
   - component: {fileID: 5689168}
+  - component: {fileID: 5689170}
   m_Layer: 5
   m_Name: BackgroundDark
   m_TagString: Untagged
@@ -263,6 +264,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5689166}
   m_CullTransparentMesh: 1
+--- !u!225 &5689170
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5689166}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &68425446
 GameObject:
   m_ObjectHideFlags: 0
@@ -585,7 +598,6 @@ GameObject:
   - component: {fileID: 116545380}
   - component: {fileID: 116545381}
   - component: {fileID: 116545382}
-  - component: {fileID: 116545383}
   - component: {fileID: 116545384}
   m_Layer: 5
   m_Name: DeathScreen
@@ -653,18 +665,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!225 &116545383
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 116545379}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 0
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
 --- !u!114 &116545384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -678,7 +678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSlider
   slidedTransform: {fileID: 109766801}
-  canvasGroup: {fileID: 0}
+  canvasGroup: {fileID: 2097763792}
   slideSpeed: 2
   slideDistance: 200
   startIn: 0
@@ -2322,6 +2322,7 @@ GameObject:
   m_Component:
   - component: {fileID: 633577542}
   - component: {fileID: 633577544}
+  - component: {fileID: 633577545}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -2357,6 +2358,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 633577541}
   m_CullTransparentMesh: 1
+--- !u!225 &633577545
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633577541}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &688012559
 GameObject:
   m_ObjectHideFlags: 0
@@ -3466,7 +3479,6 @@ GameObject:
   - component: {fileID: 1132395869}
   - component: {fileID: 1132395871}
   - component: {fileID: 1132395870}
-  - component: {fileID: 1132395872}
   - component: {fileID: 1132395873}
   m_Layer: 5
   m_Name: WinScreen
@@ -3534,18 +3546,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!225 &1132395872
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1132395868}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 0
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
 --- !u!114 &1132395873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3559,7 +3559,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSlider
   slidedTransform: {fileID: 1835439178}
-  canvasGroup: {fileID: 0}
+  canvasGroup: {fileID: 633577545}
   slideSpeed: 2
   slideDistance: 200
   startIn: 0
@@ -3787,7 +3787,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1194757279}
   - component: {fileID: 1194757281}
-  - component: {fileID: 1194757283}
   - component: {fileID: 1194757282}
   - component: {fileID: 1194757284}
   m_Layer: 5
@@ -3809,7 +3808,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2039025501}
   - {fileID: 1626298403}
   m_Father: {fileID: 1974120958}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3853,22 +3851,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSlider
   slidedTransform: {fileID: 957249416}
-  canvasGroup: {fileID: 0}
+  canvasGroup: {fileID: 1626298406}
   slideSpeed: 2
   slideDistance: 200
   startIn: 0
---- !u!225 &1194757283
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1194757278}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 0
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
 --- !u!114 &1194757284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3941,7 +3927,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10308, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 257ecfe6369f1d64a8dbc8f42698b30c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3962,7 +3948,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -4185,7 +4171,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.8254717, g: 0.95113206, b: 1, a: 0.39215687}
+      maxColor: {r: 0.8254717, g: 0.95113206, b: 1, a: 0.23529412}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -4832,7 +4818,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 20
+      scalar: 40
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -10600,6 +10586,7 @@ GameObject:
   - component: {fileID: 1517703883}
   - component: {fileID: 1517703885}
   - component: {fileID: 1517703884}
+  - component: {fileID: 1517703886}
   m_Layer: 5
   m_Name: BackgroundDark
   m_TagString: Untagged
@@ -10661,6 +10648,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1517703882}
   m_CullTransparentMesh: 1
+--- !u!225 &1517703886
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517703882}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1626298402
 GameObject:
   m_ObjectHideFlags: 0
@@ -10671,6 +10670,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1626298403}
   - component: {fileID: 1626298405}
+  - component: {fileID: 1626298406}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -10706,6 +10706,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1626298402}
   m_CullTransparentMesh: 1
+--- !u!225 &1626298406
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626298402}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1667794704
 GameObject:
   m_ObjectHideFlags: 0
@@ -11071,7 +11083,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -15907,7 +15919,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -21372,78 +21384,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &2039025500
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2039025501}
-  - component: {fileID: 2039025503}
-  - component: {fileID: 2039025502}
-  m_Layer: 5
-  m_Name: BackgroundDark
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &2039025501
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2039025500}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1194757279}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2039025502
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2039025500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 0}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &2039025503
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2039025500}
-  m_CullTransparentMesh: 1
 --- !u!114 &2061120272 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 582615624745916112, guid: ddcec0bb349c96643bdf773b124ba57e, type: 3}
@@ -21465,6 +21405,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2097763788}
   - component: {fileID: 2097763791}
+  - component: {fileID: 2097763792}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -21500,6 +21441,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2097763787}
   m_CullTransparentMesh: 1
+--- !u!225 &2097763792
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097763787}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2123944764
 GameObject:
   m_ObjectHideFlags: 0
@@ -21834,10 +21787,6 @@ PrefabInstance:
       propertyPath: IceTransform
       value: 
       objectReference: {fileID: 1411128619}
-    - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
-      propertyPath: eraseAllStats
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
       propertyPath: optionsScript
       value: 
