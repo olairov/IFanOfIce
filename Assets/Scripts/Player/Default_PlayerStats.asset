@@ -15,7 +15,7 @@ MonoBehaviour:
   Speed: 10
   Acceleration: 80
   Deceleration: 67
-  StepHeight: 0.6
+  StepHeight: 0.4
   SideSpeedMultiplier: 0.9
   BackSpeedMultiplier: 0.8
   RunningSpeed: 20

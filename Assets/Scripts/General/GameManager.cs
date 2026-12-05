@@ -82,6 +82,8 @@ public class GameManager : MonoBehaviour
 
     private InputSystem_Actions input;
 
+    private bool firstFrame = true;
+
     #endregion
 
     #region Init
@@ -152,6 +154,13 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         HandleExitButton();
+    
+        if (firstFrame)
+        {
+            // Set everything in its initial position
+            Respawned?.Invoke(currentIceRespawnPos, currentPlayerRespawnPos);
+            firstFrame = false;
+        }
     }
 
     #region Game Progress

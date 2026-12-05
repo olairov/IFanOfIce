@@ -776,9 +776,18 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             stats.JumpForce
             ) * -2f * stats.Gravity);
 
-        movementState.dynamicVelocity = lastGroundState.walkableSlope ?
-            transform.up * jumpForce :
-            lastGroundState.groundNormal * jumpForce;
+        if (lastGroundState.walkableSlope)
+        {
+            movementState.dynamicVelocity = transform.up * jumpForce;
+        }
+        else
+        {
+            Vector3 jumpDirection = lastGroundState.groundNormal * jumpForce;
+            movementState.dynamicVelocity = transform.up * jumpDirection.y;
+
+            movementState.flatMovement += new Vector3(
+                jumpDirection.x, 0, jumpDirection.z);
+        }
 
         if (!lastGroundState.walkableSlope)
             lastHeightJumpedOnSteepSlope = transform.position.y;
