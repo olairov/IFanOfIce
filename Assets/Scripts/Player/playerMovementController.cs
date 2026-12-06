@@ -626,12 +626,18 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         Vector3 downhill = FlatDownhill(groundState);
         Vector3 side = Vector3.Cross(Vector3.up, downhill);
 
-        Vector3 velocity = movementState.flatMovement + movementState.dynamicVelocity;
+        // Apply the total current horizontal movement into the slope:
+        Vector3 velocity = movementState.flatMovement + new Vector3(
+            movementState.dynamicVelocity.x, 0, movementState.dynamicVelocity.z);
+
+        // Clean the applied dynamic velocity, as it's been transfered into the slope:
+        movementState.dynamicVelocity = new Vector3(
+            0, movementState.dynamicVelocity.y, 0);
+
         float downSpeed = Vector3.Dot(velocity, downhill);
         float sideSpeed = Vector3.Dot(velocity, side);
 
         // Going uphill: gravity along the slope removes speed (g * sin(angle)).
-        // Going downhill: normal slide acceleration.
         float acceleration;
         if (downSpeed < 0f)
         {
@@ -639,6 +645,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             acceleration = Mathf.Abs(stats.Gravity) * sin *
                            stats.SteepSlopeUphillDragMultiplier;
         }
+        // Going downhill: normal slide acceleration.
         else
         {
             acceleration = stats.SlideAccelerationDownwards;
@@ -649,11 +656,51 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
         float sideInput = Vector3.Dot(desiredMovementDirection, side);
         float targetSideSpeed = sideInput * stats.SlideMaxSpeed;
+
+        // Don't let input or momentum push us sideways into another steep slope:
+        // the controller would deflect it along the crease, i.e. uphill.
+        if (IsBlockedBySteepSurface(side))
+        {
+            targetSideSpeed = Mathf.Min(targetSideSpeed, 0f);
+            sideSpeed = Mathf.Min(sideSpeed, 0f);
+        }
+        if (IsBlockedBySteepSurface(-side))
+        {
+            targetSideSpeed = Mathf.Max(targetSideSpeed, 0f);
+            sideSpeed = Mathf.Max(sideSpeed, 0f);
+        }
+
         sideSpeed = Mathf.MoveTowards(
             sideSpeed, targetSideSpeed,
             stats.SlideMovementAcceleration * Time.deltaTime);
 
         return downhill * downSpeed + side * sideSpeed;
+    }
+
+    /// <summary> Is there a steep surface (other than the slope we're standing on)
+    /// right next to the player in this horizontal direction? </summary>
+    private bool IsBlockedBySteepSurface(Vector3 dir)
+    {
+        float halfSpan = controller.bounds.extents.y - controller.radius;
+        Vector3 center = controller.bounds.center;
+        Vector3 top = center + Vector3.up * halfSpan;
+        Vector3 bottom = center - Vector3.up * halfSpan;
+
+        // Slightly thinner capsule so we don't hit the slope we're standing on.
+        if (!Physics.CapsuleCast(
+                top, bottom, controller.radius * 0.9f, dir,
+                out RaycastHit hit,
+                controller.radius * 0.1f + 0.15f,
+                ~stats.GroundExclusionLayer,
+                QueryTriggerInteraction.Ignore))
+            return false;
+
+        // Ignore the surface we're already on.
+        if (Vector3.Dot(hit.normal, groundState.groundNormal) > 0.98f)
+            return false;
+
+        // Only steep surfaces count as walls.
+        return Vector3.Angle(Vector3.up, hit.normal) >= stats.SlopeAngleLimit;
     }
 
     /// <summary> Get the player's speed depending on movement type. </summary>
