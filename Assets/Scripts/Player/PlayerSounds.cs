@@ -33,7 +33,7 @@ public class PlayerSounds : MonoBehaviour
 
     private void StepSounds()
     {
-        if (!playerInterface.IsMoving())
+        if (!playerInterface.IsMoving() || !playerInterface.IsGrounded())
         {
             timeToNextStep = timeBetweenSteps;
             return;

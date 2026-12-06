@@ -31,7 +31,6 @@ public class PlayerManager : MonoBehaviour
 
     private void Respawn(Vector3 iceRespawnPos, Vector3 playerRespawnPos)
     {
-        Debug.Log("A");
         Controller.enabled = false;
         transform.position = playerRespawnPos;
 

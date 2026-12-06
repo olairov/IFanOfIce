@@ -447,12 +447,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ccd40882fb42b445b4214f7c873a5d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  stamina: 1
   infiniteStamina: 0
   secondsToLoseStamina: 4
   secondsToWinStamina: 3
   secondsToStartRecoveringStamina: 1
+  staminaLostPerSpeed: 0.01
+  maxStaminaLostPerSpeed: 0.3
+  SlideStaminaLoseSpeed: 5
   playerScript: {fileID: 7452446910997790225}
-  stamina: 1
 --- !u!54 &5455029795398927730
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -33,8 +33,8 @@ public class StaminaDisplayer : MonoBehaviour
             runningScript = GameManager.Instance.playerRunningScript;
 
         if (!runningScript) return;
-        runningScript.StartedRunning += StartRunning;
-        runningScript.StoppedRunning += StopRunning;
+        runningScript.StartedWastingStamina += StartRunning;
+        runningScript.StoppedWastingStamina += StopRunning;
         runningScript.GotTired += Tired;
     }
 
@@ -45,7 +45,8 @@ public class StaminaDisplayer : MonoBehaviour
 
         if (!runningScript) return;
         if (Time.time - timeToFadeAway > timeWhenStoppedRunning
-            && !runningScript.Running && !runningScript.Tired) fadingIn = false;
+            && !runningScript.Tired)
+            fadingIn = false;
 
         if (!runningScript.Tired) FadeUI();
         else
@@ -60,6 +61,7 @@ public class StaminaDisplayer : MonoBehaviour
     void StartRunning()
     {
         fadingIn = true;
+        timeWhenStoppedRunning = float.MaxValue;
     }
 
     void StopRunning()
@@ -94,8 +96,8 @@ public class StaminaDisplayer : MonoBehaviour
 
     private void OnDestroy()
     {
-        runningScript.StartedRunning -= StartRunning;
-        runningScript.StoppedRunning -= StopRunning;
+        runningScript.StartedWastingStamina -= StartRunning;
+        runningScript.StoppedWastingStamina -= StopRunning;
         runningScript.GotTired -= Tired;
     }
 }

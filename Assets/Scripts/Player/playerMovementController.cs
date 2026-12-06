@@ -62,8 +62,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     public bool IsMoving()
     {
         return movementState.movement != Vector3.zero &&
-            playerState.canMove && groundState.grounded &&
-            !movementState.sliding;
+            playerState.canMove && !movementState.sliding;
     }
     public bool AddingMovementInput()
     {
@@ -146,6 +145,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         {
             movementState.flatMovement *= stats.SlideStartSpeedBoost;
             movementState.sliding = true;
+            StartedSliding?.Invoke(movementState.flatMovement.magnitude);
         }
         if (!sliding) movementState.sliding = false;
     }
@@ -166,6 +166,8 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     public event Action JustGrounded;
 
     public event Action JustUngrounded;
+
+    public event Action<float> StartedSliding;
 
     #endregion
 
@@ -655,7 +657,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             downSpeed, stats.HeavySlideMaxSpeed, acceleration * Time.deltaTime);
 
         float sideInput = Vector3.Dot(desiredMovementDirection, side);
-        float targetSideSpeed = sideInput * stats.SlideMaxSpeed;
+        float targetSideSpeed = sideInput * GetCurrentSpeed();
 
         // Don't let input or momentum push us sideways into another steep slope:
         // the controller would deflect it along the crease, i.e. uphill.
@@ -971,6 +973,9 @@ public interface IPlayer
 
     /// <summary> Fires every time the player STOPS being grounded. </summary>
     public event Action JustUngrounded;
+
+    /// <summary> Fires every time the player STARTS sliding WITH INPUT. </summary>
+    public event Action<float> StartedSliding;
 }
 
 #endregion

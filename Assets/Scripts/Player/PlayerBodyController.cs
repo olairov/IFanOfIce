@@ -28,17 +28,20 @@ public class PlayerBodyController : MonoBehaviour
 
     void Update()
     {
-        if (!canMove) return;
+        StepMovement();
+    }
 
-        if (playerInterface.IsMoving())
-        {
-            savedMoment += Time.deltaTime * stepMovementSpeed * playerInterface.GetTotalSpeed();
-            transform.localPosition = offset + new Vector3(
-                CalculateStepMovement(savedMoment, false) * stepMovementAmplitude.x,
-                CalculateStepMovement(savedMoment, true) * stepMovementAmplitude.y,
-                transform.localPosition.z
-            );
-        }
+    private void StepMovement()
+    {
+        if (!playerInterface.IsMoving() || !playerInterface.IsGrounded() || !canMove)
+            return;
+
+        savedMoment += Time.deltaTime * stepMovementSpeed * playerInterface.GetTotalSpeed();
+        transform.localPosition = offset + new Vector3(
+            CalculateStepMovement(savedMoment, false) * stepMovementAmplitude.x,
+            CalculateStepMovement(savedMoment, true) * stepMovementAmplitude.y,
+            transform.localPosition.z
+        );
     }
 
     float CalculateStepMovement(float second, bool isVerticalMovement)

@@ -39,7 +39,7 @@ MonoBehaviour:
   CrouchingAcceleration: 30
   CrouchingDeceleration: 30
   SlopeAngleLimit: 45
-  SlideStartSpeedBoost: 1.2
+  SlideStartSpeedBoost: 1.25
   SlideMaxSpeed: 30
   HeavySlideMaxSpeed: 15
   SlideMovementAcceleration: 27
