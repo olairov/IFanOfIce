@@ -181,6 +181,10 @@ public class GameManager : MonoBehaviour
         if (checkpointIdx <= currentCheckpointIdx && !AllowPreviousCheckpoints)
             return;
 
+        currentCheckpointIdx = checkpointIdx;
+        currentIceRespawnPos = iceRespawnPos;
+        currentPlayerRespawnPos = playerRespawnPos;
+
         if (!visitedCheckpoints.Contains(checkpointIdx))
         {
             visitedCheckpoints.Add(checkpointIdx);
@@ -193,15 +197,10 @@ public class GameManager : MonoBehaviour
         }
         iceBlockLifeWhenCheckpoint = iceBlockLife;
 
-        currentCheckpointIdx = checkpointIdx;
-        currentIceRespawnPos = iceRespawnPos;
-        currentPlayerRespawnPos = playerRespawnPos;
-
-        Checkpoint?.Invoke();
-
-        if (justSpawned) return;
         PlayerPrefs.SetInt("CheckpointIdx", currentCheckpointIdx);
         PlayerPrefs.SetFloat("IceBlockLife", iceBlockLife);
+
+        Checkpoint?.Invoke();
     }
 
     #endregion
