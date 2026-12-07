@@ -41,16 +41,16 @@ public class IceBlock : MonoBehaviour
         originalSize = transform.localScale;
         if (iceParticles) iceParticles.DisableParticles();
 
-        if (GameManager.Instance)
+        if (!GameManager.Instance) return;
+        
+        GameManager.Instance.GameLost += Lost;
+        GameManager.Instance.GameWon += Won;
+        GameManager.Instance.Respawned += Respawn;
+        fanScript = GameManager.Instance.fanScript;
+        if (fanScript)
         {
-            GameManager.Instance.GameOver += Destroyed;
-            GameManager.Instance.Respawned += Respawn;
-            fanScript = GameManager.Instance.fanScript;
-            if (fanScript)
-            {
-                fanScript.StartCoolingIce += StartedCooling;
-                fanScript.StopCoolingIce += StoppedCooling;
-            }
+            fanScript.StartCoolingIce += StartedCooling;
+            fanScript.StopCoolingIce += StoppedCooling;
         }
     }
 
@@ -118,10 +118,22 @@ public class IceBlock : MonoBehaviour
         if (iceParticles) iceParticles.DisableParticles();
     }
 
-    private void Destroyed(GameManager.DeathReason deathReason)
+    private void Lost(GameManager.DeathReason deathReason)
     {
+        // If the player died and not the ice, the ice doesn't have to do anything
+        if (deathReason != GameManager.DeathReason.PlayerDie) return;
+
         if (iceDeathParticles)
             Instantiate(iceDeathParticles, transform.position, Quaternion.identity);
+
+        if (myMesh) myMesh.SetActive(false);
+        if (myCollider) myCollider.enabled = false;
+        if (myRb) myRb.isKinematic = true;
+    }
+
+    private void Won(int tmp)
+    {
+        // Disable the ice once inside the win zone
 
         if (myMesh) myMesh.SetActive(false);
         if (myCollider) myCollider.enabled = false;
@@ -170,7 +182,8 @@ public class IceBlock : MonoBehaviour
         }
         if (GameManager.Instance)
         {
-            GameManager.Instance.GameOver -= Destroyed;
+            GameManager.Instance.GameLost -= Lost;
+            GameManager.Instance.GameWon -= Won;
             GameManager.Instance.Respawned -= Respawn;
         }
     }

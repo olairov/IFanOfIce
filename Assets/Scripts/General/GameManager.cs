@@ -34,6 +34,9 @@ public class GameManager : MonoBehaviour
 
     [Header("CHECKPOINT")]
     [SerializeField] private bool AllowPreviousCheckpoints;
+    [SerializeField] private bool startFromFirstCheckpoint;
+    [SerializeField] private float iceLifeIncreasedInCheckpoint = 0.1f;
+    public bool StartFromFirstCheckpoint { get { return startFromFirstCheckpoint; } }
     private int currentCheckpointIdx = -1;
     public int CheckpointIdx { get { return currentCheckpointIdx; } }
     private Vector3 currentIceRespawnPos;
@@ -74,9 +77,9 @@ public class GameManager : MonoBehaviour
 
     // EVENTS
     public event Action Checkpoint;
-    public event Action<DeathReason> GameOver;
+    public event Action<DeathReason> GameLost;
     public event Action<Vector3, Vector3> Respawned;
-    public event Action<int> Win;
+    public event Action<int> GameWon;
 
     private List<int> visitedCheckpoints = new();
 
@@ -173,16 +176,20 @@ public class GameManager : MonoBehaviour
         if (iceBlockLife <= 0) Lose(DeathReason.IceMelt);
     }
 
-    public void NewCheckpoint(int checkpointIdx, Vector3 iceRespawnPos, Vector3 playerRespawnPos)
+    public void NewCheckpoint(int checkpointIdx, Vector3 iceRespawnPos, Vector3 playerRespawnPos, bool justSpawned = false)
     {
         if (checkpointIdx <= currentCheckpointIdx && !AllowPreviousCheckpoints)
             return;
 
         if (!visitedCheckpoints.Contains(checkpointIdx))
         {
-            iceBlockLife += 0.1f;
-            iceBlockLife = Mathf.Clamp01(iceBlockLife);
             visitedCheckpoints.Add(checkpointIdx);
+            // The checkpoint the ice starts in should not increase its life;
+            if (!justSpawned)
+            {
+                iceBlockLife += iceLifeIncreasedInCheckpoint;
+                iceBlockLife = Mathf.Clamp01(iceBlockLife);
+            }
         }
         iceBlockLifeWhenCheckpoint = iceBlockLife;
 
@@ -190,10 +197,11 @@ public class GameManager : MonoBehaviour
         currentIceRespawnPos = iceRespawnPos;
         currentPlayerRespawnPos = playerRespawnPos;
 
+        Checkpoint?.Invoke();
+
+        if (justSpawned) return;
         PlayerPrefs.SetInt("CheckpointIdx", currentCheckpointIdx);
         PlayerPrefs.SetFloat("IceBlockLife", iceBlockLife);
-
-        Checkpoint?.Invoke();
     }
 
     #endregion
@@ -223,7 +231,7 @@ public class GameManager : MonoBehaviour
         Unpause();
         Time.timeScale = 0.5f;
 
-        GameOver?.Invoke(endReason);
+        GameLost?.Invoke(endReason);
     }
 
     public void EnterWinZone()
@@ -234,7 +242,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0.5f;
 
         int elapsedSeconds = (int)Time.time - secondsWhenStarted;
-        Win?.Invoke(elapsedSeconds);
+        GameWon?.Invoke(elapsedSeconds);
     }
 
     #endregion

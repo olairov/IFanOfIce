@@ -19,9 +19,16 @@ public class Checkpoint : MonoBehaviour
         {
             checkpointIndex = transform.parent.GetSiblingIndex();
         }
-        if (GameManager.Instance && checkpointIndex == 0)
+
+        if (!GameManager.Instance) return;
+        if (GameManager.Instance.StartFromFirstCheckpoint && checkpointIndex == 0)
         {
-            GameManager.Instance.NewCheckpoint(0, iceRespawnPos.position, playerRespawnPos.position);
+            GameManager.Instance.NewCheckpoint(checkpointIndex, iceRespawnPos.position, playerRespawnPos.position, true);
+        }
+        else if (!GameManager.Instance.StartFromFirstCheckpoint &&
+            PlayerPrefs.GetInt("CheckpointIdx", 0) == checkpointIndex)
+        {
+            GameManager.Instance.NewCheckpoint(checkpointIndex, iceRespawnPos.position, playerRespawnPos.position, true);
         }
     }
 

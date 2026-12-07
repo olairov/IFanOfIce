@@ -16,14 +16,14 @@ public class WinPanel : MonoBehaviour
         if (!menuSlider) menuSlider = GetComponent<MenuSlider>();
 
         if (GameManager.Instance == null) return;
-        GameManager.Instance.Win += Win;
+        GameManager.Instance.GameWon += Win;
         playerManagerScript = GameManager.Instance.playerManagerScript;
     }
 
     private void OnDestroy()
     {
         if (GameManager.Instance == null) return;
-        GameManager.Instance.Win -= Win;
+        GameManager.Instance.GameWon -= Win;
     }
 
     void Win(int timeSeconds)

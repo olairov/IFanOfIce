@@ -17,7 +17,7 @@ public class DeathPanel : MonoBehaviour
 
         if (GameManager.Instance == null) return;
         GameManager.Instance.Respawned += Respawned;
-        GameManager.Instance.GameOver += GameOver;
+        GameManager.Instance.GameLost += GameOver;
         playerManagerScript = GameManager.Instance.playerManagerScript;
     }
 
@@ -25,7 +25,7 @@ public class DeathPanel : MonoBehaviour
     {
         if (GameManager.Instance == null) return;
         GameManager.Instance.Respawned -= Respawned;
-        GameManager.Instance.GameOver -= GameOver;
+        GameManager.Instance.GameLost -= GameOver;
     }
 
     void GameOver(GameManager.DeathReason deathReason)
