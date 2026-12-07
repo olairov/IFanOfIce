@@ -428,6 +428,8 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             // Call the interface's action.
             JustUngrounded?.Invoke();
 
+            movementState.sliding = false;
+
             // Save the time when we stop being grounded for coyote time.
             timeWhenGroundLeft = Time.time;
         }
@@ -545,7 +547,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         // Sliding the current velocity towards the desired one.
         return Vector3.MoveTowards(
                 movementState.flatMovement,
-                desiredMovementDirection * speed,
+                desiredMovementDirection * Mathf.Max(speed, movementState.flatMovement.magnitude),
                 acceleration * Time.deltaTime);
     }
 
@@ -708,7 +710,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     /// <summary> Get the player's speed depending on movement type. </summary>
     private float GetCurrentSpeed()
     {
-        if (movementState.crouched) return stats.CrouchingSpeed;
+        if (movementState.crouched && groundState.grounded) return stats.CrouchingSpeed;
 
         switch (movementState.movementType)
         {

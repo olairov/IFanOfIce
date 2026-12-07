@@ -6,13 +6,14 @@ public class CarSpawner : MonoBehaviour
 {
     bool spawnCar = true;
     [Header("Prefabs de coches")]
-    public GameObject carA;
-    public GameObject carB;
-    public float tiempoVidaCoche = 8f;
-    public float velocidadCoche = 7f;
-    public float SpanwCooldown = 4f;
+    [SerializeField] private GameObject carA;
+    [SerializeField] private GameObject carB;
+    [SerializeField] private float tiempoVidaCoche = 8f;
+    [SerializeField] private float velocidadCoche = 7f;
+    [SerializeField] private float InitialCooldown = 1.5f;
+    [SerializeField] private float SpanwCooldown = 3f;
 
-    private List<GameObject> cochesActivos = new List<GameObject>();
+    private List<GameObject> activeCars = new List<GameObject>();
 
     void Start()
     {
@@ -21,31 +22,35 @@ public class CarSpawner : MonoBehaviour
 
     void Update()
     {
-        for (int i = cochesActivos.Count - 1; i >= 0; i--)
+        for (int i = activeCars.Count - 1; i >= 0; i--)
         {
-            GameObject coche = cochesActivos[i];
+            GameObject coche = activeCars[i];
             if (coche != null)
             {
                 coche.transform.position += coche.transform.forward * velocidadCoche * Time.deltaTime;
             }
             else
             {
-                cochesActivos.RemoveAt(i);
+                activeCars.RemoveAt(i);
+                if (i == activeCars.Count - 1) break;
+                i--;
             }
         }
     }
 
     IEnumerator CarCooldownRoutine()
     {
+        yield return new WaitForSeconds(InitialCooldown);
+
         while (spawnCar)
         {
-            yield return new WaitForSeconds(SpanwCooldown);
-
             GameObject prefabElegido = (Random.value < 0.5f) ? carA : carB;
 
             GameObject coche = Instantiate(prefabElegido, transform.position, transform.rotation);
-            cochesActivos.Add(coche);
+            activeCars.Add(coche);
             Destroy(coche, tiempoVidaCoche);
+
+            yield return new WaitForSeconds(SpanwCooldown);
         }
     }
 }

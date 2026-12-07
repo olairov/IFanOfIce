@@ -3,19 +3,22 @@ using UnityEngine;
 
 public class CarPoints : MonoBehaviour
 {
-    [SerializeField] private float velocidadMovimiento = 5f;
+    [SerializeField] private float movementSpeed = 5f;
     [SerializeField] private float timeWaitingForTurn = 1f;
-    [SerializeField] private Transform[] puntosMovimiento;
-    [SerializeField] private float distanciaMinima = 0.1f;
-    [SerializeField] private float distanciaFrenado = 2f; 
+    [SerializeField] private Transform[] movementPoints;
+    [SerializeField] private float minimumDistance = 0.1f;
+    [SerializeField] private float brakeDistance = 2f;
+    [SerializeField] private float acceleration = 5f;
+    [SerializeField] private float rotationAcceleration = 10f;
 
-    public bool willDisapear = false;
+    public bool willDisapear = true;
     private int nextTarget;
     private bool canMove = true;
+    private Vector3 currentDir;
 
     private void Start()
     {
-        if (puntosMovimiento.Length < 2)
+        if (movementPoints.Length < 2)
         {
             Debug.LogWarning("Not enough movement points assigned to Moving Platform!");
         }
@@ -29,19 +32,23 @@ public class CarPoints : MonoBehaviour
 
     void Move()
     {
-        float distancia = Vector3.Distance(transform.position, puntosMovimiento[nextTarget].position);
+        float distancia = Vector3.Distance(transform.position, movementPoints[nextTarget].position);
 
         float factorFrenado = 1f;
-        if (distancia < distanciaFrenado)
-        {
-            factorFrenado = Mathf.Lerp(0.2f, 1f, distancia / distanciaFrenado);
-        }
-        float velocidadActual = velocidadMovimiento * factorFrenado;
-        transform.position = Vector3.MoveTowards(transform.position, puntosMovimiento[nextTarget].position, velocidadActual * Time.deltaTime);
-        if (distancia < distanciaMinima)
+        if (distancia < brakeDistance)
+            factorFrenado = Mathf.Lerp(0.2f, 1f, Mathf.Clamp01(distancia / brakeDistance));
+        float currentSpeed = movementSpeed * factorFrenado;
+
+        currentDir = Vector3.MoveTowards(currentDir,
+            (movementPoints[nextTarget].position - transform.position).normalized * currentSpeed,
+            acceleration * Time.deltaTime);
+
+        transform.position += currentDir * Time.deltaTime;
+        if (distancia < minimumDistance)
         {
             StartCoroutine(WaitToTurn());
         }
+        FaceTarget();
     }
 
     IEnumerator WaitToTurn()
@@ -50,26 +57,22 @@ public class CarPoints : MonoBehaviour
         yield return new WaitForSeconds(timeWaitingForTurn);
         canMove = true;
         nextTarget += 1;
-        if (nextTarget >= puntosMovimiento.Length)
+        if (nextTarget >= movementPoints.Length)
         {
             nextTarget = 0;
             if (willDisapear)
-            {
-                 Destroy(this.gameObject);
-
-            }
+                Destroy(gameObject);
         }
-        FaceTarget();
     }
 
     private void FaceTarget()
     {
-        Vector3 direction = puntosMovimiento[nextTarget].position - transform.position;
-        direction.y = 0; 
+        Vector3 direction = (movementPoints[nextTarget].position - transform.position).normalized;
         if (direction != Vector3.zero)
         {
-            Quaternion lookRotation = Quaternion.LookRotation(direction);
-            transform.rotation = lookRotation;
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation =
+                Quaternion.RotateTowards(transform.rotation, targetRotation, rotationAcceleration * Time.deltaTime); ;
         }
     }
 }

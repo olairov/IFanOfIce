@@ -121,7 +121,7 @@ public class IceBlock : MonoBehaviour
     private void Lost(GameManager.DeathReason deathReason)
     {
         // If the player died and not the ice, the ice doesn't have to do anything
-        if (deathReason != GameManager.DeathReason.PlayerDie) return;
+        if (deathReason == GameManager.DeathReason.PlayerDie) return;
 
         if (iceDeathParticles)
             Instantiate(iceDeathParticles, transform.position, Quaternion.identity);
