@@ -26,7 +26,7 @@ public class Checkpoint : MonoBehaviour
             GameManager.Instance.NewCheckpoint(checkpointIndex, iceRespawnPos.position, playerRespawnPos.position, true);
 
         else if (!GameManager.Instance.StartFromFirstCheckpoint &&
-            PlayerPrefs.GetInt("CheckpointIdx" + GameManager.Instance.CurrentLevel, 0) == checkpointIndex)
+            PlayerPrefs.GetInt("CheckpointIdx:" + GameManager.Instance.CurrentLevel, 0) == checkpointIndex)
             GameManager.Instance.NewCheckpoint(checkpointIndex, iceRespawnPos.position, playerRespawnPos.position, true);
     }
 

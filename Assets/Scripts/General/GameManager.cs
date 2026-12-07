@@ -114,7 +114,7 @@ public class GameManager : MonoBehaviour
 
         if (PlayerPrefs.HasKey("CheckpointIdx:" + CurrentLevel))
         {
-            currentCheckpointIdx = (ushort)PlayerPrefs.GetInt("CheckpointIdx:" + CurrentLevel);
+            currentCheckpointIdx = PlayerPrefs.GetInt("CheckpointIdx:" + CurrentLevel);
         }
         else
         {
@@ -199,7 +199,6 @@ public class GameManager : MonoBehaviour
 
         PlayerPrefs.SetInt("CheckpointIdx:" + CurrentLevel, currentCheckpointIdx);
         PlayerPrefs.SetFloat("IceBlockLife:" + CurrentLevel, iceBlockLife);
-        Debug.Log(iceBlockLife);
 
         Checkpoint?.Invoke();
     }

@@ -1,54 +1,39 @@
 using UnityEngine;
 
-public class RaycastPusher : MonoBehaviour
+public class VentilationWind : MonoBehaviour
 {
-    private ParticlesContainer particles;
-    public float rayDistance = 10f;
-    public string targetTag = "IceBlock";
-    public float pushForce = 15f;
-    public ForceMode forceMode = ForceMode.Force;
-    public bool isHot;
-    public bool showDebugRay = true;
-    public Vector3 pushOrigin = Vector3.zero;
-    [SerializeField] private Rigidbody iceRb;
+    [SerializeField] private float pushForce = 200f;
+    [SerializeField] private float playerPushForce = 100f;
+    [SerializeField] private float rayDistance = 10f;
+    [SerializeField] private float castRadius = 0.5f;
+    [SerializeField] private Vector3 pushOrigin = Vector3.zero;
+    [SerializeField] private LayerMask ignoredLayers;
+    [SerializeField] private ParticlesContainer particles;
 
-    [Header("Modo intermitente")]
-    public bool intermitente = false;
-    public float tiempoEncendido = 1f;
-    public float tiempoApagado = 1f;
+    [Header("Intermittent Mode")]
+    [SerializeField] private bool intermittent = false;
+    [SerializeField] private float enabledTime = 1f;
+    [SerializeField] private float disabledTime = 1f;
 
-    [Header("Indicador visual")]
-    public GameObject airIndicator; // <-- Asigna el objeto en el inspector
-
-    private float timer = 0f;
-    private bool activo = true;
-
-    void Start()
-    {
-        pushOrigin = transform.position;
-        particles = GetComponent<ParticlesContainer>();
-
-        // Estado inicial del indicador
-        if (airIndicator != null)
-            airIndicator.SetActive(activo);
-    }
+    private float intermittentTimer = 0f;
+    private bool active = true;
 
     void FixedUpdate()
     {
-        bool nuevoEstado = activo;
+        bool nuevoEstado = active;
 
-        if (intermitente)
+        if (intermittent)
         {
-            timer += Time.fixedDeltaTime;
-            if (activo && timer >= tiempoEncendido)
+            intermittentTimer += Time.fixedDeltaTime;
+            if (active && intermittentTimer >= enabledTime)
             {
                 nuevoEstado = false;
-                timer = 0f;
+                intermittentTimer = 0f;
             }
-            else if (!activo && timer >= tiempoApagado)
+            else if (!active && intermittentTimer >= disabledTime)
             {
                 nuevoEstado = true;
-                timer = 0f;
+                intermittentTimer = 0f;
             }
         }
         else
@@ -56,40 +41,35 @@ public class RaycastPusher : MonoBehaviour
             nuevoEstado = true;
         }
 
-        if (nuevoEstado != activo)
+        if (nuevoEstado != active)
         {
-            activo = nuevoEstado;
-            if (activo) particles.EnableParticles();
-            else particles.DisableParticles();
-
-            // Activa o desactiva el indicador visual
-            if (airIndicator != null)
-                airIndicator.SetActive(activo);
-        }
-
-        if (!activo) return;
-
-        Vector3 direction = transform.right;
-        Vector3 origin = pushOrigin;
-        Ray ray = new Ray(origin, direction);
-        RaycastHit hit;
-
-        if (showDebugRay)
-        {
-            Debug.DrawRay(origin, direction * rayDistance, Color.red);
-        }
-
-        if (Physics.Raycast(ray, out hit, rayDistance))
-        {
-            if (!hit.collider.CompareTag(targetTag)) return;
-            if (iceRb == null) return;
-
-            iceRb.AddForce(direction * pushForce, forceMode);
-
-            if (isHot && GameManager.Instance != null)
+            active = nuevoEstado;
+            if (particles)
             {
-                GameManager.Instance.DamageIceBlock(Time.deltaTime * pushForce);
+                if (active) particles.EnableParticles();
+                else particles.DisableParticles();
             }
+        }
+
+        if (!active)
+            return;
+        Vector3 direction = transform.forward;
+        Vector3 origin = transform.position + pushOrigin;
+
+        Debug.DrawRay(origin, direction * rayDistance, Color.red);
+
+        if (!Physics.SphereCast(origin, castRadius, direction, out RaycastHit hit, rayDistance, ~ignoredLayers))
+            return;
+
+        if (hit.transform.TryGetComponent<IPlayer>(out IPlayer player))
+        {
+            player.AddVelocity(direction * playerPushForce * Time.fixedDeltaTime);
+            return; // If it's the player we don't want to use its RB
+        }
+
+        if (hit.transform.TryGetComponent<Rigidbody>(out Rigidbody rb))
+        {
+            rb.AddForce(direction * pushForce * Time.fixedDeltaTime, ForceMode.Acceleration);
         }
     }
 }
