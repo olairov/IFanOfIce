@@ -57,7 +57,12 @@ public class DeathPanel : MonoBehaviour
         if (playerManagerScript) playerManagerScript.LockPlayer();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        if (menuSlider) menuSlider.SlideIn(true);
+        if (menuSlider)
+        {
+            menuSlider.SlideIn(true);
+            if (GameManager.Instance)
+                GameManager.Instance.AddMenu(menuSlider);
+        }
     }
 
     void Respawned(Vector3 iceRespawnPos, Vector3 playerRespawnPos)
@@ -83,7 +88,7 @@ public class DeathPanel : MonoBehaviour
     public void Options()
     {
         if (!GameManager.Instance || !menuSlider) return;
-        GameManager.Instance.Options(menuSlider);
+        GameManager.Instance.Options();
         menuSlider.SlideOut();
     }
 }

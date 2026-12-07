@@ -28,7 +28,7 @@ public class PausePanel : MonoBehaviour
     public void Options()
     {
         if (!GameManager.Instance || !menuSlider) return;
-        GameManager.Instance.Options(menuSlider);
+        GameManager.Instance.Options();
         menuSlider.SlideOut();
     }
 }

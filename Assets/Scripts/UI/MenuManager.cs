@@ -3,18 +3,26 @@ using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
+    static public MenuManager Instance;
+
     public MenuSlider mainMenuSlider;
     public GameObject levelMenu;
 
     public OptionsController optionsMenu;
+    public MenuSlider optionsSlider;
+
+    private void Awake()
+    {
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
+    }
 
     private void Start()
     {
-        optionsMenu.OptionsClosed += OptionsClosed;
-    }
-    private void OnDestroy()
-    {
-        optionsMenu.OptionsClosed -= OptionsClosed;
+        if (optionsMenu)
+            optionsSlider = optionsMenu.GetComponent<MenuSlider>();
     }
 
     public void StartGame()
@@ -36,9 +44,10 @@ public class MenuManager : MonoBehaviour
         if (optionsMenu) optionsMenu.OpenOptions();
     }
 
-    private void OptionsClosed()
+    public void CloseOptions()
     {
         if (mainMenuSlider) mainMenuSlider.SlideIn();
+        if (optionsSlider) optionsSlider.SlideOut();
     }
 
     public void CloseGame()

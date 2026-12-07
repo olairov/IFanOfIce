@@ -317,7 +317,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 39e6ea1989cfa2c41af69c4358b86ce0, type: 2}
+  - {fileID: 2100000, guid: c783c2a59c112a14e8195ee91cd471d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -851,6 +851,7 @@ MonoBehaviour:
   mainMenuSlider: {fileID: 1034632830}
   levelMenu: {fileID: 0}
   optionsMenu: {fileID: 1697988503}
+  optionsSlider: {fileID: 0}
 --- !u!4 &912923786
 Transform:
   m_ObjectHideFlags: 0

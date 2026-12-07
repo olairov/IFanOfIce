@@ -19,8 +19,6 @@ public class OptionsController : MonoBehaviour
     [SerializeField] private TMP_Dropdown fanModeDropdown;
     [SerializeField] private Slider sensitivitySlider;
 
-    public event Action OptionsClosed;
-
     void Start()
     {
         if (!optionsSliderScript) optionsSliderScript = GetComponent<MenuSlider>();
@@ -49,7 +47,12 @@ public class OptionsController : MonoBehaviour
 
     public void OpenOptions()
     {
-        optionsSliderScript.SlideIn();
+        if (optionsSliderScript)
+        {
+            optionsSliderScript.SlideIn();
+            if (GameManager.Instance)
+                GameManager.Instance.AddMenu(optionsSliderScript);
+        }
         RefreshSettings();
         if (scrollbar) scrollbar.value = 1;
     }
@@ -58,8 +61,10 @@ public class OptionsController : MonoBehaviour
 
     public void CloseOptionsMenu()
     {
-        OptionsClosed.Invoke();
-        optionsSliderScript.SlideOut();
+        if (GameManager.Instance)
+            GameManager.Instance.Back();
+        if (MenuManager.Instance)
+            MenuManager.Instance.CloseOptions();
     }
 
     public void DeleteGame()

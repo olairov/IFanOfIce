@@ -65,11 +65,13 @@ public class GameManager : MonoBehaviour
         get { return enteredStationIdx; }
     }
     private int secondsWhenStarted;
+    [SerializeField] private int currentLevel = 1;
+    public int CurrentLevel { get { return currentLevel; } }
 
     [Header("UI")]
     [SerializeField] private OptionsController optionsScript;
     [SerializeField] private MenuSlider pauseMenu;
-    private MenuSlider lastMenu;
+    private Stack<MenuSlider> activeMenus = new();
     private bool paused, optionsEnabled;
 
     [Header("DANGER ZONE")]
@@ -110,24 +112,24 @@ public class GameManager : MonoBehaviour
     {
         if (eraseAllStats) PlayerPrefs.DeleteAll();
 
-        if (PlayerPrefs.HasKey("CheckpointIdx"))
+        if (PlayerPrefs.HasKey("CheckpointIdx:" + CurrentLevel))
         {
-            currentCheckpointIdx = (ushort)PlayerPrefs.GetInt("CheckpointIdx");
+            currentCheckpointIdx = (ushort)PlayerPrefs.GetInt("CheckpointIdx:" + CurrentLevel);
         }
         else
         {
             currentCheckpointIdx = -1;
-            PlayerPrefs.SetInt("CheckpointIdx", currentCheckpointIdx);
+            PlayerPrefs.SetInt("CheckpointIdx:" + CurrentLevel, currentCheckpointIdx);
         }
 
-        if (PlayerPrefs.HasKey("IceBlockLife"))
+        if (PlayerPrefs.HasKey("IceBlockLife:" + CurrentLevel))
         {
-            iceBlockLife = PlayerPrefs.GetFloat("IceBlockLife");
+            iceBlockLife = PlayerPrefs.GetFloat("IceBlockLife:" + CurrentLevel);
         }
         else
         {
             iceBlockLife = maxLife;
-            PlayerPrefs.SetFloat("IceBlockLife", iceBlockLife);
+            PlayerPrefs.SetFloat("IceBlockLife:" + CurrentLevel, iceBlockLife);
         }
         iceBlockLifeWhenCheckpoint = iceBlockLife;
 
@@ -140,7 +142,6 @@ public class GameManager : MonoBehaviour
         if (optionsScript)
         {
             optionsScript.gameObject.SetActive(true);
-            optionsScript.OptionsClosed += CloseOptions;
         }
         input = new();
         input.Player.Pause.Enable();
@@ -148,7 +149,6 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (optionsScript) optionsScript.OptionsClosed -= CloseOptions;
         input.Player.Pause.Disable();
     }
 
@@ -156,7 +156,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        HandleExitButton();
+        HandleBackButton();
     
         if (firstFrame)
         {
@@ -197,8 +197,9 @@ public class GameManager : MonoBehaviour
         }
         iceBlockLifeWhenCheckpoint = iceBlockLife;
 
-        PlayerPrefs.SetInt("CheckpointIdx", currentCheckpointIdx);
-        PlayerPrefs.SetFloat("IceBlockLife", iceBlockLife);
+        PlayerPrefs.SetInt("CheckpointIdx:" + CurrentLevel, currentCheckpointIdx);
+        PlayerPrefs.SetFloat("IceBlockLife:" + CurrentLevel, iceBlockLife);
+        Debug.Log(iceBlockLife);
 
         Checkpoint?.Invoke();
     }
@@ -215,14 +216,13 @@ public class GameManager : MonoBehaviour
     public void AddCoins(int addedCoins)
     {
         coins += addedCoins;
-        PlayerPrefs.SetInt("money", this.coins);
+        PlayerPrefs.SetInt("money", coins);
     }
 
     #endregion
 
     #region Game End
 
-    // LOSE FUNCTIONS
     public void Lose(DeathReason endReason)
     {
         if (gameOver) return;
@@ -248,23 +248,29 @@ public class GameManager : MonoBehaviour
 
     #region UI
 
-    private void HandleExitButton()
+    private void HandleBackButton()
     {
         if (!input.Player.Pause.WasPressedThisFrame()) return;
 
-        if (optionsEnabled)
+        // Handling the pause possibility
+        bool justPaused = false;
+        if (!paused && activeMenus.Count <= 0)
         {
-            optionsScript.CloseOptionsMenu();
-            return;
+            Pause();
+            justPaused = true;
         }
-        if (paused) Unpause();
-        else Pause();
+        else if (paused && activeMenus.Peek() == pauseMenu)
+        {
+            Unpause();
+        }
+
+        if (!justPaused) Back();
     }
 
     private void Pause()
     {
         if (gameOver || paused) return;
-        if (pauseMenu) pauseMenu.SlideIn();
+        if (pauseMenu) AddMenu(pauseMenu);
         paused = true;
         if (playerManagerScript) playerManagerScript.LockPlayer();
         Cursor.lockState = CursorLockMode.None;
@@ -292,6 +298,16 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         secondsWhenStarted = (int)Time.time;
         gameOver = dead = false;
+
+        Back();
+    }
+
+    public void Restart()
+    {
+        PlayerPrefs.SetInt("CheckpointIdx" + CurrentLevel, 0);
+        PlayerPrefs.SetFloat("IceBlockLife" + CurrentLevel, maxLife);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        Debug.Log("AAAAAAAAAAAA");
     }
 
     public void Exit()
@@ -300,17 +316,30 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(0);
     }
 
-    public void Options(MenuSlider callerMenu)
+    public void Options()
     {
-        optionsEnabled = true;
-        if (optionsScript) optionsScript.OpenOptions();
-        if (callerMenu) lastMenu = callerMenu;
+        optionsScript.OpenOptions();
     }
 
-    private void CloseOptions()
+    public void AddMenu(MenuSlider menu)
     {
-        optionsEnabled = false;
-        if (lastMenu) lastMenu.SlideIn();
+        if (activeMenus.Contains(menu)) return;
+
+        if (activeMenus.Count > 0)
+            activeMenus.Peek().SlideOut();
+
+        activeMenus.Push(menu);
+        menu.SlideIn();
+    }
+
+    public void Back()
+    {
+        if (activeMenus.Count <= 0) return;
+        activeMenus.Pop().SlideOut();
+
+        // Check again because the amount may have changed.
+        if (activeMenus.Count <= 0) return;
+        activeMenus.Peek().SlideIn();
     }
 
     #endregion

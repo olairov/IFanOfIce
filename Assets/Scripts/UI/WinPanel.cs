@@ -46,7 +46,12 @@ public class WinPanel : MonoBehaviour
         if (playerManagerScript) playerManagerScript.LockPlayer();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        if (menuSlider) menuSlider.SlideIn(true); 
+        if (menuSlider)
+        {
+            menuSlider.SlideIn(true);
+            if (GameManager.Instance)
+                GameManager.Instance.AddMenu(menuSlider);
+        }
     }
 
     public void Exit()
@@ -57,8 +62,14 @@ public class WinPanel : MonoBehaviour
 
     public void Options()
     {
-        if (!GameManager.Instance || !menuSlider) return;
-        GameManager.Instance.Options(menuSlider);
-        menuSlider.SlideOut();
+        if (!GameManager.Instance) return;
+        GameManager.Instance.Options();
+        if (menuSlider) menuSlider.SlideOut();
+    }
+
+    public void Restart()
+    {
+        if (!GameManager.Instance) return;
+        GameManager.Instance.Restart();
     }
 }
