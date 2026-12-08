@@ -544,10 +544,12 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         // The current speed that will be applied to the movement.
         float speed = GetCurrentSpeed();
 
+        float desiredSpeed = groundState.grounded ? speed :
+            Mathf.Max(speed, movementState.flatMovement.magnitude);
         // Sliding the current velocity towards the desired one.
         return Vector3.MoveTowards(
                 movementState.flatMovement,
-                desiredMovementDirection * Mathf.Max(speed, movementState.flatMovement.magnitude),
+                desiredMovementDirection * desiredSpeed,
                 acceleration * Time.deltaTime);
     }
 

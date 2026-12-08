@@ -6,24 +6,17 @@ public class FollowAreaTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("IceBlock"))
-        {
-            if (other.gameObject != dogDetected.gameObject)
-            {
-                dogDetected.SetInArea(true);
-            }
-        }
+        if (!other.CompareTag("IceBlock") || other.gameObject == dogDetected.gameObject)
+            return;
         
+        dogDetected.SetInArea(true);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("IceBlock"))
-        {
-            if (other.gameObject != dogDetected.gameObject)
-            {
-                dogDetected.SetInArea(false);
-            }
-        }
+        if (!other.CompareTag("IceBlock") || other.gameObject == dogDetected.gameObject)
+            return;
+
+        dogDetected.SetInArea(false);
     }
 }

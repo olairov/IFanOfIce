@@ -119,7 +119,7 @@ public class GameManager : MonoBehaviour
         else
         {
             currentCheckpointIdx = -1;
-            PlayerPrefs.SetInt("CheckpointIdx:" + CurrentLevel, currentCheckpointIdx);
+            PlayerPrefs.SetInt("CheckpointIdx:" + CurrentLevel, 0);
         }
 
         if (PlayerPrefs.HasKey("IceBlockLife:" + CurrentLevel))
@@ -135,6 +135,7 @@ public class GameManager : MonoBehaviour
 
         coins = PlayerPrefs.GetInt("money", 0);
         secondsWhenStarted = (int)Time.time;
+        gameOver = dead = false;
     }
 
     private void Start()
@@ -170,6 +171,8 @@ public class GameManager : MonoBehaviour
 
     public void DamageIceBlock(float damage)
     {
+        if (gameOver) return;
+
         iceBlockLife -= damage;
         iceBlockLife = Mathf.Clamp01(iceBlockLife);
 
@@ -303,10 +306,10 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
-        PlayerPrefs.SetInt("CheckpointIdx" + CurrentLevel, 0);
-        PlayerPrefs.SetFloat("IceBlockLife" + CurrentLevel, maxLife);
+        PlayerPrefs.SetInt("CheckpointIdx:" + CurrentLevel, 0);
+        PlayerPrefs.SetFloat("IceBlockLife:" + CurrentLevel, maxLife);
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        Debug.Log("AAAAAAAAAAAA");
     }
 
     public void Exit()

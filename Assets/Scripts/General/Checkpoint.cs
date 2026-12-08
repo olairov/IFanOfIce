@@ -22,12 +22,17 @@ public class Checkpoint : MonoBehaviour
 
         if (!GameManager.Instance) return;
 
+        int savedCheckpoint = Mathf.Max(0,
+            PlayerPrefs.GetInt("CheckpointIdx:" + GameManager.Instance.CurrentLevel, 0));
+
         if (GameManager.Instance.StartFromFirstCheckpoint && checkpointIndex == 0)
             GameManager.Instance.NewCheckpoint(checkpointIndex, iceRespawnPos.position, playerRespawnPos.position, true);
 
         else if (!GameManager.Instance.StartFromFirstCheckpoint &&
-            PlayerPrefs.GetInt("CheckpointIdx:" + GameManager.Instance.CurrentLevel, 0) == checkpointIndex)
+            savedCheckpoint == checkpointIndex)
+        {
             GameManager.Instance.NewCheckpoint(checkpointIndex, iceRespawnPos.position, playerRespawnPos.position, true);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
