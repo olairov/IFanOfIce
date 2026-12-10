@@ -256,7 +256,7 @@ public class GameManager : MonoBehaviour
 
         // Handling the pause possibility
         bool justPaused = false;
-        if (!paused && activeMenus.Count <= 0)
+        if (!paused && gameOver && activeMenus.Count <= 0)
         {
             Pause();
             justPaused = true;
@@ -272,9 +272,11 @@ public class GameManager : MonoBehaviour
     private void Pause()
     {
         if (gameOver || paused) return;
+
         if (pauseMenu) AddMenu(pauseMenu);
         paused = true;
         if (playerManagerScript) playerManagerScript.LockPlayer();
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 0;
@@ -283,9 +285,13 @@ public class GameManager : MonoBehaviour
     public void Unpause()
     {
         if (!paused) return;
+
         if (pauseMenu) pauseMenu.SlideOut();
         paused = false;
         if (playerManagerScript) playerManagerScript.UnockPlayer();
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         Time.timeScale = 1;
     }
 
@@ -336,6 +342,10 @@ public class GameManager : MonoBehaviour
 
     public void Back()
     {
+        // If there's one menu, but the game is over, that menu is
+        // the win or lose menu, and cannot be discarded.
+        if (activeMenus.Count <= 1 && gameOver) return;
+
         if (activeMenus.Count <= 0) return;
         activeMenus.Pop().SlideOut();
 

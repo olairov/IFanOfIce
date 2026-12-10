@@ -15,8 +15,6 @@ public class PausePanel : MonoBehaviour
     {
         if (!GameManager.Instance) return;
         GameManager.Instance.Unpause();
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     public void Exit()
