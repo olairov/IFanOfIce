@@ -255,27 +255,31 @@ public class GameManager : MonoBehaviour
         if (!input.Player.Pause.WasPressedThisFrame()) return;
 
         // Handling the pause possibility
-        bool justPaused = false;
-        if (!paused && gameOver && activeMenus.Count <= 0)
+        bool pausedModified = false;
+        if (!paused && !gameOver && activeMenus.Count <= 0)
         {
             Pause();
-            justPaused = true;
+            pausedModified = true;
         }
         else if (paused && activeMenus.Peek() == pauseMenu)
         {
             Unpause();
+            pausedModified = true;
         }
 
-        if (!justPaused) Back();
+        if (!pausedModified) Back();
     }
 
     private void Pause()
     {
-        if (gameOver || paused) return;
-
-        if (pauseMenu) AddMenu(pauseMenu);
+        if (gameOver || paused)
+            return;
         paused = true;
-        if (playerManagerScript) playerManagerScript.LockPlayer();
+
+        if (pauseMenu)
+            AddMenu(pauseMenu);
+        if (playerManagerScript)
+            playerManagerScript.LockPlayer();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -284,11 +288,14 @@ public class GameManager : MonoBehaviour
 
     public void Unpause()
     {
-        if (!paused) return;
-
-        if (pauseMenu) pauseMenu.SlideOut();
+        if (!paused)
+            return;
         paused = false;
-        if (playerManagerScript) playerManagerScript.UnockPlayer();
+
+        if (activeMenus.Count > 0 && activeMenus.Count > 0 && activeMenus.Peek() == pauseMenu)
+            Back();
+        if (playerManagerScript)
+            playerManagerScript.UnlockPlayer();
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -297,15 +304,19 @@ public class GameManager : MonoBehaviour
 
     public void Respawn()
     {
-        if (!gameOver) return;
-
-        if (playerManagerScript) playerManagerScript.UnockPlayer();
+        if (playerManagerScript) playerManagerScript.UnlockPlayer();
         iceBlockLife = Mathf.Max(minRespawnIceBlockLife, iceBlockLifeWhenCheckpoint);
         Respawned?.Invoke(currentIceRespawnPos, currentPlayerRespawnPos);
 
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         Time.timeScale = 1f;
+
         secondsWhenStarted = (int)Time.time;
-        gameOver = dead = false;
+        gameOver = dead = paused = false;
+
+        while (activeMenus.Count > 0)
+            Back();
 
         Back();
     }

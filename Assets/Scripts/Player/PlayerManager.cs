@@ -41,6 +41,10 @@ public class PlayerManager : MonoBehaviour
         transform.eulerAngles = new Vector3(transform.eulerAngles.x,
             respawnYawAngle, transform.eulerAngles.z);
 
+        movementScript.SetVelocity(Vector3.zero);
+        movementScript.BrakeMovement();
+        UnlockPlayer();
+
         Controller.enabled = true;
     }
 
@@ -56,7 +60,7 @@ public class PlayerManager : MonoBehaviour
         if (cameraScript) cameraScript.locked = true;
     }
 
-    public void UnockPlayer()
+    public void UnlockPlayer()
     {
         if (movementScript) movementScript.SetCanMove(true);
         if (cameraScript) cameraScript.locked = false;

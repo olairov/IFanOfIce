@@ -22,7 +22,7 @@ public class MenuManager : MonoBehaviour
     private void Start()
     {
         if (optionsMenu)
-            optionsSlider = optionsMenu.GetComponent<MenuSlider>();
+            optionsSlider = optionsMenu.GetComponent<MenuSlider>()  ;
     }
 
     public void StartGame()
@@ -58,5 +58,10 @@ public class MenuManager : MonoBehaviour
     public void LoadGame(int num)
     {
         SceneManager.LoadScene(num);
+    }
+
+    public void DeleteGame()
+    {
+        PlayerPrefs.DeleteAll();
     }
 }

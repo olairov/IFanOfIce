@@ -67,12 +67,6 @@ public class OptionsController : MonoBehaviour
             MenuManager.Instance.CloseOptions();
     }
 
-    public void DeleteGame()
-    {
-        PlayerPrefs.DeleteAll();
-        ResetDefaults();
-    }
-
     public void ResetDefaults()
     {
         if (mainAudioSlider)

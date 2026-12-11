@@ -8,6 +8,7 @@ public class WinPanel : MonoBehaviour
     [SerializeField] private Animator panelAnim;
     [SerializeField] private TMP_Text timeText;
     [SerializeField] private MenuSlider menuSlider;
+    [SerializeField] private MenuSlider restartMenu;
 
     private PlayerManager playerManagerScript;
 
@@ -17,6 +18,7 @@ public class WinPanel : MonoBehaviour
 
         if (GameManager.Instance == null) return;
         GameManager.Instance.GameWon += Win;
+        GameManager.Instance.Respawned += Respawned;
         playerManagerScript = GameManager.Instance.playerManagerScript;
     }
 
@@ -24,6 +26,7 @@ public class WinPanel : MonoBehaviour
     {
         if (GameManager.Instance == null) return;
         GameManager.Instance.GameWon -= Win;
+        GameManager.Instance.Respawned -= Respawned;
     }
 
     void Win(int timeSeconds)
@@ -54,6 +57,12 @@ public class WinPanel : MonoBehaviour
         }
     }
 
+    void Respawned(Vector3 iceRespawnPos, Vector3 playerRespawnPos)
+    {
+        if (panelAnim) panelAnim.SetBool("enabled", false);
+        if (menuSlider) menuSlider.SlideOut(false, true);
+    }
+
     public void Exit()
     {
         if (!GameManager.Instance) return;
@@ -69,7 +78,7 @@ public class WinPanel : MonoBehaviour
 
     public void Restart()
     {
-        if (!GameManager.Instance) return;
-        GameManager.Instance.Restart();
+        if (!GameManager.Instance || !restartMenu) return;
+        GameManager.Instance.AddMenu(restartMenu);
     }
 }

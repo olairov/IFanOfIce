@@ -5,6 +5,7 @@ using System.Collections;
 public class PausePanel : MonoBehaviour
 {
     [SerializeField] private MenuSlider menuSlider;
+    [SerializeField] private MenuSlider restartMenu;
 
     private void Start()
     {
@@ -28,5 +29,11 @@ public class PausePanel : MonoBehaviour
         if (!GameManager.Instance || !menuSlider) return;
         GameManager.Instance.Options();
         menuSlider.SlideOut();
+    }
+
+    public void Restart()
+    {
+        if (!GameManager.Instance || !restartMenu) return;
+        GameManager.Instance.AddMenu(restartMenu);
     }
 }

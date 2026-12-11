@@ -103,6 +103,10 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     {
         movementState.dynamicVelocity = newVelocity;
     }
+    public void BrakeMovement()
+    {
+        movementState.flatMovement = Vector3.zero;
+    }
     public Vector3 GetTotalVelocity()
     {
         return movementState.movement + movementState.dynamicVelocity;
@@ -136,7 +140,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     public bool CanSlide()
     {
         return movementState.flatMovement.magnitude > stats.SlideStartSpeedThreshold
-            && movementState.movementType != MovementType.Tired;
+            && movementState.movementType != MovementType.Tired && groundState.grounded;
     }
     public void SetCrouched(bool sliding)
     {
@@ -965,6 +969,7 @@ public interface IPlayer
     public bool GetCrouched();
     public bool GetSliding();
     public bool GetCanMove();
+    public void BrakeMovement();
     public bool AddingMovementInput();
 
     // EVENTS
