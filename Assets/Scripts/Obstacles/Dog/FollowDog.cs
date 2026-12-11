@@ -7,6 +7,8 @@ public class FollowDog : MonoBehaviour
     private Rigidbody rb;
     private bool inArea = false;
     private Vector3 originPosition;
+    [SerializeField] private AudioSource barkSound;
+    [SerializeField] private Animator dogAnimator;
 
     [Header("Movement")]
     public float moveSpeed = 5f;
@@ -67,12 +69,24 @@ public class FollowDog : MonoBehaviour
         transform.position = originPosition; // avoids an interpolation streak
         fallVelocity = 0f;
         yVelocity = 0f;
-        inArea = false;
+        SetInArea(false);
     }
 
     public void SetInArea(bool value)
     {
         inArea = value;
+        if (!barkSound || !dogAnimator) return;
+
+        if (value)
+        {
+            barkSound.Play();
+            dogAnimator.SetBool("following", true);
+        }
+        else
+        {
+            barkSound.Stop();
+            dogAnimator.SetBool("following", false);
+        }
     }
 
     void FixedUpdate()
