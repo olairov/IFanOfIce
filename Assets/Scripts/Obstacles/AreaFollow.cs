@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class FollowAreaTrigger : MonoBehaviour
 {
-    public FollowDog dogDetected; 
+    public FollowDog dogDetected;
 
     private void OnTriggerEnter(Collider other)
     {

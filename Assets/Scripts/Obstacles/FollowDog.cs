@@ -1,15 +1,32 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
+[RequireComponent(typeof(Rigidbody))]
 public class FollowDog : MonoBehaviour
 {
     private Transform target;
-    public float moveSpeed = 5;
-    public float rotationSpeed = 10;
     private Rigidbody rb;
     private bool inArea = false;
-    private Vector3 OriginPosition;
+    private Vector3 originPosition;
+
+    [Header("Movement")]
+    public float moveSpeed = 5f;
+    public float rotationSpeed = 10f;
+    [Tooltip("Dog stops when this close to the goal (prevents overshoot/oscillation).")]
+    public float stopDistance = 0.3f;
+
+    [Header("Ground Following")]
     [SerializeField] private LayerMask raycastIgnoredMasks;
+    [Tooltip("Height above the dog's pivot the ground ray starts from.")]
+    public float rayStartHeight = 1f;
+    [Tooltip("How far below the pivot the dog still counts as grounded.")]
+    public float groundSnapDistance = 0.6f;
+    [Tooltip("Pivot height above the ground. 0 = pivot sits on the floor.")]
+    public float groundOffset = 0f;
+    [Tooltip("Smoothing time for vertical movement. Higher = smoother on slopes.")]
+    public float heightSmoothTime = 0.1f;
+
+    private float yVelocity;
+    private float fallVelocity;
 
     [Header("Fly Away Settings")]
     public string carTag = "Car";
@@ -27,10 +44,12 @@ public class FollowDog : MonoBehaviour
         }
 
         rb = GetComponent<Rigidbody>();
-        rb.freezeRotation = false;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        rb.useGravity = false;
+        rb.isKinematic = true;
 
-        OriginPosition = transform.position;
+        originPosition = rb.position;
     }
 
     private void OnDestroy()
@@ -41,7 +60,14 @@ public class FollowDog : MonoBehaviour
 
     private void Respawn(Vector3 tmp1, Vector3 tmp2)
     {
-        rb.position = OriginPosition;
+        CancelInvoke(nameof(ResetFly));
+        if (isFlying) ResetFly();
+
+        rb.position = originPosition;
+        transform.position = originPosition; // avoids an interpolation streak
+        fallVelocity = 0f;
+        yVelocity = 0f;
+        inArea = false;
     }
 
     public void SetInArea(bool value)
@@ -53,45 +79,58 @@ public class FollowDog : MonoBehaviour
     {
         if (target == null || isFlying) return;
 
-        Quaternion targetRotation = Quaternion.identity;
-        Vector3 moveDirection = Vector3.zero;
-        if (inArea)
+        float dt = Time.fixedDeltaTime;
+        Vector3 pos = rb.position;
+        Quaternion rot = rb.rotation;
+
+        // Horizontal movement
+        Vector3 goal = inArea ? target.position : originPosition;
+        Vector3 toGoal = goal - pos;
+        toGoal.y = 0f;
+        float dist = toGoal.magnitude;
+
+        if (dist > stopDistance)
         {
-            Vector3 direction = target.position - transform.position;
-            direction.y = 0;
-            if (direction.sqrMagnitude > 0.01f)
-            {
-                targetRotation = Quaternion.LookRotation(direction);
-                rb.MoveRotation(Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime));
-            }
-            moveDirection = transform.forward * moveSpeed * Time.fixedDeltaTime;
+            Quaternion look = Quaternion.LookRotation(toGoal / dist);
+            // Smoothing the rotation independently from the framerate
+            rot = Quaternion.Slerp(rot, look, 1f - Mathf.Exp(-rotationSpeed * dt));
+
+            Vector3 flatForward = rot * Vector3.forward;
+            flatForward.y = 0f;
+            flatForward.Normalize();
+
+            // Never step past the stop distance
+            float step = Mathf.Min(moveSpeed * dt, dist - stopDistance);
+            pos += flatForward * step;
+        }
+
+        // Following the ground
+        Vector3 rayOrigin = pos + Vector3.up * rayStartHeight;
+        float rayLength = rayStartHeight + groundSnapDistance;
+
+        if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, rayLength,
+                ~raycastIgnoredMasks, QueryTriggerInteraction.Ignore))
+        {
+            float targetY = hit.point.y + groundOffset;
+            pos.y = Mathf.SmoothDamp(pos.y, targetY, ref yVelocity, heightSmoothTime,
+                Mathf.Infinity, dt);
+            fallVelocity = 0f;
         }
         else
         {
-            Vector3 direction = OriginPosition - transform.position;
-            direction.y = 0;
-            if (direction.sqrMagnitude > 0.01f)
-            {
-                targetRotation = Quaternion.LookRotation(direction);
-                moveDirection = transform.forward * moveSpeed * Time.fixedDeltaTime;
-            }
+            // If there's no ground below the dog will fall manually
+            yVelocity = 0f;
+            fallVelocity += Physics.gravity.y * dt;
+            pos.y += fallVelocity * dt;
         }
 
-        if (Physics.Raycast(transform.position + moveDirection + Vector3.up, Vector3.down, out RaycastHit hit, 2, ~raycastIgnoredMasks))
-        {
-            moveDirection -= Vector3.up * (hit.distance - 1);
-            rb.linearVelocity = new Vector3(
-                rb.linearVelocity.x, 0, rb.linearVelocity.z);
-        }
-
-        rb.MoveRotation(Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime));
-        rb.MovePosition(rb.position + moveDirection);
+        rb.Move(pos, rot);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag(carTag)) return;
-        
+        if (isFlying || !other.CompareTag(carTag)) return;
+
         FlyAway(other);
     }
 
@@ -99,23 +138,33 @@ public class FollowDog : MonoBehaviour
     {
         isFlying = true;
 
-        // Dirección: hacia arriba + hacia adelante en base a la dirección del choque
-        Vector3 pushDirection = (transform.position - carCollider.transform.position).normalized;
+        rb.isKinematic = false;
+        rb.useGravity = true;
+
+        Vector3 pushDirection = (rb.position - carCollider.transform.position).normalized;
         pushDirection.y = 0;
 
         Vector3 flyForce = Vector3.up * flyUpForce + pushDirection * flyForwardForce;
-
         rb.AddForce(flyForce, ForceMode.Impulse);
 
-        // Un poco de giro random para que se vea más divertido/cómico
+        // A bit of random spin for comedy
         rb.AddTorque(new Vector3(0, Random.value > 0.5f ? 5 : -5, 0), ForceMode.Impulse);
 
-        // Volvemos al comportamiento normal después de un tiempo
         Invoke(nameof(ResetFly), flyDuration);
     }
 
     private void ResetFly()
     {
         isFlying = false;
+
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.useGravity = false;
+        rb.isKinematic = true;
+
+        rb.rotation = Quaternion.Euler(0f, rb.rotation.eulerAngles.y, 0f);
+
+        fallVelocity = 0f;
+        yVelocity = 0f;
     }
 }

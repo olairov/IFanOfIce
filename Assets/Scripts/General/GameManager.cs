@@ -45,6 +45,7 @@ public class GameManager : MonoBehaviour
 
     [Header("RESPAWN & DEATH")]
     public bool IsDead => gameOver && dead;
+    public bool GameOver => gameOver;
     private bool gameOver;
     private bool dead;
     [SerializeField] private float minRespawnIceBlockLife = 0.15f;

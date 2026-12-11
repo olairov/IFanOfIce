@@ -70,13 +70,14 @@ public class FanSystem : MonoBehaviour
     {
         if (!canUseFan) return;
 
-        if (GameManager.Instance && GameManager.Instance.IsPaused
-            && fanState != FanState.Disabled)
+        if (GameManager.Instance && (GameManager.Instance.IsPaused ||
+            GameManager.Instance.GameOver) && fanState != FanState.Disabled)
         {
             ToggleFan(FanState.Disabled);
         }
 
-        if (GameManager.Instance && GameManager.Instance.IsPaused) return;
+        if (GameManager.Instance && (GameManager.Instance.IsPaused
+            || GameManager.Instance.GameOver)) return;
 
         if (input.Player.Attack.WasPressedThisFrame())
             ToggleFan(FanState.Enabled);
