@@ -72,7 +72,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private OptionsController optionsScript;
     [SerializeField] private MenuSlider pauseMenu;
     private Stack<MenuSlider> activeMenus = new();
-    private bool paused, optionsEnabled;
+    private bool paused;
+    public bool IsPaused { get { return paused; } }
 
     [Header("DANGER ZONE")]
     [SerializeField] private bool eraseAllStats;

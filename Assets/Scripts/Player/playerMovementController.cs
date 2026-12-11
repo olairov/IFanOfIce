@@ -142,16 +142,16 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
         return movementState.flatMovement.magnitude > stats.SlideStartSpeedThreshold
             && movementState.movementType != MovementType.Tired && groundState.grounded;
     }
-    public void SetCrouched(bool sliding)
+    public void SetCrouched(bool crouched)
     {
-        movementState.crouched = sliding;
-        if (sliding && CanSlide())
+        movementState.crouched = crouched;
+        if (crouched && CanSlide())
         {
             movementState.flatMovement *= stats.SlideStartSpeedBoost;
             movementState.sliding = true;
             StartedSliding?.Invoke(movementState.flatMovement.magnitude);
         }
-        if (!sliding) movementState.sliding = false;
+        if (!crouched) movementState.sliding = false;
     }
     public bool GetCrouched()
     {

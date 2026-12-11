@@ -4,7 +4,6 @@ public class PlayerCrouch : MonoBehaviour
 {
     [SerializeField] private Transform HeightChangingTransform;
     [SerializeField] private CharacterController characterController;
-    [SerializeField] private CapsuleCollider myCollider;
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private PlayerMovementController playerScript;
     [SerializeField] private float crouchedHeight = 1.2f;
@@ -66,6 +65,10 @@ public class PlayerCrouch : MonoBehaviour
             Debug.LogWarning("Player Interface not found. Anihilating Crouch Script.");
             Destroy(this);
         }
+        else
+        {
+            playerInterface.JustGrounded += Landed;
+        }
 
         // Original values
         originalCameraPos = HeightChangingTransform.localPosition;
@@ -87,12 +90,12 @@ public class PlayerCrouch : MonoBehaviour
         bool justCrouched = false;
         bool justUncrouched = false;
         if (input.Player.Crouch.IsPressed()
-            && !crouched && canCrouch)
+            && !crouched && playerInterface.GetCanMove())
         {
             crouched = true;
             justCrouched = true;
         }
-        if ((!input.Player.Crouch.IsPressed() || !canCrouch)
+        if ((!input.Player.Crouch.IsPressed() || !playerInterface.GetCanMove())
             && crouched && CanUncrouch())
         {
             crouched = false;
@@ -101,9 +104,7 @@ public class PlayerCrouch : MonoBehaviour
 
         if (justCrouched)
         {
-            // CharacterController && collider
             characterController.height = crouchedHeight;
-            if (myCollider) myCollider.height = crouchedHeight;
 
             Vector3 offset = new Vector3(
                 characterController.center.x,
@@ -111,7 +112,6 @@ public class PlayerCrouch : MonoBehaviour
                 characterController.center.z
                 );
             characterController.center = offset;
-            if (myCollider) myCollider.center = offset;
 
             playerInterface.SetCrouched(true);
         }
@@ -124,9 +124,7 @@ public class PlayerCrouch : MonoBehaviour
 
         if (justUncrouched)
         {
-            // CharacterController && Collider
             characterController.height = originalCharacterHeight;
-            if (myCollider) myCollider.height = originalCharacterHeight;
 
             Vector3 offset = new Vector3(
                 characterController.center.x,
@@ -134,10 +132,16 @@ public class PlayerCrouch : MonoBehaviour
                 characterController.center.z
                 );
             characterController.center = offset;
-            if (myCollider) myCollider.center = offset;
 
             playerInterface.SetCrouched(false);
         }
+    }
+
+    void Landed()
+    {
+        if (input.Player.Crouch.IsPressed()
+            && playerInterface.GetCanMove())
+            playerInterface.SetCrouched(true);
     }
 
     bool CanUncrouch()
@@ -155,5 +159,7 @@ public class PlayerCrouch : MonoBehaviour
     private void OnDestroy()
     {
         input.Player.Crouch.Disable();
+        if (playerInterface != null)
+            playerInterface.JustGrounded -= Landed;
     }
 }

@@ -31,6 +31,7 @@ public class FanSystem : MonoBehaviour
     public static FanMode fanMode;
     public enum FanMode { Hold, Toggle }
     private FanState fanState;
+    public FanState GetFanState {  get { return fanState; } }
     public enum FanState { Disabled, Enabled, Reverse }
     public event Action<FanState, FanState> FanToggled;
 
@@ -68,7 +69,15 @@ public class FanSystem : MonoBehaviour
     void Update()
     {
         if (!canUseFan) return;
-        
+
+        if (GameManager.Instance && GameManager.Instance.IsPaused
+            && fanState != FanState.Disabled)
+        {
+            ToggleFan(FanState.Disabled);
+        }
+
+        if (GameManager.Instance && GameManager.Instance.IsPaused) return;
+
         if (input.Player.Attack.WasPressedThisFrame())
             ToggleFan(FanState.Enabled);
         if (input.Player.SecondaryFire.WasPressedThisFrame())

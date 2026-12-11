@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class VentilationWind : MonoBehaviour
@@ -9,6 +10,8 @@ public class VentilationWind : MonoBehaviour
     [SerializeField] private Vector3 pushOrigin = Vector3.zero;
     [SerializeField] private LayerMask ignoredLayers;
     [SerializeField] private ParticlesContainer particles;
+    [SerializeField] private AudioSource rumbleSound;
+    [SerializeField] private AudioSource windSound;
 
     [Header("Intermittent Mode")]
     [SerializeField] private bool intermittent = false;
@@ -17,44 +20,28 @@ public class VentilationWind : MonoBehaviour
 
     private float intermittentTimer = 0f;
     private bool active = true;
+    private Transform playerTransform;
+
+    private void Start()
+    {
+        if (!GameManager.Instance)
+            return;
+
+        playerTransform = GameManager.Instance.playerTransform;
+    }
 
     void FixedUpdate()
     {
-        bool nuevoEstado = active;
-
         if (intermittent)
-        {
-            intermittentTimer += Time.fixedDeltaTime;
-            if (active && intermittentTimer >= enabledTime)
-            {
-                nuevoEstado = false;
-                intermittentTimer = 0f;
-            }
-            else if (!active && intermittentTimer >= disabledTime)
-            {
-                nuevoEstado = true;
-                intermittentTimer = 0f;
-            }
-        }
-        else
-        {
-            nuevoEstado = true;
-        }
-
-        if (nuevoEstado != active)
-        {
-            active = nuevoEstado;
-            if (particles)
-            {
-                if (active) particles.EnableParticles();
-                else particles.DisableParticles();
-            }
-        }
+            HandleIntermitent();
 
         if (!active)
             return;
+
         Vector3 direction = transform.forward;
-        Vector3 origin = transform.position + pushOrigin;
+        Vector3 origin = transform.position + transform.TransformDirection(pushOrigin);
+
+        HandleAirSound(origin, direction * rayDistance);
 
         Debug.DrawRay(origin, direction * rayDistance, Color.red);
 
@@ -71,5 +58,44 @@ public class VentilationWind : MonoBehaviour
         {
             rb.AddForce(direction * pushForce * Time.fixedDeltaTime, ForceMode.Acceleration);
         }
+    }
+
+    private void HandleIntermitent()
+    {
+        intermittentTimer += Time.fixedDeltaTime;
+        if (active && intermittentTimer >= enabledTime)
+        {
+            active = false;
+            intermittentTimer = 0f;
+
+            particles.DisableParticles();
+            rumbleSound.Stop();
+            windSound.Stop();
+        }
+        else if (!active && intermittentTimer >= disabledTime)
+        {
+            active = true;
+            intermittentTimer = 0f;
+
+            particles.EnableParticles();
+            rumbleSound.Play();
+            windSound.Play();
+        }
+    }
+
+    // Move the air sound close to the player.
+    private void HandleAirSound(Vector3 startPos, Vector3 direction)
+    {
+        if (!windSound || !playerTransform) return;
+
+        float playerDistanceMultiplier = 0f;
+        if (direction.sqrMagnitude > 0.0001f)
+        {
+            playerDistanceMultiplier = Mathf.Clamp01(
+                Vector3.Dot(playerTransform.position - startPos, direction) / direction.sqrMagnitude
+            );
+        }
+
+        windSound.transform.position = startPos + direction * playerDistanceMultiplier;
     }
 }

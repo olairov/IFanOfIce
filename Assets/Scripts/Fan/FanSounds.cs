@@ -24,7 +24,8 @@ public class FanSounds : MonoBehaviour
     {
         if (state == FanSystem.FanState.Disabled)
         {
-            myAudioSource.PlayOneShot(toggleOff);
+            if (!GameManager.Instance || !GameManager.Instance.IsPaused)
+                myAudioSource.PlayOneShot(toggleOff);
         }
         else
         {
@@ -59,7 +60,7 @@ public class FanSounds : MonoBehaviour
 
     void FadeSounds()
     {
-        soundFadeProgress += (fanEnabled ? Time.deltaTime : -Time.deltaTime) / soundFadeTime;
+        soundFadeProgress += (fanEnabled ? Time.unscaledDeltaTime : -Time.unscaledDeltaTime) / soundFadeTime;
         soundFadeProgress = Mathf.Clamp01(soundFadeProgress);
 
         fanSound.volume = soundFadeProgress * defaultFanVolume;
