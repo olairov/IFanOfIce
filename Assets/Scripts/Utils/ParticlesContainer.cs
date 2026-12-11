@@ -9,10 +9,12 @@ public class ParticlesContainer : MonoBehaviour
 
     public void EnableParticles()
     {
+        Debug.Log("Agwe");
         foreach (ParticleSystem particle in particles)
         {
             particle.Play();
         }
+        particlesEnabled = true;
     }
 
     public void DisableParticles()
@@ -20,6 +22,15 @@ public class ParticlesContainer : MonoBehaviour
         foreach (ParticleSystem particle in particles)
         {
             particle.Stop();
+        }
+        particlesEnabled = false;
+    }
+
+    public void ChangeSize(float sizeMultiplier)
+    {
+        foreach (ParticleSystem particle in particles)
+        {
+            particle.transform.localScale = Vector3.one * sizeMultiplier;
         }
     }
 }

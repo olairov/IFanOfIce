@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class IceBlock : MonoBehaviour
@@ -12,8 +13,8 @@ public class IceBlock : MonoBehaviour
 
     [Header("Visuals")]
     [SerializeField] private Material iceMat;
-    [SerializeField] private Color coolColor, heatedColor;
-    [SerializeField] private ParticlesContainer iceParticles, meltParticles;
+    [SerializeField] private Color coolColor, heatedColor, defaultEmission;
+    [SerializeField] private ParticlesContainer coolingParticles, meltParticles;
     [SerializeField] private GameObject iceDeathParticles;
 
     [Header("Sounds")]
@@ -39,7 +40,7 @@ public class IceBlock : MonoBehaviour
         if (!myRb) myRb = GetComponent<Rigidbody>();
 
         originalSize = transform.localScale;
-        if (iceParticles) iceParticles.DisableParticles();
+        if (coolingParticles) coolingParticles.DisableParticles();
 
         if (!GameManager.Instance) return;
         
@@ -75,7 +76,11 @@ public class IceBlock : MonoBehaviour
         else heatingProcessLerp += Time.deltaTime / timeToStartMelting;
         heatingProcessLerp = Mathf.Clamp01(heatingProcessLerp);
 
-        if (iceMat) iceMat.color = Color.Lerp(coolColor, heatedColor, heatingProcessLerp);
+        if (iceMat)
+        {
+            iceMat.color = Color.Lerp(coolColor, heatedColor, heatingProcessLerp);
+            iceMat.SetColor("_EmissionColor", Color.Lerp(defaultEmission, Color.black, heatingProcessLerp));
+        }
     }
 
     void LoosingLife()
@@ -96,18 +101,28 @@ public class IceBlock : MonoBehaviour
     void ChangeSize()
     {
         if (!GameManager.Instance) return;
-        
+        float life = GameManager.Instance.GetLife;
+
+
         transform.localScale = Vector3.Lerp(
             Vector3.one * minSize,
             originalSize,
-            GameManager.Instance.GetLife
+            life
         );
+
+        if (meltParticles)
+            meltParticles.ChangeSize(Mathf.Lerp(
+                minSize, 1, life));
+
+        if (coolingParticles)
+            coolingParticles.ChangeSize(Mathf.Lerp(
+                minSize, 1, life));
     }
 
     public void StartedCooling()
     {
         coolingSources++;
-        if (iceParticles) iceParticles.EnableParticles();
+        if (coolingParticles) coolingParticles.EnableParticles();
         if (meltParticles) meltParticles.DisableParticles();
     }
 
@@ -115,7 +130,7 @@ public class IceBlock : MonoBehaviour
     {
         coolingSources--;
         if (coolingSources < 0) coolingSources = 0;
-        if (iceParticles) iceParticles.DisableParticles();
+        if (coolingParticles) coolingParticles.DisableParticles();
     }
 
     private void Lost(GameManager.DeathReason deathReason)
