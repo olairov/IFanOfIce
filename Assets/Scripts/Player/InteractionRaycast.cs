@@ -43,6 +43,12 @@ public class InteractionRaycast : MonoBehaviour
             if (!interactableIndicator || !canvas || !interactableCanvasGroup)
                 return;
 
+            if (DialogueManager.Instance && DialogueManager.Instance.IsOnDialogue())
+            {
+                interactableCanvasGroup.alpha = 0;
+                return;
+            }
+
             interactableCanvasGroup.alpha = 1;
 
             Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(Camera.main, hit.transform.position);

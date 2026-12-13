@@ -259,7 +259,9 @@ public class GameManager : MonoBehaviour
 
     private void HandleBackButton()
     {
-        if (!input.Player.Pause.WasPressedThisFrame()) return;
+        if (!input.Player.Pause.WasPressedThisFrame()
+            || (DialogueManager.Instance && DialogueManager.Instance.IsOnDialogue()))
+            return;
 
         // Handling the pause possibility
         bool pausedModified = false;

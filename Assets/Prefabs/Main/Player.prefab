@@ -406,7 +406,11 @@ MonoBehaviour:
   radius: 0.2
   ignoredMasks:
     serializedVersion: 2
-    m_Bits: 268
+    m_Bits: 780
+  canvas: {fileID: 0}
+  interactableIndicator: {fileID: 0}
+  interactableCanvasGroup: {fileID: 0}
+  interactableMargin: 200
 --- !u!1 &7452446910997790226
 GameObject:
   m_ObjectHideFlags: 0
