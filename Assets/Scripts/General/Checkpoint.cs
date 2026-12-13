@@ -7,39 +7,41 @@ public class Checkpoint : MonoBehaviour
     [SerializeField] private Transform iceRespawnPos;
     [SerializeField] private Transform playerRespawnPos;
     [SerializeField] private bool freezeIce = true;
+    [SerializeField] private bool falseCheckpoint = false;
+
+    private Vector3 playerPos, icePos;
 
     private void Start()
     {
-        if (!iceRespawnPos || !playerRespawnPos)
-        {
-            Debug.LogWarning("RespawnPos not set. Checkpoint Destroyed.");
-            Destroy(gameObject);
-        }
         if (automaticCheckpointIndex)
         {
             checkpointIndex = transform.parent.GetSiblingIndex();
         }
 
+        icePos = iceRespawnPos ? iceRespawnPos.position : Vector3.zero;
+        playerPos = playerRespawnPos ? playerRespawnPos.position : Vector3.zero;
+
         if (!GameManager.Instance) return;
 
         int savedCheckpoint = Mathf.Max(0,
-            PlayerPrefs.GetInt("CheckpointIdx:" + GameManager.Instance.CurrentLevel, 0));
+            PlayerPrefs.GetInt("CheckpointIdx:" + GameManager.currentLevel, 0));
 
         if (GameManager.Instance.StartFromFirstCheckpoint && checkpointIndex == 0)
-            GameManager.Instance.NewCheckpoint(checkpointIndex, iceRespawnPos.position, playerRespawnPos.position, true);
+            GameManager.Instance.NewCheckpoint(checkpointIndex, icePos, playerPos, true, falseCheckpoint);
 
         else if (!GameManager.Instance.StartFromFirstCheckpoint &&
             savedCheckpoint == checkpointIndex)
         {
-            GameManager.Instance.NewCheckpoint(checkpointIndex, iceRespawnPos.position, playerRespawnPos.position, true);
+            GameManager.Instance.NewCheckpoint(checkpointIndex, icePos, playerPos, true, falseCheckpoint);
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("IceBlock")) return;
+
         if (GameManager.Instance != null)
-            GameManager.Instance.NewCheckpoint(checkpointIndex, iceRespawnPos.position, playerRespawnPos.position);
+            GameManager.Instance.NewCheckpoint(checkpointIndex, icePos, playerPos, falseCheckpoint: falseCheckpoint);
 
         if (freezeIce && other.TryGetComponent<IceBlock>(out IceBlock script))
             script.StartedCooling();
