@@ -165,7 +165,7 @@ MonoBehaviour:
   mouseSensitivity: 0.3
   gamepadSensitivity: 100
   minVerticalLookAngle: -70
-  maxVerticalLookAngle: 70
+  maxVerticalLookAngle: 65
   locked: 0
 --- !u!1 &4988861024927519881
 GameObject:
@@ -741,6 +741,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7452446911491727029}
   - component: {fileID: 3377432492873094182}
+  - component: {fileID: 6335992621748077198}
   m_Layer: 2
   m_Name: PlayerBody
   m_TagString: Untagged
@@ -780,5 +781,29 @@ MonoBehaviour:
   canMove: 1
   stepMovementSpeed: 1
   stepMovementAmplitude: {x: 0.05, y: 0.05}
+  tiredStepAmplitudeMultiplier: 5
+  tiredStepTransitionSpeed: 3
   jumpAnimator: {fileID: 8258535459581837905}
   playerScript: {fileID: 7452446910997790225}
+--- !u!114 &6335992621748077198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452446911491727030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6987c8c314eeb641939f74f9fa3f3cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBodyRotator
+  playerScript: {fileID: 7452446910997790225}
+  tiltSmoothing: 15
+  maxPlayerVelocity: 10
+  tiltAcceleration: 5
+  maxTiltAngle: 2
+  heavySlopeTiltAngle: 7
+  heavySlopeTiltSmoothing: 6
+  slidingTiltAngle: 12
+  slidingTiltSmoothing: 8
+  maxSlidingVelocity: 20

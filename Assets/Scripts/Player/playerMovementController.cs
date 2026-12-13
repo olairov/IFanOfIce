@@ -28,7 +28,7 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     /// outside player control, like whether the player can move or not. </summary>
     private PlayerState playerState;
 
-    struct GroundState
+    public struct GroundState
     {
         public bool grounded;
         public Vector3 groundNormal;
@@ -160,6 +160,10 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
     public bool GetSliding()
     {
         return movementState.sliding;
+    }
+    public PlayerMovementController.GroundState GetGroundState()
+    {
+        return groundState;
     }
 
 
@@ -971,6 +975,7 @@ public interface IPlayer
     public bool GetCanMove();
     public void BrakeMovement();
     public bool AddingMovementInput();
+    public PlayerMovementController.GroundState GetGroundState();
 
     // EVENTS
 

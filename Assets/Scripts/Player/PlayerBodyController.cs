@@ -10,6 +10,8 @@ public class PlayerBodyController : MonoBehaviour
 
     [SerializeField] private float stepMovementSpeed;
     [SerializeField] private Vector2 stepMovementAmplitude;
+    [SerializeField] private float tiredStepAmplitudeMultiplier = 2;
+    [SerializeField] private float tiredStepTransitionSpeed = 1;
 
     [SerializeField] private Animator jumpAnimator;
 
@@ -17,6 +19,7 @@ public class PlayerBodyController : MonoBehaviour
     private IPlayer playerInterface;
 
     private Vector3 offset;
+    private float currentStepAmplitudeMultiplier = 1;
 
     private void Start()
     {
@@ -36,10 +39,13 @@ public class PlayerBodyController : MonoBehaviour
         if (!playerInterface.IsMoving() || !playerInterface.IsGrounded() || !canMove)
             return;
 
+        CalculateStepAmplitudeMultiplier();
+        Vector2 movementAmplitude = stepMovementAmplitude * currentStepAmplitudeMultiplier;
+
         savedMoment += Time.deltaTime * stepMovementSpeed * playerInterface.GetTotalSpeed();
         transform.localPosition = offset + new Vector3(
-            CalculateStepMovement(savedMoment, false) * stepMovementAmplitude.x,
-            CalculateStepMovement(savedMoment, true) * stepMovementAmplitude.y,
+            CalculateStepMovement(savedMoment, false) * movementAmplitude.x,
+            CalculateStepMovement(savedMoment, true) * movementAmplitude.y,
             transform.localPosition.z
         );
     }
@@ -52,6 +58,17 @@ public class PlayerBodyController : MonoBehaviour
         else x = Mathf.Cos(second);
 
         return x;
+    }
+
+    void CalculateStepAmplitudeMultiplier()
+    {
+        float target =
+            playerInterface.GetMovementType() == MovementType.Tired ?
+            tiredStepAmplitudeMultiplier : 1;
+
+        currentStepAmplitudeMultiplier = Mathf.Lerp(
+            currentStepAmplitudeMultiplier, target,
+            1f - Mathf.Clamp01(Mathf.Exp(-tiredStepTransitionSpeed * Time.deltaTime)));
     }
 
     void PlayerJumped()
