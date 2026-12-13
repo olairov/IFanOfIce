@@ -11,6 +11,10 @@ public class MenuManager : MonoBehaviour
     public OptionsController optionsMenu;
     public MenuSlider optionsSlider;
 
+    [Header("Levels")]
+    [SerializeField] private int gasoilStationSceneNum = 1;
+    [SerializeField] private int firstLevelSceneNum = 2;
+
     private void Awake()
     {
         if (Instance == null)
@@ -55,9 +59,21 @@ public class MenuManager : MonoBehaviour
         Application.Quit();
     }
 
-    public void LoadGame(int num)
+    public void LoadGame(int levelNum)
     {
-        SceneManager.LoadScene(num);
+        int loadedScene = levelNum;
+        int selectedLevel = firstLevelSceneNum + levelNum - 1;
+        GameManager.currentLevelSceneIndex = selectedLevel;
+
+        if (PlayerPrefs.GetInt("GasStationIntroductionDone", 0) == 0)
+        {
+            loadedScene = gasoilStationSceneNum;
+        }
+        else
+        {
+            loadedScene = selectedLevel;
+        }
+        SceneManager.LoadScene(loadedScene);
     }
 
     public void DeleteGame()

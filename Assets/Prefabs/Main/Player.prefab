@@ -402,7 +402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fa1eeb4e6c713d4ba8b7a103cf4a430, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionRaycast
-  length: 2.5
+  length: 3
   radius: 0.2
   ignoredMasks:
     serializedVersion: 2

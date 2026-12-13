@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class NPCInteraction : MonoBehaviour, Interactable
 {
@@ -6,17 +7,17 @@ public class NPCInteraction : MonoBehaviour, Interactable
     [Header("Datos del NPC")]
     [SerializeField] private string NPCName = "NPC";
     [SerializeField] private DialogueLine[] dialogo, secondDialogue;
-    [SerializeField] private Sprite NPCDialoguePicture; 
+    [SerializeField] private Sprite NPCDialoguePicture;
+    [SerializeField] private bool imGasStationWorker;
 
     [Header("Refs")]
     [SerializeField] private GameObject WarningSymbol;
-    [SerializeField] private GameObject ExitDoor;
-    [SerializeField] public AudioSource Sound;
+    [SerializeField] private AudioSource Sound;
+    [SerializeField] private UnityEvent startEventsWhenAlreadyInteracted;
 
     private DialogueManager manager;
 
     private bool introductionDone = false;
-    private bool imGasStationWorker;
 
     private void Start()
     {
@@ -28,8 +29,12 @@ public class NPCInteraction : MonoBehaviour, Interactable
             PlayerPrefs.GetInt("GasStationIntroductionDone", 0) == 1;
         }
 
+        if (introductionDone)
+        {
+            startEventsWhenAlreadyInteracted?.Invoke();
+        }
+
         if (WarningSymbol != null) WarningSymbol.SetActive(!introductionDone);
-        if (ExitDoor != null) ExitDoor.SetActive(introductionDone);
     }
     public void Interact()
     {
@@ -44,9 +49,8 @@ public class NPCInteraction : MonoBehaviour, Interactable
 
         if (Sound != null)
             Sound.Play();
-        if (imGasStationWorker) PlayerPrefs.SetInt("IntroductionDone", 1);
+        if (imGasStationWorker) PlayerPrefs.SetInt("GasStationIntroductionDone", 1);
         if (WarningSymbol != null) WarningSymbol.SetActive(false);
-        if (ExitDoor != null) ExitDoor.SetActive(true);
 
         bool doSecondDialogue = introductionDone && secondDialogue.Length > 0;
         manager.StartDialogue(NPCName, doSecondDialogue ? secondDialogue : dialogo, NPCDialoguePicture);

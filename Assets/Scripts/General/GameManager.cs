@@ -67,7 +67,7 @@ public class GameManager : MonoBehaviour
         get { return enteredStationIdx; }
     }
     private int secondsWhenStarted;
-    public static int currentLevel = 1;
+    public static int currentLevelSceneIndex = 2;
 
     [Header("UI")]
     [SerializeField] private OptionsController optionsScript;
@@ -109,24 +109,24 @@ public class GameManager : MonoBehaviour
 
     public void InitStats()
     {
-        if (PlayerPrefs.HasKey("CheckpointIdx:" + currentLevel))
+        if (PlayerPrefs.HasKey("CheckpointIdx:" + currentLevelSceneIndex))
         {
-            currentCheckpointIdx = PlayerPrefs.GetInt("CheckpointIdx:" + currentLevel);
+            currentCheckpointIdx = PlayerPrefs.GetInt("CheckpointIdx:" + currentLevelSceneIndex);
         }
         else
         {
             currentCheckpointIdx = -1;
-            PlayerPrefs.SetInt("CheckpointIdx:" + currentLevel, 0);
+            PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelSceneIndex, 0);
         }
 
-        if (PlayerPrefs.HasKey("IceBlockLife:" + currentLevel))
+        if (PlayerPrefs.HasKey("IceBlockLife:" + currentLevelSceneIndex))
         {
-            iceBlockLife = PlayerPrefs.GetFloat("IceBlockLife:" + currentLevel);
+            iceBlockLife = PlayerPrefs.GetFloat("IceBlockLife:" + currentLevelSceneIndex);
         }
         else
         {
             iceBlockLife = maxLife;
-            PlayerPrefs.SetFloat("IceBlockLife:" + currentLevel, iceBlockLife);
+            PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelSceneIndex, iceBlockLife);
         }
         iceBlockLifeWhenCheckpoint = iceBlockLife;
 
@@ -168,8 +168,8 @@ public class GameManager : MonoBehaviour
 
     public void TravelToLevel(int level = -1)
     {
-        if (level < 0) level = currentLevel;
-
+        if (level < 0) level = currentLevelSceneIndex;
+        Debug.Log(currentLevelSceneIndex);
         SceneManager.LoadScene(level);
     }
 
@@ -185,7 +185,7 @@ public class GameManager : MonoBehaviour
 
     public void NewCheckpoint(int checkpointIdx, Vector3 iceRespawnPos, Vector3 playerRespawnPos, bool justSpawned = false, bool falseCheckpoint = false)
     {
-        if (checkpointIdx <= currentCheckpointIdx && !AllowPreviousCheckpoints)
+        if (checkpointIdx <= currentCheckpointIdx && !AllowPreviousCheckpoints && !falseCheckpoint)
             return;
 
         currentCheckpointIdx = checkpointIdx;
@@ -206,8 +206,8 @@ public class GameManager : MonoBehaviour
 
         if (!falseCheckpoint)
         {
-            PlayerPrefs.SetInt("CheckpointIdx:" + currentLevel, currentCheckpointIdx);
-            PlayerPrefs.SetFloat("IceBlockLife:" + currentLevel, iceBlockLife);
+            PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelSceneIndex, currentCheckpointIdx);
+            PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelSceneIndex, iceBlockLife);
         }
 
         Checkpoint?.Invoke();
@@ -332,8 +332,8 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
-        PlayerPrefs.SetInt("CheckpointIdx:" + currentLevel, 0);
-        PlayerPrefs.SetFloat("IceBlockLife:" + currentLevel, maxLife);
+        PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelSceneIndex, 0);
+        PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelSceneIndex, maxLife);
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }

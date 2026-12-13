@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 9239f6c6e46e73b44b8a33dcbc2cc343
   - enabled: 1
+    path: Assets/Scenes/GasoilStation.unity
+    guid: 02eae7ef403efb84c8f329bc50746b64
+  - enabled: 1
     path: Assets/Scenes/Level1.unity
     guid: e85b8936a225a424dbf641c0612e22c4
   m_configObjects:

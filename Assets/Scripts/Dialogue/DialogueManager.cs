@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 [System.Serializable]
@@ -10,6 +11,7 @@ public class DialogueLine
     [TextArea(2, 5)]
     public string lineText;
     public Speaker talkingCharacters;
+    public UnityEvent playedEvents;
 }
 
 public enum Speaker
@@ -41,7 +43,7 @@ public class DialogueManager : MonoBehaviour
 
     [Header("Config")]
     [SerializeField] private float LetterAppearSpeed = 0.03f;
-    [SerializeField] private float CooldownBetweenDialogueUses = 0.7f;
+    [SerializeField] private float CooldownBetweenDialogueUses = 0.5f;
 
     private Queue<DialogueLine> pendingLines;
 
@@ -60,6 +62,8 @@ public class DialogueManager : MonoBehaviour
 
     private PlayerManager playerScript;
     private InputSystem_Actions input;
+
+    private bool dialogueStartedThisFrame = false;
 
     private void Awake()
     {
@@ -93,11 +97,14 @@ public class DialogueManager : MonoBehaviour
     private void Update()
     {
         ContinueDialogue();
+
+        dialogueStartedThisFrame = false;
     }
 
     private void ContinueDialogue()
     {
-        if (!dialogueIsActive || !input.Player.Interact.WasPressedThisFrame())
+        if (!dialogueIsActive || !input.Player.Interact.WasPressedThisFrame()
+            || dialogueStartedThisFrame)
             return;
 
         if (!writing)
@@ -117,6 +124,7 @@ public class DialogueManager : MonoBehaviour
     public void StartDialogue(string nombreNPC, DialogueLine[] lineas, Sprite spriteNPC, Sprite spriteJugador = null)
     {
         dialogueIsActive = true;
+        dialogueStartedThisFrame = true;
         currentNPCname = nombreNPC;
         DialoguePanel.alpha = 1;
 
@@ -158,6 +166,8 @@ public class DialogueManager : MonoBehaviour
             TalkingCharacterNameText.text = "Victoria";
             AnimatePlayer();
         }
+
+        linea.playedEvents?.Invoke();
 
         // Detenemos únicamente la corrutina de escribir texto anterior
         if (textCoroutine != null)

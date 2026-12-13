@@ -8,6 +8,7 @@ public class Checkpoint : MonoBehaviour
     [SerializeField] private Transform playerRespawnPos;
     [SerializeField] private bool freezeIce = true;
     [SerializeField] private bool falseCheckpoint = false;
+    [SerializeField] private bool forceStartingCheckpoint = false;
 
     private Vector3 playerPos, icePos;
 
@@ -24,9 +25,10 @@ public class Checkpoint : MonoBehaviour
         if (!GameManager.Instance) return;
 
         int savedCheckpoint = Mathf.Max(0,
-            PlayerPrefs.GetInt("CheckpointIdx:" + GameManager.currentLevel, 0));
+            PlayerPrefs.GetInt("CheckpointIdx:" + GameManager.currentLevelSceneIndex, 0));
 
-        if (GameManager.Instance.StartFromFirstCheckpoint && checkpointIndex == 0)
+        if (GameManager.Instance.StartFromFirstCheckpoint && checkpointIndex == 0
+            || forceStartingCheckpoint)
             GameManager.Instance.NewCheckpoint(checkpointIndex, icePos, playerPos, true, falseCheckpoint);
 
         else if (!GameManager.Instance.StartFromFirstCheckpoint &&

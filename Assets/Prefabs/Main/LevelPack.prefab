@@ -134,7 +134,7 @@ MonoBehaviour:
   ActiveScale: 1.25
   PopDuration: 0.25
   LetterAppearSpeed: 0.03
-  CooldownBetweenDialogueUses: 0.7
+  CooldownBetweenDialogueUses: 0.5
 --- !u!1 &6004724589773505051
 GameObject:
   m_ObjectHideFlags: 0
