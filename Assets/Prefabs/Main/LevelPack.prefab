@@ -790,6 +790,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7322269587975605063, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
   m_PrefabInstance: {fileID: 2147050339829619264}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &9084148221621047112 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7195268164099577096, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4660274389819327741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -919,6 +924,10 @@ PrefabInstance:
       propertyPath: PlayerRunningScript
       value: 
       objectReference: {fileID: 618474511713670188}
+    - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
+      propertyPath: pauseMenuSelectedButton
+      value: 
+      objectReference: {fileID: 9084148221621047112}
     - target: {fileID: 7260868352270699991, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

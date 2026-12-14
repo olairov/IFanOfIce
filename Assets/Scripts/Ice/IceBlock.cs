@@ -22,7 +22,6 @@ public class IceBlock : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private GameObject myMesh;
-    [SerializeField] private Collider myCollider;
     [SerializeField] private Rigidbody myRb;
     [SerializeField] private LayerMask ignoredMasksForGround;
 
@@ -36,7 +35,6 @@ public class IceBlock : MonoBehaviour
 
     void Start()
     {
-        if (!myCollider) myCollider = GetComponent<Collider>();
         if (!myRb) myRb = GetComponent<Rigidbody>();
 
         originalSize = transform.localScale;
@@ -142,7 +140,6 @@ public class IceBlock : MonoBehaviour
             Instantiate(iceDeathParticles, transform.position, Quaternion.identity);
 
         if (myMesh) myMesh.SetActive(false);
-        if (myCollider) myCollider.enabled = false;
         if (myRb) myRb.isKinematic = true;
     }
 
@@ -151,7 +148,6 @@ public class IceBlock : MonoBehaviour
         // Disable the ice once inside the win zone
 
         if (myMesh) myMesh.SetActive(false);
-        if (myCollider) myCollider.enabled = false;
         if (myRb) myRb.isKinematic = true;
     }
 
@@ -163,7 +159,6 @@ public class IceBlock : MonoBehaviour
             return;
         }
 
-        coolingSources = 0;
         ChangeSize();
 
         if (Physics.Raycast(myRespawnPos, Vector3.down * heightRespawnCorrectionRaycastDistance,
@@ -181,7 +176,6 @@ public class IceBlock : MonoBehaviour
         myRb.rotation = Quaternion.identity;
 
         if (myMesh) myMesh.SetActive(true);
-        if (myCollider) myCollider.enabled = true;
         
         myRb.isKinematic = false;
         myRb.linearVelocity = Vector3.zero;

@@ -1091,6 +1091,7 @@ MonoBehaviour:
   slideSpeed: 2
   slideDistance: 200
   startIn: 0
+  startSelectedButton: {fileID: 7195268164099577096}
 --- !u!114 &6388652295429729974
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1233,6 +1234,7 @@ GameObject:
   - component: {fileID: 8798313899698148877}
   - component: {fileID: 7478078847420437650}
   - component: {fileID: 7163110767916518036}
+  - component: {fileID: 6747354245006930378}
   m_Layer: 5
   m_Name: RestartBtn
   m_TagString: Untagged
@@ -1354,6 +1356,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6747354245006930378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2698106638617798465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &2738877912700285797
 GameObject:
   m_ObjectHideFlags: 0
@@ -1591,6 +1610,7 @@ GameObject:
   - component: {fileID: 2780074107165147557}
   - component: {fileID: 3402268717431386068}
   - component: {fileID: 6632275528263822201}
+  - component: {fileID: 4858336784628218826}
   m_Layer: 5
   m_Name: BeginningBtn
   m_TagString: Untagged
@@ -1712,6 +1732,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4858336784628218826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2955370563195033636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &2974723766064428312
 GameObject:
   m_ObjectHideFlags: 0
@@ -1799,6 +1836,7 @@ GameObject:
   - component: {fileID: 5910374549658537039}
   - component: {fileID: 2779316177613933955}
   - component: {fileID: 8153561647949853953}
+  - component: {fileID: 4917206543482022648}
   m_Layer: 5
   m_Name: OptionsBtn
   m_TagString: Untagged
@@ -1920,6 +1958,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4917206543482022648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3014571892241477135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &3328417022136173371
 GameObject:
   m_ObjectHideFlags: 0
@@ -2230,6 +2285,7 @@ MonoBehaviour:
   slideSpeed: 2
   slideDistance: 200
   startIn: 0
+  startSelectedButton: {fileID: 4401085725906849104}
 --- !u!1 &3983050977108324273
 GameObject:
   m_ObjectHideFlags: 0
@@ -2632,6 +2688,7 @@ GameObject:
   - component: {fileID: 9145703943859994887}
   - component: {fileID: 8089890869595395588}
   - component: {fileID: 6886163636948566427}
+  - component: {fileID: 5389971537320747312}
   m_Layer: 5
   m_Name: MenuBtn
   m_TagString: Untagged
@@ -2753,6 +2810,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &5389971537320747312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4401085725906849104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &4436854633986356872
 GameObject:
   m_ObjectHideFlags: 0
@@ -3174,6 +3248,7 @@ GameObject:
   - component: {fileID: 6522552461628751607}
   - component: {fileID: 9120281242909238589}
   - component: {fileID: 7758592511724046796}
+  - component: {fileID: 8004561454875333300}
   m_Layer: 5
   m_Name: RestartBtn
   m_TagString: Untagged
@@ -3295,6 +3370,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8004561454875333300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4838761027201411770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &5000439212196438010
 GameObject:
   m_ObjectHideFlags: 0
@@ -3489,6 +3581,7 @@ MonoBehaviour:
   slideSpeed: 2
   slideDistance: 200
   startIn: 0
+  startSelectedButton: {fileID: 5696514438947458688}
 --- !u!114 &8617511061820382155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3513,6 +3606,7 @@ GameObject:
   - component: {fileID: 1713818825348433299}
   - component: {fileID: 6692606468640267165}
   - component: {fileID: 178795112465072436}
+  - component: {fileID: 7155275397495258815}
   m_Layer: 5
   m_Name: CheckpointBtn
   m_TagString: Untagged
@@ -3634,6 +3728,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &7155275397495258815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5696514438947458688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &5890921820732550206
 GameObject:
   m_ObjectHideFlags: 0
@@ -3849,6 +3960,7 @@ GameObject:
   - component: {fileID: 8543280601701839163}
   - component: {fileID: 3010002083221195929}
   - component: {fileID: 7471948172816773410}
+  - component: {fileID: 6483895989422221954}
   m_Layer: 5
   m_Name: RestartBtn
   m_TagString: Untagged
@@ -3970,6 +4082,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6483895989422221954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6256541168844127821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &6488363513306378118
 GameObject:
   m_ObjectHideFlags: 0
@@ -3982,6 +4111,7 @@ GameObject:
   - component: {fileID: 764539512328038696}
   - component: {fileID: 3440960038597878054}
   - component: {fileID: 8719755004591469979}
+  - component: {fileID: 8489412261641934457}
   m_Layer: 5
   m_Name: OptionsBtn
   m_TagString: Untagged
@@ -4103,6 +4233,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8489412261641934457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6488363513306378118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &6523400443511515730
 GameObject:
   m_ObjectHideFlags: 0
@@ -4256,6 +4403,7 @@ MonoBehaviour:
   slideSpeed: 2
   slideDistance: 200
   startIn: 0
+  startSelectedButton: {fileID: 6256541168844127821}
 --- !u!1 &6705727566069236687
 GameObject:
   m_ObjectHideFlags: 0
@@ -4486,6 +4634,7 @@ GameObject:
   - component: {fileID: 1663027397944443769}
   - component: {fileID: 1340416674529977836}
   - component: {fileID: 3308805310100423017}
+  - component: {fileID: 180431909843969702}
   m_Layer: 5
   m_Name: OptionsBtn
   m_TagString: Untagged
@@ -4607,6 +4756,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &180431909843969702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7012482889427554946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &7195268164099577096
 GameObject:
   m_ObjectHideFlags: 0
@@ -4619,6 +4785,7 @@ GameObject:
   - component: {fileID: 1212105489583663554}
   - component: {fileID: 4674443818565556306}
   - component: {fileID: 167334398307906894}
+  - component: {fileID: 8981569504550321062}
   m_Layer: 5
   m_Name: ContinueBtn
   m_TagString: Untagged
@@ -4740,6 +4907,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8981569504550321062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7195268164099577096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &7203764742065993047
 GameObject:
   m_ObjectHideFlags: 0
@@ -5271,6 +5455,7 @@ GameObject:
   - component: {fileID: 2577973855598294589}
   - component: {fileID: 2222061279634949297}
   - component: {fileID: 7851318229938221096}
+  - component: {fileID: 2312649124402959002}
   m_Layer: 5
   m_Name: BackBtn
   m_TagString: Untagged
@@ -5392,6 +5577,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2312649124402959002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7948774185022507886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &7952837095904655154
 GameObject:
   m_ObjectHideFlags: 0
@@ -5404,6 +5606,7 @@ GameObject:
   - component: {fileID: 6877568736329596712}
   - component: {fileID: 3236960946814521135}
   - component: {fileID: 8488925458218262932}
+  - component: {fileID: 4505154408271103856}
   m_Layer: 5
   m_Name: ExitBtn
   m_TagString: Untagged
@@ -5525,6 +5728,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4505154408271103856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7952837095904655154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &7953019867698640328
 GameObject:
   m_ObjectHideFlags: 0
@@ -5937,6 +6157,7 @@ GameObject:
   - component: {fileID: 6349849976133776160}
   - component: {fileID: 1782286126904746253}
   - component: {fileID: 4317352077015204984}
+  - component: {fileID: 2094960633537683906}
   m_Layer: 5
   m_Name: ExitBtn
   m_TagString: Untagged
@@ -6058,6 +6279,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2094960633537683906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8833079843617208482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &9218084922016206716
 GameObject:
   m_ObjectHideFlags: 0

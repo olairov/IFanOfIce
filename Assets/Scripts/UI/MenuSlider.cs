@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class MenuSlider : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class MenuSlider : MonoBehaviour
     [SerializeField] private float slideSpeed = 2;
     [SerializeField] private float slideDistance = 200;
     [SerializeField] private bool startIn;
+    [SerializeField] private GameObject startSelectedButton;
 
     private float originalSlidedTransformPos;
     private float slideLerpValue, smoothedLerpValue;
@@ -59,6 +61,13 @@ public class MenuSlider : MonoBehaviour
             slidingIn = true;
             if (snapToStart) slideLerpValue = 0;
         }
+
+        if (startSelectedButton)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(startSelectedButton);
+        }
+
         if (!canvasGroup) return;
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;

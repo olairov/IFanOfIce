@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 127763208}
   - component: {fileID: 127763207}
   - component: {fileID: 127763206}
+  - component: {fileID: 127763209}
   m_Layer: 5
   m_Name: bExit
   m_TagString: Untagged
@@ -147,7 +148,7 @@ RectTransform:
   m_GameObject: {fileID: 127763204}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.4185472, y: 2.4185472, z: 2.4185472}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2138420513}
@@ -156,7 +157,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -307, y: -358.35205}
-  m_SizeDelta: {x: 240, y: 75.79}
+  m_SizeDelta: {x: 400, y: 140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &127763206
 MonoBehaviour:
@@ -171,12 +172,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 1605497205}
+    m_SelectOnDown: {fileID: 1474463458}
     m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnRight: {fileID: 1707193922}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
@@ -243,7 +244,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1.4
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!222 &127763208
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -252,6 +253,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 127763204}
   m_CullTransparentMesh: 1
+--- !u!114 &127763209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127763204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &141695900
 GameObject:
   m_ObjectHideFlags: 0
@@ -801,7 +819,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 1474463456}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &740311126
@@ -852,6 +870,8 @@ MonoBehaviour:
   levelMenu: {fileID: 0}
   optionsMenu: {fileID: 1697988503}
   optionsSlider: {fileID: 0}
+  gasoilStationSceneNum: 1
+  firstLevelSceneNum: 2
 --- !u!4 &912923786
 Transform:
   m_ObjectHideFlags: 0
@@ -1117,6 +1137,7 @@ MonoBehaviour:
   slideSpeed: 2
   slideDistance: 200
   startIn: 1
+  startSelectedButton: {fileID: 1474463456}
 --- !u!1 &1271210389
 GameObject:
   m_ObjectHideFlags: 0
@@ -1256,6 +1277,7 @@ GameObject:
   - component: {fileID: 1474463460}
   - component: {fileID: 1474463459}
   - component: {fileID: 1474463458}
+  - component: {fileID: 1474463461}
   m_Layer: 5
   m_Name: bPlay
   m_TagString: Untagged
@@ -1272,7 +1294,7 @@ RectTransform:
   m_GameObject: {fileID: 1474463456}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.4185472, y: 2.4185472, z: 2.4185472}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2019942595}
@@ -1281,7 +1303,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -307, y: 89.88762}
-  m_SizeDelta: {x: 343.786, y: 75.79}
+  m_SizeDelta: {x: 600, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1474463458
 MonoBehaviour:
@@ -1296,12 +1318,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 127763206}
+    m_SelectOnDown: {fileID: 1605497205}
     m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnRight: {fileID: 1707193922}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
@@ -1368,7 +1390,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1.4
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!222 &1474463460
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1377,6 +1399,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1474463456}
   m_CullTransparentMesh: 1
+--- !u!114 &1474463461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474463456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &1507844896
 GameObject:
   m_ObjectHideFlags: 0
@@ -1461,8 +1500,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 80
+  m_fontSizeBase: 80
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1526,6 +1565,7 @@ GameObject:
   - component: {fileID: 1605497207}
   - component: {fileID: 1605497206}
   - component: {fileID: 1605497205}
+  - component: {fileID: 1605497208}
   m_Layer: 5
   m_Name: bSettings
   m_TagString: Untagged
@@ -1542,7 +1582,7 @@ RectTransform:
   m_GameObject: {fileID: 1605497203}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.4185472, y: 2.4185472, z: 2.4185472}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1507844897}
@@ -1551,7 +1591,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -307, y: -132}
-  m_SizeDelta: {x: 343.786, y: 75.79}
+  m_SizeDelta: {x: 600, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1605497205
 MonoBehaviour:
@@ -1566,12 +1606,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 1474463458}
+    m_SelectOnDown: {fileID: 127763206}
     m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnRight: {fileID: 1707193922}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
@@ -1638,7 +1678,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1.4
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!222 &1605497207
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1647,6 +1687,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1605497203}
   m_CullTransparentMesh: 1
+--- !u!114 &1605497208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605497203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!224 &1697988501 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3761312485294751459, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
@@ -1675,6 +1732,7 @@ GameObject:
   - component: {fileID: 1707193924}
   - component: {fileID: 1707193923}
   - component: {fileID: 1707193922}
+  - component: {fileID: 1707193925}
   m_Layer: 5
   m_Name: bDeleteGame
   m_TagString: Untagged
@@ -1715,11 +1773,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnLeft: {fileID: 1474463458}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
@@ -1796,6 +1854,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1707193920}
   m_CullTransparentMesh: 1
+--- !u!114 &1707193925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707193920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb44008bc7f2ac40bcb28607be9a2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback
+  selectedSizeMultiplier: 1.1
+  selectedSizeChangeSpeed: 10
+  pressedSizeMultiplier: 0.8
+  pressedSizeChangeSpeed: 30
+  submitPressDuration: 0.2
 --- !u!1 &1808363446
 GameObject:
   m_ObjectHideFlags: 0
@@ -2131,8 +2206,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 80
+  m_fontSizeBase: 80
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2268,8 +2343,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 80
+  m_fontSizeBase: 80
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2791,6 +2866,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7191134383089656114, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8054024135669690194, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
+      propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8105176103610004537, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
