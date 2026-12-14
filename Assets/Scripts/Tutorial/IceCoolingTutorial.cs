@@ -21,7 +21,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
     [SerializeField] private float timeToStartTutorial = 2f;
     [SerializeField] private float animationsLerpTime = 1f;
     [SerializeField] private float thermostatAnimationLerpTime = 0.5f;
-    [SerializeField] private float timeToShowHeatingText = 1.5f;
+    [SerializeField] private float timeToShowText = 1.5f;
     [SerializeField] private float timeToShowNextInput = 1.5f;
     [SerializeField] private float bigThermostatSizeMultiplier = 3f;
     [SerializeField] private Vector2 bigThermostatMargins = Vector3.zero;
@@ -33,10 +33,13 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
     public static bool IceCoolingTutorialStarted { get; private set; } = false;
     public static bool IceCoolingTutorialEnded { get; private set; } = false;
-    private bool heatingShown = false;
+    private bool coolingShown = false;
+    private bool endingTutorial = false;
 
     private float timeWhenEnteredTutorialZone = float.MaxValue;
     private float timeWhenTutorialStarted = float.MaxValue;
+    private float timeWhenCoolingShown = float.MaxValue;
+    private float timeWhenStartedEndingTutorial = float.MaxValue;
 
     private Vector2 thermostatOriginalPos;
     private Vector2 thermostatTargetPos;
@@ -94,9 +97,6 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
         if (timeWhenEnteredTutorialZone >= float.MaxValue)
         {
             timeWhenEnteredTutorialZone = Time.unscaledTime;
-
-            //thermostatRect.anchorMin = new Vector2(0.5f, 0.5f);
-            //thermostatRect.anchorMax = new Vector2(0.5f, 0.5f);
         }
 
         // timeToStartTutorial has passed, starting the tutorial.
@@ -109,8 +109,8 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
             Thermostat.alpha = 1f;
             MakeVisible(Background, timeToAppear: animationsLerpTime);
-            MakeVisible(HeatingText, delay: timeToShowHeatingText, timeToAppear: animationsLerpTime);
-            MakeVisible(NextInput, delay: timeToShowHeatingText + timeToShowNextInput, timeToAppear: animationsLerpTime);
+            MakeVisible(HeatingText, delay: timeToShowText, timeToAppear: animationsLerpTime);
+            MakeVisible(NextInput, delay: timeToShowText + timeToShowNextInput, timeToAppear: animationsLerpTime);
 
             iceScript.StoppedCooling();
             fanScript.ToggleFan(FanSystem.FanState.Disabled);
@@ -129,22 +129,75 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
         }
 
         // Tutorial starting animation (thermostat entering and first info)
-        if (IceCoolingTutorialStarted && !heatingShown)
+        if (IceCoolingTutorialStarted && !coolingShown)
         {
-            float timePassed = Time.unscaledTime - timeWhenTutorialStarted;
-            float thermostatLerp = Mathf.Clamp01(timePassed / thermostatAnimationLerpTime);
-
-            thermostatRect.anchorMin = Vector2.Lerp(
-                thermostatOriginalMinAnchors, Vector2.one * 0.5f, thermostatLerp);
-            thermostatRect.anchorMax = Vector2.Lerp(
-                thermostatOriginalMaxAnchors, Vector2.one * 0.5f, thermostatLerp);
-
-            thermostatRect.anchoredPosition = Vector2.Lerp(
-                thermostatOriginalPos, thermostatTargetPos, thermostatLerp);
-            thermostatRect.localScale = Vector2.Lerp(
-                thermostatOriginalSize, thermostatTargetSize, thermostatLerp);
-            Time.timeScale = 1 - thermostatLerp;
+            TutorialAnimation(true);
         }
+
+        // Checking if the player presses continue to show the cooling tutorial.
+        if (Time.unscaledTime > timeWhenTutorialStarted + timeToShowText + timeToShowNextInput
+            && input.UI.Submit.WasPressedThisFrame() && !coolingShown)
+        {
+            coolingShown = true;
+            timeWhenCoolingShown = Time.unscaledTime;
+
+            MakeInvisible(HeatingText, timeToDisappear: animationsLerpTime);
+            MakeInvisible(NextInput, timeToDisappear: animationsLerpTime);
+            MakeVisible(CoolingText, delay: timeToShowText, timeToAppear: animationsLerpTime); ;
+            MakeVisible(NextInput, delay: timeToShowText + timeToShowNextInput, timeToAppear: animationsLerpTime);
+
+            iceScript.StartedCooling();
+            iceScript.StartedCooling();
+            fanScript.ToggleFan(FanSystem.FanState.Enabled);
+        }
+
+        // Checking if the player presses continue to end the tutorial.
+        if (Time.unscaledTime > timeWhenCoolingShown + timeToShowText + timeToShowNextInput
+            && input.UI.Submit.WasPressedThisFrame() && coolingShown)
+        {
+            MakeInvisible(Background, timeToDisappear: animationsLerpTime);
+            MakeInvisible(CoolingText, timeToDisappear: animationsLerpTime);
+            MakeInvisible(NextInput, timeToDisappear: animationsLerpTime);
+
+            timeWhenStartedEndingTutorial = Time.unscaledTime;
+            endingTutorial = true;
+
+            input.Player.Enable();
+            playerManager.UnlockPlayer();
+            if (GameManager.Instance)
+                GameManager.Instance.UnlockGame();
+            iceScript.StoppedCooling();
+            fanScript.ToggleFan(FanSystem.FanState.Disabled);
+        }
+
+        if (endingTutorial)
+        {
+            TutorialAnimation(false);
+        }
+
+        if (endingTutorial && Time.unscaledTime > timeWhenStartedEndingTutorial + animationsLerpTime)
+        {
+            Thermostat.alpha = 0;
+            IceCoolingTutorialEnded = true;
+        }
+    }
+
+    private void TutorialAnimation(bool starting)
+    {
+        float timePassed = Time.unscaledTime - (starting ? timeWhenTutorialStarted : timeWhenStartedEndingTutorial);
+        float thermostatLerp = Mathf.Clamp01(timePassed / thermostatAnimationLerpTime);
+        if (!starting) thermostatLerp = 1 - thermostatLerp;
+
+        thermostatRect.anchorMin = Vector2.Lerp(
+            thermostatOriginalMinAnchors, Vector2.one * 0.5f, thermostatLerp);
+        thermostatRect.anchorMax = Vector2.Lerp(
+            thermostatOriginalMaxAnchors, Vector2.one * 0.5f, thermostatLerp);
+
+        thermostatRect.anchoredPosition = Vector2.Lerp(
+            thermostatOriginalPos, thermostatTargetPos, thermostatLerp);
+        thermostatRect.localScale = Vector2.Lerp(
+            thermostatOriginalSize, thermostatTargetSize, thermostatLerp);
+        Time.timeScale = 1 - thermostatLerp;
     }
 
     private Vector2 WorldToAnchoredPos(Vector3 targetPos, Vector2 offset)

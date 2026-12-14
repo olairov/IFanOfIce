@@ -14717,9 +14717,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e55129f9d6dcb2408e3d1390fed8776, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeToStartMelting: 2.5
+  timeToStartMelting: 2
   timeToStopMelting: 0.5
-  damagePerSecond: 0.1
+  damagePerSecond: 0.05
   minSize: 0.15
   yDiePosition: -10
   heightRespawnCorrectionRaycastDistance: 10
