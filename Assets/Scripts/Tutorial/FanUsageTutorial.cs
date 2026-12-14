@@ -2,14 +2,18 @@ using UnityEngine;
 
 public class FanUsageTutorial : CanvasGroupAlphaChanger
 {
+    [Header("References")]
     [SerializeField] private CanvasGroup repelBtn;
     [SerializeField] private CanvasGroup attractBtn;
     [SerializeField] private FanSystem fanScript;
+    [SerializeField] private CanvasGroup inputFeedback;
 
+    [Header("Settings")]
     [SerializeField] private float repelButtonAppearDelay = 1.2f;
     [SerializeField] private float attractButtonAppearDelay = 1.7f;
     [SerializeField] private float requiredTimeRepelling = 2f;
     [SerializeField] private float requiredTimeAttracting = 1.5f;
+    [SerializeField] private float inputFeedbackFadeTime = 0.5f;
 
     private bool attractShowed = false;
     private bool tutorialEnded = false;
@@ -31,10 +35,13 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
         if (tutorialEnded)
             return;
 
-        if (fanScript.GetFanState == FanSystem.FanState.Enabled
-            && fanScript.IsDetectingIce)
+        if (fanScript.GetFanState == FanSystem.FanState.Enabled)
         {
-            timeRepelling += Time.deltaTime;
+            if (inputFeedback && !attractShowed)
+                MakeVisible(inputFeedback, timeToAppear: inputFeedbackFadeTime);
+
+            if (fanScript.IsDetectingIce)
+                timeRepelling += Time.deltaTime;
         }
         if (timeRepelling > requiredTimeRepelling && !attractShowed)
         {
@@ -43,16 +50,27 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
             attractShowed = true;
         }
 
-        if (fanScript.GetFanState == FanSystem.FanState.Reverse
-            && fanScript.IsDetectingIce && attractShowed)
+        if (fanScript.GetFanState == FanSystem.FanState.Reverse && attractShowed)
         {
-            timeAttracting += Time.deltaTime;
+            if (inputFeedback && attractShowed && !tutorialEnded)
+                MakeVisible(inputFeedback, timeToAppear: inputFeedbackFadeTime);
+
+            if (fanScript.IsDetectingIce)
+                timeAttracting += Time.deltaTime;
         }
         if (timeAttracting > requiredTimeAttracting && !tutorialEnded)
         {
             if (attractBtn) MakeInvisible(attractBtn);
+            if (inputFeedback)
+                MakeInvisible(inputFeedback, timeToDisappear: inputFeedbackFadeTime);
             PlayerPrefs.SetInt("FanTutorialDone", 1);
             tutorialEnded = true;
+        }
+
+        if (fanScript.GetFanState == FanSystem.FanState.Disabled && !tutorialEnded)
+        {
+            if (inputFeedback)
+                MakeInvisible(inputFeedback, timeToDisappear: inputFeedbackFadeTime);
         }
     }
 }

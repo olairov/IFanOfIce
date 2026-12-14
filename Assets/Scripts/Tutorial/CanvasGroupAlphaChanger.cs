@@ -3,30 +3,37 @@ using System;
 using System.Collections;
 using UnityEngine;
 using System.Linq;
+using Unity.VisualScripting;
 
 public class CanvasGroupAlphaChanger : MonoBehaviour
 {
-    [SerializeField] private float timeToAppear = 0.5f;
-    [SerializeField] private float timeToDisappear = 1.5f;
+    [Header("Default Appearing Times")]
+    [SerializeField] private float defaultTimeToAppear = 0.5f;
+    [SerializeField] private float defaultTimeToDisappear = 1.5f;
 
     private static List<CanvasGroup> objectsMadeVisible = new();
 
-    protected void MakeVisible(CanvasGroup obj, float delay = 0)
+    protected void MakeVisible(CanvasGroup obj, float delay = 0, float timeToAppear = -1)
     {
-        StartCoroutine(MakeVisibleCoroutine(obj, delay));
+        StartCoroutine(MakeVisibleCoroutine(obj, delay, timeToAppear));
     }
 
-    protected void MakeInvisible(CanvasGroup obj, float delay = 0)
+    protected void MakeInvisible(CanvasGroup obj, float delay = 0, float timeToDisappear = -1)
     {
-        StartCoroutine(MakeInvisibleCoroutine(obj, delay));
+        StartCoroutine(MakeInvisibleCoroutine(obj, delay, timeToDisappear));
     }
 
-    private IEnumerator MakeVisibleCoroutine(CanvasGroup obj, float delay)
+    private IEnumerator MakeVisibleCoroutine(CanvasGroup obj, float delay, float timeToAppear)
     {
-        yield return new WaitForSeconds(delay);
+        if (timeToAppear < 0)
+            timeToAppear = defaultTimeToAppear;
+
+        yield return new WaitForSecondsRealtime(delay);
 
         if (!objectsMadeVisible.Contains(obj))
             objectsMadeVisible.Add(obj);
+        else
+            yield break;
 
         float passedTime = obj.alpha * timeToAppear;
 
@@ -48,12 +55,17 @@ public class CanvasGroupAlphaChanger : MonoBehaviour
             obj.alpha = 1;
     }
 
-    private IEnumerator MakeInvisibleCoroutine(CanvasGroup obj, float delay)
+    private IEnumerator MakeInvisibleCoroutine(CanvasGroup obj, float delay, float timeToDisappear)
     {
-        yield return new WaitForSeconds(delay);
+        if (timeToDisappear < 0)
+            timeToDisappear = defaultTimeToDisappear;
+
+        yield return new WaitForSecondsRealtime(delay);
 
         if (objectsMadeVisible.Contains(obj))
             objectsMadeVisible.Remove(obj);
+        else
+            yield break;
 
         float passedTime = (1 - obj.alpha) * timeToDisappear;
 
@@ -69,7 +81,7 @@ public class CanvasGroupAlphaChanger : MonoBehaviour
             }
 
             passedTime += Time.unscaledDeltaTime;
-            obj.alpha = 1 - Mathf.Clamp01(passedTime / timeToAppear);
+            obj.alpha = 1 - Mathf.Clamp01(passedTime / timeToDisappear);
         }
 
         if (!canceled)

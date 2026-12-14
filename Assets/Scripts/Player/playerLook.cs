@@ -35,6 +35,7 @@ public class PlayerLook : MonoBehaviour
 
     void Update()
     {
+        Debug.Log(locked);
         if (Time.timeScale <= 0 || locked) return;
 
         // Get Look Input

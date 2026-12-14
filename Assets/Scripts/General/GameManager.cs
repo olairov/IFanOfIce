@@ -252,9 +252,30 @@ public class GameManager : MonoBehaviour
 
     #region UI
 
+    private int gameLocksActive = 0;
+    private bool gameLocked;
+
+    public void LockGame()
+    {
+        gameLocksActive++;
+        if (gameLocksActive <= 0)
+            return;
+
+        gameLocked = true;
+    }
+
+    public void UnlockGame()
+    {
+        gameLocksActive--;
+        if (gameLocksActive > 0)
+            return;
+
+        gameLocked = false;
+    }
+
     private void HandleBackButton()
     {
-        if (!input.UI.Back.WasPressedThisFrame()
+        if (!input.UI.Back.WasPressedThisFrame() || gameLocked
             || (DialogueManager.Instance && DialogueManager.Instance.IsOnDialogue()))
             return;
 

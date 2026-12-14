@@ -69,10 +69,18 @@ public class IceBlock : MonoBehaviour
 
     void HeatingLerp()
     {
+        if (GameManager.Instance && GameManager.Instance.IsPaused)
+            return;
+
         // Handle time until the cube starts loosing life.
-        if (coolingSources > 0) heatingProcessLerp -= Time.deltaTime / timeToStopMelting;
-        else heatingProcessLerp += Time.deltaTime / timeToStartMelting;
-        heatingProcessLerp = Mathf.Clamp01(heatingProcessLerp);
+        if (IceCoolingTutorial.IceCoolingTutorialStarted)
+        {
+            if (coolingSources > 0) heatingProcessLerp -= Time.unscaledDeltaTime / timeToStopMelting;
+            else heatingProcessLerp += Time.unscaledDeltaTime / timeToStartMelting;
+            heatingProcessLerp = Mathf.Clamp01(heatingProcessLerp);
+        }
+        else
+            heatingProcessLerp = 0;
 
         if (iceMat)
         {
@@ -83,11 +91,15 @@ public class IceBlock : MonoBehaviour
 
     void LoosingLife()
     {
+        if (!GameManager.Instance || GameManager.Instance.IsPaused)
+            return;
+
         // Damage if not being cooled
         if (coolingSources <= 0 && heatingProcessLerp >= 1)
         {
-            if (GameManager.Instance != null)
-                GameManager.Instance.DamageIceBlock(Time.deltaTime * damagePerSecond);
+            if (IceCoolingTutorial.IceCoolingTutorialEnded)
+                GameManager.Instance.DamageIceBlock(Time.unscaledDeltaTime * damagePerSecond);
+
             if (meltParticles && !meltParticles.ParticlesEnabled)
                 meltParticles.EnableParticles();
             if (myBreakingSound && !myBreakingSound.isPlaying)
@@ -120,6 +132,9 @@ public class IceBlock : MonoBehaviour
     public void StartedCooling()
     {
         coolingSources++;
+        if (coolingSources <= 0)
+            return;
+
         if (coolingParticles) coolingParticles.EnableParticles();
         if (meltParticles) meltParticles.DisableParticles();
     }
@@ -127,7 +142,9 @@ public class IceBlock : MonoBehaviour
     public void StoppedCooling()
     {
         coolingSources--;
-        if (coolingSources < 0) coolingSources = 0;
+        if (coolingSources > 0)
+            return;
+
         if (coolingParticles) coolingParticles.DisableParticles();
     }
 

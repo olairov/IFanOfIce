@@ -97,7 +97,7 @@ public class DialogueManager : MonoBehaviour
 
     private void ContinueDialogue()
     {
-        if (!dialogueIsActive || !input.Player.Interact.WasPressedThisFrame()
+        if (!dialogueIsActive || !input.UI.Submit.WasPressedThisFrame()
             || dialogueStartedThisFrame)
             return;
 
@@ -117,6 +117,9 @@ public class DialogueManager : MonoBehaviour
 
     public void StartDialogue(string nombreNPC, DialogueLine[] lineas, Sprite spriteNPC, Sprite spriteJugador = null)
     {
+        if (dialogueIsActive)
+            return;
+
         dialogueIsActive = true;
         dialogueStartedThisFrame = true;
         currentNPCname = nombreNPC;
@@ -124,6 +127,7 @@ public class DialogueManager : MonoBehaviour
 
         if (playerScript)
             playerScript.LockPlayer();
+        input.Player.Disable();
 
         pendingLines.Clear();
 
@@ -248,6 +252,7 @@ public class DialogueManager : MonoBehaviour
 
         if (playerScript)
             playerScript.UnlockPlayer();
+        input.Player.Enable();
 
         NPCPicture.localScale = Vector3.one * NormalScale;
         PlayerPicture.localScale = Vector3.one * NormalScale;

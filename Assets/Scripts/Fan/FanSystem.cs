@@ -107,7 +107,7 @@ public class FanSystem : MonoBehaviour
         if (fanState != FanState.Disabled) DetectObjects();
     }
 
-    void ToggleFan(FanState state)
+    public void ToggleFan(FanState state)
     {
         if (state == fanState && fanMode == FanMode.Hold) return;
         FanState previousFanState = fanState;
