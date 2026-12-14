@@ -19,13 +19,7 @@ public class InteractionRaycast : MonoBehaviour
 
     void Start()
     {
-        input = new();
-        input.Player.Interact.Enable();
-    }
-
-    private void OnDestroy()
-    {
-        input.Player.Interact.Disable();
+        input = InputManager.inputSystem;
     }
 
     void Update()

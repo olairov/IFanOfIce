@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerStats : ScriptableObject
 {
     [Header("Walking")]
+    [SerializeField] public float GeneralMaxMovementSpeed = 40;
     [SerializeField] public float Speed = 10;
     [SerializeField] public float Acceleration = 12;
     [SerializeField] public float Deceleration = 10;
@@ -59,8 +60,6 @@ public class PlayerStats : ScriptableObject
     [Header("Technical")]
     [SerializeField] public float GroundedDynamicDeceleration = 6;
     [SerializeField] public float AirborneDynamicDeceleration = 2;
-
-    [Header("Technical")]
     [SerializeField] public LayerMask GroundExclusionLayer;
     [SerializeField] public float GrounderDistance = 0.1f;
     [SerializeField] public float GroundSnapForce = 4;

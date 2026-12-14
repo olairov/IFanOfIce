@@ -142,13 +142,7 @@ public class GameManager : MonoBehaviour
         {
             optionsScript.gameObject.SetActive(true);
         }
-        input = new();
-        input.Player.Pause.Enable();
-    }
-
-    private void OnDestroy()
-    {
-        input.Player.Pause.Disable();
+        input = InputManager.inputSystem;
     }
 
     #endregion
@@ -260,7 +254,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleBackButton()
     {
-        if (!input.Player.Pause.WasPressedThisFrame()
+        if (!input.UI.Back.WasPressedThisFrame()
             || (DialogueManager.Instance && DialogueManager.Instance.IsOnDialogue()))
             return;
 
@@ -294,6 +288,8 @@ public class GameManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 0;
+
+        input.Player.Disable();
     }
 
     public void Unpause()
@@ -310,6 +306,8 @@ public class GameManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         Time.timeScale = 1;
+
+        input.Player.Enable();
     }
 
     public void Respawn()

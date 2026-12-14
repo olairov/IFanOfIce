@@ -24297,6 +24297,7 @@ GameObject:
   - component: {fileID: 740799357632439702}
   - component: {fileID: 2655790171778241188}
   - component: {fileID: 6511100031774601040}
+  - component: {fileID: 4820340666729102219}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -24412,6 +24413,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TravelToLevelInteractable
   levelToTravel: 1
+--- !u!65 &4820340666729102219
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7332153346748536990}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9720707, y: 1, z: 0.9999996}
+  m_Center: {x: -0.013964653, y: 0, z: 0}
 --- !u!1 &7407430971224342395
 GameObject:
   m_ObjectHideFlags: 0
@@ -24516,6 +24538,7 @@ MonoBehaviour:
   playerRespawnPos: {fileID: 3849356942219502982}
   freezeIce: 1
   falseCheckpoint: 0
+  forceStartingCheckpoint: 0
 --- !u!1 &8374579332273271827
 GameObject:
   m_ObjectHideFlags: 0

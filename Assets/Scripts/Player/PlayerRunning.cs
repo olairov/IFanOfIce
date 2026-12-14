@@ -38,8 +38,7 @@ public class PlayerRunning : MonoBehaviour
         if (playerInterface != null) playerInterface.StartedSliding += Slide;
         if (GameManager.Instance) GameManager.Instance.Respawned += Respawn;
 
-        input = new();
-        input.Player.Sprint.Enable();
+        input = InputManager.inputSystem;
     }
 
     void Update()
@@ -134,7 +133,6 @@ public class PlayerRunning : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (input != null) input.Player.Sprint.Disable();
         if (playerInterface != null) playerInterface.StartedSliding -= Slide;
         if (GameManager.Instance) GameManager.Instance.Respawned -= Respawn;
     }

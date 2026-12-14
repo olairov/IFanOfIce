@@ -181,13 +181,10 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
     #region Init
 
-    private void Awake()
-    {
-        input = new();
-    }
-
     private void Start()
     {
+        input = InputManager.inputSystem;
+
         bool canInit = true;
 
         if (stats == null)
@@ -282,18 +279,6 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
             input.Player.Jump.IsPressed(),
             input.Player.Crouch.IsPressed()
             );
-    }
-
-    private void OnEnable()
-    {
-        // Enable input detection
-        if (input != null) input.Player.Enable();
-    }
-
-    private void OnDisable()
-    {
-        // Disable input detection
-        if (input != null) input.Player.Disable();
     }
 
     #endregion
@@ -526,6 +511,9 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
         // Store last movement direction to allow future interpolation.
         movementState.flatMovement = currentMovementDirection;
+        movementState.flatMovement =
+            Vector3.ClampMagnitude(movementState.flatMovement,
+            stats.GeneralMaxMovementSpeed);
 
         // The processed movement will be applied.
         movementState.movement = currentMovementDirection;
@@ -551,9 +539,9 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
         // The current speed that will be applied to the movement.
         float speed = GetCurrentSpeed();
-
         float desiredSpeed = groundState.grounded ? speed :
             Mathf.Max(speed, movementState.flatMovement.magnitude);
+
         // Sliding the current velocity towards the desired one.
         return Vector3.MoveTowards(
                 movementState.flatMovement,

@@ -27,8 +27,7 @@ public class PlayerLook : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         sensitivityMultiplyer = PlayerPrefs.GetFloat("sensitivity", 1f);
 
-        input = new();
-        input.Player.Look.Enable();
+        input = InputManager.inputSystem;
 
         if (GameManager.Instance)
             GameManager.Instance.Respawned += Respawn;
@@ -62,7 +61,6 @@ public class PlayerLook : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (input != null) input.Player.Look.Disable();
         if (GameManager.Instance)
             GameManager.Instance.Respawned -= Respawn;
     }

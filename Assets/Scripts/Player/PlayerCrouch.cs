@@ -55,8 +55,7 @@ public class PlayerCrouch : MonoBehaviour
             Destroy(this);
         }
 
-        input = new();
-        input.Player.Crouch.Enable();
+        input = InputManager.inputSystem;
 
         playerInterface = PlayerInterfaceConverter.ConvertToInterface(playerScript);
 
@@ -158,7 +157,6 @@ public class PlayerCrouch : MonoBehaviour
 
     private void OnDestroy()
     {
-        input.Player.Crouch.Disable();
         if (playerInterface != null)
             playerInterface.JustGrounded -= Landed;
     }

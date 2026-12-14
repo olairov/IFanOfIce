@@ -78,8 +78,7 @@ public class DialogueManager : MonoBehaviour
 
     private void Start()
     {
-        input = new InputSystem_Actions();
-        input.Player.Interact.Enable();
+        input = InputManager.inputSystem;
 
         NPCPicture.localScale = Vector3.one * NormalScale;
         PlayerPicture.localScale = Vector3.one * NormalScale;
@@ -87,11 +86,6 @@ public class DialogueManager : MonoBehaviour
         if (!GameManager.Instance) return;
 
         playerScript = GameManager.Instance.playerManagerScript;
-    }
-
-    private void OnDestroy()
-    {
-        input.Player.Interact.Disable();
     }
 
     private void Update()

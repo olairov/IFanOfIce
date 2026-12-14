@@ -44,8 +44,7 @@ public class FanSystem : MonoBehaviour
 
     private void Start()
     {
-        input = new();
-        input.Player.Enable();
+        input = InputManager.inputSystem;
         ToggleFan(FanState.Disabled);
 
         if (GameManager.Instance)
@@ -287,13 +286,5 @@ public class FanSystem : MonoBehaviour
         helperForce *= vectorsDot;
 
         return helperForce;
-    }
-
-    private void OnDestroy()
-    {
-        if (input != null)
-        {
-            input.Player.Disable();
-        }
     }
 }
