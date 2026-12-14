@@ -27,11 +27,12 @@ public class FanSystem : MonoBehaviour
 
     private InputSystem_Actions input;
 
-    public bool detectingIce;
+    private bool detectingIce;
+    public bool IsDetectingIce => detectingIce;
     public static FanMode fanMode;
     public enum FanMode { Hold, Toggle }
     private FanState fanState;
-    public FanState GetFanState {  get { return fanState; } }
+    public FanState GetFanState => fanState;
     public enum FanState { Disabled, Enabled, Reverse }
     public event Action<FanState, FanState> FanToggled;
 
