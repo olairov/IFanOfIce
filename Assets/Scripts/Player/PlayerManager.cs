@@ -6,6 +6,7 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private CharacterController Controller;
     [SerializeField] private PlayerMovementController movementScript;
     [SerializeField] private PlayerLook cameraScript;
+    private FanSystem fanScript;
 
     void Start()
     {
@@ -20,7 +21,10 @@ public class PlayerManager : MonoBehaviour
         }
 
         if (GameManager.Instance)
+        {
             GameManager.Instance.Respawned += Respawn;
+            fanScript = GameManager.Instance.fanScript;
+        }
     }
 
     void Update()
@@ -58,11 +62,13 @@ public class PlayerManager : MonoBehaviour
     {
         if (movementScript) movementScript.SetCanMove(false);
         if (cameraScript) cameraScript.locked = true;
+        if (fanScript) fanScript.CanUseFan = false;
     }
 
     public void UnlockPlayer()
     {
         if (movementScript) movementScript.SetCanMove(true);
         if (cameraScript) cameraScript.locked = false;
+        if (fanScript) fanScript.CanUseFan = true;
     }
 }

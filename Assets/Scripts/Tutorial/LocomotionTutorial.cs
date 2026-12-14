@@ -82,4 +82,10 @@ public class LocomotionTutorial : CanvasGroupAlphaChanger
         else if (movingShown)
             MakeInvisible(InputFeedback, timeToDisappear: InputFeedbackFadeTime);
     }
+
+    private void OnDestroy()
+    {
+        LocomotionTutorialEnded = true;
+        PlayerPrefs.SetInt("LocomotionTutorialDone", 1);
+    }
 }

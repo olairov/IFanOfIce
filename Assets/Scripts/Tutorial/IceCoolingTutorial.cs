@@ -6,6 +6,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 {
     [Header("References")]
     [SerializeField] private CanvasGroup Background;
+    [SerializeField] private CanvasGroup CoolInput;
     [SerializeField] private CanvasGroup NextInput;
     [SerializeField] private CanvasGroup Thermostat;
     [SerializeField] private CanvasGroup HeatingText;
@@ -29,14 +30,13 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
     [SerializeField] private float playerDistanceToIceToStartTutorial = 2.5f;
 
     private bool enteredTutorialZone = false;
-    private bool fanTutorialEnded = false;
 
     public static bool IceCoolingTutorialStarted { get; private set; } = false;
     public static bool IceCoolingTutorialEnded { get; private set; } = false;
     private bool coolingShown = false;
     private bool endingTutorial = false;
 
-    private float timeWhenEnteredTutorialZone = float.MaxValue;
+    private float timeWhenStartedTutorial = float.MaxValue;
     private float timeWhenTutorialStarted = float.MaxValue;
     private float timeWhenCoolingShown = float.MaxValue;
     private float timeWhenStartedEndingTutorial = float.MaxValue;
@@ -69,7 +69,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
         thermostatRect = Thermostat.GetComponent<RectTransform>();
 
-        if (!fanScript || !iceScript || !Background || !Thermostat || !NextInput
+        if (!fanScript || !iceScript || !Background || !Thermostat || !NextInput || !CoolInput
             || !canvas || !CoolingText || !HeatingText || !thermostatRect || !playerTransform)
         {
             Debug.LogWarning("Ice Cooling Tutorial: Missing References. Destroying Object.");
@@ -81,27 +81,22 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
     void Update()
     {
-        if (IceCoolingTutorialEnded)
-            return;
-
-        if (!fanTutorialEnded && PlayerPrefs.GetInt("FanTutorialDone", 0) == 1)
-        {
-            fanTutorialEnded = true;
-        }
-
-        if (!enteredTutorialZone || !fanTutorialEnded)
+        if (!LocomotionTutorial.LocomotionTutorialEnded
+            || !FanUsageTutorial.FanUsageTutorialEnded
+            || !enteredTutorialZone
+            || IceCoolingTutorialEnded)
             return;
 
         // Conditions to start the tutorial are met
 
-        if (timeWhenEnteredTutorialZone >= float.MaxValue)
+        if (timeWhenStartedTutorial >= float.MaxValue)
         {
-            timeWhenEnteredTutorialZone = Time.unscaledTime;
+            timeWhenStartedTutorial = Time.unscaledTime;
         }
 
         // timeToStartTutorial has passed, starting the tutorial.
         if (fanScript.IsDetectingIce && !IceCoolingTutorialStarted
-            && Time.unscaledTime > timeWhenEnteredTutorialZone + timeToStartTutorial
+            && Time.unscaledTime > timeWhenStartedTutorial + timeToStartTutorial
             && Vector3.Distance(playerTransform.position, iceScript.transform.position) > playerDistanceToIceToStartTutorial)
         {
             IceCoolingTutorialStarted = true;
@@ -110,7 +105,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
             Thermostat.alpha = 1f;
             MakeVisible(Background, timeToAppear: animationsLerpTime);
             MakeVisible(HeatingText, delay: timeToShowText, timeToAppear: animationsLerpTime);
-            MakeVisible(NextInput, delay: timeToShowText + timeToShowNextInput, timeToAppear: animationsLerpTime);
+            MakeVisible(CoolInput, delay: timeToShowText + timeToShowNextInput, timeToAppear: animationsLerpTime);
 
             iceScript.StoppedCooling();
             fanScript.ToggleFan(FanSystem.FanState.Disabled);
@@ -120,9 +115,15 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
             thermostatOriginalSize = thermostatRect.localScale;
             thermostatTargetSize = thermostatRect.localScale * bigThermostatSizeMultiplier;
             thermostatOriginalPos = thermostatRect.anchoredPosition;
-            thermostatTargetPos = WorldToAnchoredPos(iceScript.transform.position, new Vector2(bigThermostatHorizontalOffset, 0));
 
-            input.Player.Disable();
+            thermostatTargetPos = WorldToAnchoredPos(iceScript.transform.position, new Vector2(bigThermostatHorizontalOffset, 0));
+            // Don't allow the thermostat to fall to close to the "Next" button
+            float thermostatDistanceCorrection =
+                CoolInput.GetComponent<RectTransform>().anchoredPosition.x
+                - thermostatTargetPos.x - bigThermostatMargins.x * 2;
+            if (thermostatDistanceCorrection < 0)
+                thermostatTargetPos.x += thermostatDistanceCorrection;
+
             playerManager.LockPlayer();
             if (GameManager.Instance)
                 GameManager.Instance.LockGame();
@@ -136,19 +137,20 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
         // Checking if the player presses continue to show the cooling tutorial.
         if (Time.unscaledTime > timeWhenTutorialStarted + timeToShowText + timeToShowNextInput
-            && input.UI.Submit.WasPressedThisFrame() && !coolingShown)
+            && input.Player.Attack.WasPressedThisFrame() && !coolingShown)
         {
             coolingShown = true;
             timeWhenCoolingShown = Time.unscaledTime;
 
             MakeInvisible(HeatingText, timeToDisappear: animationsLerpTime);
-            MakeInvisible(NextInput, timeToDisappear: animationsLerpTime);
+            MakeInvisible(CoolInput, timeToDisappear: animationsLerpTime);
             MakeVisible(CoolingText, delay: timeToShowText, timeToAppear: animationsLerpTime); ;
             MakeVisible(NextInput, delay: timeToShowText + timeToShowNextInput, timeToAppear: animationsLerpTime);
 
             iceScript.StartedCooling();
             iceScript.StartedCooling();
             fanScript.ToggleFan(FanSystem.FanState.Enabled);
+            input.Player.Disable();
         }
 
         // Checking if the player presses continue to end the tutorial.
@@ -169,7 +171,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
             iceScript.StoppedCooling();
             fanScript.ToggleFan(FanSystem.FanState.Disabled);
 
-            PlayerPrefs.SetInt("FanTutorialDone", 1);
+            PlayerPrefs.SetInt("CoolingTutorialDone", 1);
         }
 
         if (endingTutorial)

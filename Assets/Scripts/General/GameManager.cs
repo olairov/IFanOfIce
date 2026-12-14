@@ -18,6 +18,8 @@ public class GameManager : MonoBehaviour
     public Transform playerTransform { get { return PlayerTransform; } }
     [SerializeField] private PlayerManager PlayerManagerScript;
     public PlayerManager playerManagerScript { get { return PlayerManagerScript; } }
+    [SerializeField] private PlayerMovementController playerInterface;
+    public IPlayer PlayerInterface { get { return playerInterface; } }
     [SerializeField] private PlayerRunning PlayerRunningScript;
     public PlayerRunning playerRunningScript { get { return PlayerRunningScript; } }
     [SerializeField] private FanSystem FanScript;
@@ -164,7 +166,6 @@ public class GameManager : MonoBehaviour
     public void TravelToLevel(int level = -1)
     {
         if (level < 0) level = currentLevelSceneIndex;
-        Debug.Log(currentLevelSceneIndex);
         SceneManager.LoadScene(level);
     }
 
@@ -334,6 +335,8 @@ public class GameManager : MonoBehaviour
     public void Respawn()
     {
         if (playerManagerScript) playerManagerScript.UnlockPlayer();
+        input.Player.Enable();
+
         iceBlockLife = Mathf.Max(minRespawnIceBlockLife, iceBlockLifeWhenCheckpoint);
         Respawned?.Invoke(currentIceRespawnPos, currentPlayerRespawnPos);
 
@@ -352,6 +355,7 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
+        input.Player.Enable();
         PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelSceneIndex, 0);
         PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelSceneIndex, maxLife);
         Time.timeScale = 1f;

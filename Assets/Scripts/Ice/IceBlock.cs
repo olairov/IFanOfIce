@@ -26,7 +26,7 @@ public class IceBlock : MonoBehaviour
     [SerializeField] private LayerMask ignoredMasksForGround;
 
     private int coolingSources = 0;
-    private float heatingProcessLerp;
+    private float heatingProcessLerp = 0;
     public float HeatingProcessLerp { get { return heatingProcessLerp; } }
     public float TotalTimeToStartMelting { get { return timeToStartMelting; } }
 
@@ -98,7 +98,7 @@ public class IceBlock : MonoBehaviour
         if (coolingSources <= 0 && heatingProcessLerp >= 1)
         {
             if (IceCoolingTutorial.IceCoolingTutorialEnded)
-                GameManager.Instance.DamageIceBlock(Time.unscaledDeltaTime * damagePerSecond);
+                GameManager.Instance.DamageIceBlock(Time.deltaTime * damagePerSecond);
 
             if (meltParticles && !meltParticles.ParticlesEnabled)
                 meltParticles.EnableParticles();
@@ -112,7 +112,6 @@ public class IceBlock : MonoBehaviour
     {
         if (!GameManager.Instance) return;
         float life = GameManager.Instance.GetLife;
-
 
         transform.localScale = Vector3.Lerp(
             Vector3.one * minSize,

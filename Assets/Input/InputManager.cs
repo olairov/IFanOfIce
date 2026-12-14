@@ -30,6 +30,12 @@ public class InputManager : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        inputSystem.Player.Disable();
+        inputSystem.UI.Disable();
+    }
+
     private void OnEnable() => InputSystem.onActionChange += OnActionChange;
     private void OnDisable() => InputSystem.onActionChange -= OnActionChange;
 

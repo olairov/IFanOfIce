@@ -962,6 +962,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1091454978119897501}
     - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
+      propertyPath: playerInterface
+      value: 
+      objectReference: {fileID: 1091454978119897499}
+    - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
       propertyPath: PlayerManagerScript
       value: 
       objectReference: {fileID: 6072097389960083930}
@@ -1125,6 +1129,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ccd40882fb42b445b4214f7c873a5d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1091454978119897499 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7452446910997790225, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
+  m_PrefabInstance: {fileID: 7514757896841850762}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bee772431270554e8dcabfdfc04e484, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!4 &1091454978119897501 stripped

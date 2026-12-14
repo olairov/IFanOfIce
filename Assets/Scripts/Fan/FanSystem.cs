@@ -39,8 +39,19 @@ public class FanSystem : MonoBehaviour
     public event Action StartCoolingIce, StopCoolingIce;
     [Header("SaveFanSystem")]
     [SerializeField] private bool forceCanUseFan = false;
-    private const string CAN_USE_FAN = "CanUseFan";
     private bool canUseFan;
+    public bool CanUseFan
+    {
+        get { return canUseFan; }
+        set
+        {
+            canUseFan = value;
+            if (!value && fanState != FanState.Disabled)
+            {
+                ToggleFan(FanState.Disabled);
+            }
+        }
+    }
     private int canUseFanSave;
 
     private void Start()
@@ -59,7 +70,7 @@ public class FanSystem : MonoBehaviour
             canUseFan = true;
             return;
         }
-        canUseFanSave = PlayerPrefs.GetInt(CAN_USE_FAN, 0);
+
         if (canUseFanSave == 1)
             canUseFan = true;
         else if (canUseFanSave == 0)

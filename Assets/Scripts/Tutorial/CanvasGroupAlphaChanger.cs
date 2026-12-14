@@ -76,7 +76,6 @@ public class CanvasGroupAlphaChanger : MonoBehaviour
             if (objectsMadeVisible.Contains(obj))
             {
                 canceled = true;
-                Debug.Log("Hello");
                 break;
             }
 

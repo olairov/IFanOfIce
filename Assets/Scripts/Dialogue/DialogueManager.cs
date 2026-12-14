@@ -61,6 +61,7 @@ public class DialogueManager : MonoBehaviour
     public bool CooldownGone => Time.time - CooldownBetweenDialogueUses >= timeWhenDialogueEnded;
 
     private PlayerManager playerScript;
+    private IPlayer playerInterface;
     private InputSystem_Actions input;
 
     private bool dialogueStartedThisFrame = false;
@@ -85,6 +86,7 @@ public class DialogueManager : MonoBehaviour
 
         if (!GameManager.Instance) return;
 
+        playerInterface = GameManager.Instance.PlayerInterface;
         playerScript = GameManager.Instance.playerManagerScript;
     }
 
@@ -127,6 +129,8 @@ public class DialogueManager : MonoBehaviour
 
         if (playerScript)
             playerScript.LockPlayer();
+        if (playerInterface != null)
+            playerInterface.SetVelocity(Vector3.zero);
         input.Player.Disable();
 
         pendingLines.Clear();

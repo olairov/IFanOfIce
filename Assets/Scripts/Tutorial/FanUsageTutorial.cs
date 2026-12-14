@@ -15,6 +15,7 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
     [SerializeField] private float requiredTimeAttracting = 1.5f;
     [SerializeField] private float inputFeedbackFadeTime = 0.5f;
 
+    private bool repelShowed = false;
     private bool attractShowed = false;
     public static bool FanUsageTutorialEnded { get; private set; } = false;
     private float timeRepelling = 0;
@@ -27,14 +28,19 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
             FanUsageTutorialEnded = true;
             return;
         }
-
-        if (repelBtn) MakeVisible(repelBtn, repelButtonAppearDelay);
     }
 
     private void Update()
     {
-        if (FanUsageTutorialEnded)
+        if (!LocomotionTutorial.LocomotionTutorialEnded
+            || FanUsageTutorialEnded)
             return;
+
+        if (repelBtn && !repelShowed)
+        {
+            MakeVisible(repelBtn, repelButtonAppearDelay);
+            repelShowed = true;
+        }
 
         if (fanScript.GetFanState == FanSystem.FanState.Enabled)
         {
