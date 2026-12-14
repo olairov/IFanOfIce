@@ -16,7 +16,7 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
     [SerializeField] private float inputFeedbackFadeTime = 0.5f;
 
     private bool attractShowed = false;
-    private bool tutorialEnded = false;
+    public static bool FanUsageTutorialEnded { get; private set; } = false;
     private float timeRepelling = 0;
     private float timeAttracting = 0;
 
@@ -24,7 +24,8 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
     {
         if (!fanScript || PlayerPrefs.GetInt("FanTutorialDone", 0) == 1)
         {
-            Destroy(gameObject);
+            FanUsageTutorialEnded = true;
+            return;
         }
 
         if (repelBtn) MakeVisible(repelBtn, repelButtonAppearDelay);
@@ -32,7 +33,7 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
 
     private void Update()
     {
-        if (tutorialEnded)
+        if (FanUsageTutorialEnded)
             return;
 
         if (fanScript.GetFanState == FanSystem.FanState.Enabled)
@@ -52,22 +53,22 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
 
         if (fanScript.GetFanState == FanSystem.FanState.Reverse && attractShowed)
         {
-            if (inputFeedback && attractShowed && !tutorialEnded)
+            if (inputFeedback && attractShowed && !FanUsageTutorialEnded)
                 MakeVisible(inputFeedback, timeToAppear: inputFeedbackFadeTime);
 
             if (fanScript.IsDetectingIce)
                 timeAttracting += Time.deltaTime;
         }
-        if (timeAttracting > requiredTimeAttracting && !tutorialEnded)
+        if (timeAttracting > requiredTimeAttracting && !FanUsageTutorialEnded)
         {
             if (attractBtn) MakeInvisible(attractBtn);
             if (inputFeedback)
                 MakeInvisible(inputFeedback, timeToDisappear: inputFeedbackFadeTime);
             PlayerPrefs.SetInt("FanTutorialDone", 1);
-            tutorialEnded = true;
+            FanUsageTutorialEnded = true;
         }
 
-        if (fanScript.GetFanState == FanSystem.FanState.Disabled && !tutorialEnded)
+        if (fanScript.GetFanState == FanSystem.FanState.Disabled && !FanUsageTutorialEnded)
         {
             if (inputFeedback)
                 MakeInvisible(inputFeedback, timeToDisappear: inputFeedbackFadeTime);

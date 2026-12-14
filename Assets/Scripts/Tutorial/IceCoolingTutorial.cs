@@ -56,7 +56,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
         {
             IceCoolingTutorialStarted = true;
             IceCoolingTutorialEnded = true;
-            Destroy(gameObject);
+            return;
         }
 
         if (GameManager.Instance)
@@ -168,6 +168,8 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
                 GameManager.Instance.UnlockGame();
             iceScript.StoppedCooling();
             fanScript.ToggleFan(FanSystem.FanState.Disabled);
+
+            PlayerPrefs.SetInt("FanTutorialDone", 1);
         }
 
         if (endingTutorial)

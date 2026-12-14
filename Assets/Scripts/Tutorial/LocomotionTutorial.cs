@@ -1,0 +1,85 @@
+using UnityEngine;
+
+public class LocomotionTutorial : CanvasGroupAlphaChanger
+{
+    [Header("References")]
+    [SerializeField] private CanvasGroup MovementInput;
+    [SerializeField] private CanvasGroup LookInput;
+    [SerializeField] private CanvasGroup InputFeedback;
+
+    [Header("Settings")]
+    [SerializeField] private float timeToShowMovementInput = 1f;
+    [SerializeField] private float timeToShowLookInput = 1.5f;
+    [SerializeField] private float TimeToUseMovementInput = 2f;
+    [SerializeField] private float TimeToUseLookInput = 1f;
+    [SerializeField] private float InputFeedbackFadeTime = 1f;
+
+    public static bool LocomotionTutorialEnded { get; private set; } = false;
+    private float timeMoving = 0;
+    private bool movingShown = false;
+    private float timeLooking = 0;
+    private float timeWhenEndedWalking;
+
+    private InputSystem_Actions input;
+
+    void Start()
+    {
+        if (PlayerPrefs.GetInt("LocomotionTutorialDone", 0) == 1)
+        {
+            LocomotionTutorialEnded = true;
+            return;
+        }
+
+        if (!MovementInput || !LookInput || !InputFeedback)
+        {
+            Debug.LogWarning("Locomotion Tutorial: Missing References. Destroying Object.");
+            Destroy(gameObject);
+        }
+
+        MakeVisible(MovementInput, delay: timeToShowMovementInput);
+
+        input = InputManager.inputSystem;
+    }
+
+    void Update()
+    {
+        if (LocomotionTutorialEnded)
+            return;
+
+        // Movement Input
+        if (input.Player.Move.IsPressed() && !movingShown &&
+            Time.time > timeToShowMovementInput)
+        {
+            timeMoving += Time.deltaTime;
+            MakeVisible(InputFeedback, timeToAppear: InputFeedbackFadeTime);
+
+            if (timeMoving > TimeToUseMovementInput)
+            {
+                MakeInvisible(MovementInput);
+                MakeVisible(LookInput, delay: timeToShowLookInput);
+                movingShown = true;
+                timeWhenEndedWalking = Time.time;
+            }
+        }
+        else if (!movingShown)
+            MakeInvisible(InputFeedback, timeToDisappear: InputFeedbackFadeTime);
+
+        // Look Input
+        if (input.Player.Look.ReadValue<Vector2>() != Vector2.zero
+            && movingShown && Time.time > timeWhenEndedWalking + timeToShowLookInput)
+        {
+            timeLooking += Time.deltaTime;
+            MakeVisible(InputFeedback, timeToAppear: InputFeedbackFadeTime);
+
+            if (timeLooking > TimeToUseLookInput)
+            {
+                MakeInvisible(LookInput);
+                MakeInvisible(InputFeedback, timeToDisappear: InputFeedbackFadeTime);
+                LocomotionTutorialEnded = true;
+                PlayerPrefs.SetInt("LocomotionTutorialDone", 1);
+            }
+        }
+        else if (movingShown)
+            MakeInvisible(InputFeedback, timeToDisappear: InputFeedbackFadeTime);
+    }
+}
