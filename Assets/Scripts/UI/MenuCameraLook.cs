@@ -7,12 +7,18 @@ public class MenuCameraLook : MonoBehaviour
     public float smoothSpeed = 5f;
 
     private float targetY;
+    private float originalY;
+
+    private void Start()
+    {
+        originalY = transform.localRotation.eulerAngles.y;
+    }
 
     void Update()
     {
         float mouseX = (Input.mousePosition.x / Screen.width) * 2f - 1f;
 
-        targetY = mouseX * maxRotation * PlayerLook.sensitivityMultiplyer;
+        targetY = originalY + mouseX * maxRotation * PlayerLook.sensitivityMultiplyer;
 
         Quaternion targetRotation = Quaternion.Euler(0f, targetY, 0f);
         transform.localRotation = Quaternion.Lerp(
