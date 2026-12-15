@@ -24,7 +24,8 @@ public class LocomotionTutorial : CanvasGroupAlphaChanger
 
     void Start()
     {
-        if (PlayerPrefs.GetInt("LocomotionTutorialDone", 0) == 1)
+        if (PlayerPrefs.GetInt("LocomotionTutorialDone", 0) == 1
+            || LocomotionTutorialEnded)
         {
             LocomotionTutorialEnded = true;
             return;

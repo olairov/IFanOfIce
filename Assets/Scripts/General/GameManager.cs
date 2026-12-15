@@ -149,8 +149,8 @@ public class GameManager : MonoBehaviour
             optionsScript.gameObject.SetActive(true);
         }
         input = InputManager.inputSystem;
-        if (input != null)
-            input.Player.Enable();
+        
+        if (input != null) input.Player.Enable();
     }
 
     #endregion

@@ -11,6 +11,8 @@ public class Kebab : MonoBehaviour
     [SerializeField] private int coinIndex = 0;
     [SerializeField] private bool dontDisappearIfGrabbedBefore = false;
 
+    private float randomStartDeviation;
+
     private void Start()
     {
         if (autoIndex)
@@ -22,13 +24,15 @@ public class Kebab : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        randomStartDeviation = Random.value * 1000;
     }
 
     void Update()
     {
         if (rotatingModel != null)
         {
-            float z = Mathf.PingPong(Time.time, 1f);
+            float z = Mathf.PingPong(Time.time + randomStartDeviation, 1f);
             Vector3 axis = new Vector3(1, 1, z);
             rotatingModel.transform.Rotate(axis, 0.2f);
         }

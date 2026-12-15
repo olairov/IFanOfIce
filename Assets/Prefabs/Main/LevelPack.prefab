@@ -253,10 +253,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocomotionTutorial
   defaultTimeToAppear: 0.5
-  defaultTimeToDisappear: 1.5
-  MovementInput: {fileID: 0}
-  LookInput: {fileID: 0}
-  InputFeedback: {fileID: 0}
+  defaultTimeToDisappear: 1
+  MovementInput: {fileID: 4078471768258990305}
+  LookInput: {fileID: 3384226981616190972}
+  InputFeedback: {fileID: 2733957034131989516}
   timeToShowMovementInput: 1
   timeToShowLookInput: 1.5
   TimeToUseMovementInput: 1.3
@@ -308,10 +308,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FanUsageTutorial
   defaultTimeToAppear: 0.5
   defaultTimeToDisappear: 0.9
-  repelBtn: {fileID: 0}
-  attractBtn: {fileID: 0}
+  repelBtn: {fileID: 5672532596329548986}
+  attractBtn: {fileID: 6979446450376853239}
   fanScript: {fileID: 7046620214218335883}
-  inputFeedback: {fileID: 0}
+  inputFeedback: {fileID: 2733957034131989516}
   repelButtonAppearDelay: 1.5
   attractButtonAppearDelay: 1.7
   requiredTimeRepelling: 1.8
@@ -397,12 +397,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceCoolingTutorial
   defaultTimeToAppear: 0.5
   defaultTimeToDisappear: 1.5
-  Background: {fileID: 0}
-  CoolInput: {fileID: 0}
-  NextInput: {fileID: 0}
-  Thermostat: {fileID: 0}
-  HeatingText: {fileID: 0}
-  CoolingText: {fileID: 0}
+  Background: {fileID: 2070516442018997810}
+  CoolInput: {fileID: 6463633631827790706}
+  NextInput: {fileID: 7473143748200116156}
+  Thermostat: {fileID: 7323680076530316283}
+  HeatingText: {fileID: 7939877431031137081}
+  CoolingText: {fileID: 5629612679263091512}
   canvas: {fileID: 8671179214374015239}
   timeToStartTutorial: 5
   animationsLerpTime: 0.7
@@ -780,8 +780,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceBreakingTutorial
   defaultTimeToAppear: 0.5
   defaultTimeToDisappear: 1.5
-  textBoxAnim: {fileID: 0}
-  textBoxGroup: {fileID: 0}
+  textBoxAnim: {fileID: 4132071119820847815}
+  textBoxGroup: {fileID: 808302303434823482}
   messageAppearTime: 0.2
   timeBeforeDisappearing: 2
   HeatingThreshold: 0.75
@@ -1368,6 +1368,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75862b577dc84a743b8ae6b4981bfce1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSlider
+--- !u!225 &808302303434823482 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 1656322187561389434, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1054676698649424465 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1398697769774639121, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
@@ -1400,6 +1405,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbf58607d83deb84faa85b01a1ab5505, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OptionsController
+--- !u!225 &2070516442018997810 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 103628229772377202, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2668044974506716793 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4092952015159702585, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
@@ -1421,9 +1431,34 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3820090298976391822, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
   m_PrefabInstance: {fileID: 2147050339829619264}
   m_PrefabAsset: {fileID: 0}
+--- !u!225 &3384226981616190972 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 3692083539599925180, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!225 &3863652294812966746 stripped
 CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 2906415648653313306, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &4078471768258990305 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 2689351146608544417, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &4132071119820847815 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2635672458211844231, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &5629612679263091512 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 6047133698207244664, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &5672532596329548986 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 6013212320885446394, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
   m_PrefabInstance: {fileID: 2147050339829619264}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &6320069694330341613 stripped
@@ -1431,9 +1466,29 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5367937873966830253, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
   m_PrefabInstance: {fileID: 2147050339829619264}
   m_PrefabAsset: {fileID: 0}
+--- !u!225 &6463633631827790706 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 4933880730795118898, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!225 &6956929983133002365 stripped
 CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 9025248963376525373, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &6979446450376853239 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 9011741861127118007, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &7323680076530316283 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 8676513241597012411, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &7473143748200116156 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 8826538832419304956, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
   m_PrefabInstance: {fileID: 2147050339829619264}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &7835367934063938744 stripped
@@ -1447,6 +1502,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!225 &7939877431031137081 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 8357491908321057145, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &8671179214374015239 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7322269587975605063, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
