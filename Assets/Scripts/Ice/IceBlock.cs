@@ -161,9 +161,9 @@ public class IceBlock : MonoBehaviour
         if (breakSound)
             breakSound.Play();
 
+        // Disable life-only sounds and particles
         if (myBreakingSound && myBreakingSound.isPlaying)
             myBreakingSound.Stop();
-
         if (meltParticles && meltParticles.ParticlesEnabled)
             meltParticles.DisableParticles();
         if (coolingParticles && coolingParticles.ParticlesEnabled)
@@ -178,6 +178,9 @@ public class IceBlock : MonoBehaviour
 
     private void Won(int tmp)
     {
+        // Disable life-only sounds and particles
+        if (myBreakingSound && myBreakingSound.isPlaying)
+            myBreakingSound.Stop();
         if (meltParticles && meltParticles.ParticlesEnabled)
             meltParticles.DisableParticles();
         if (coolingParticles && coolingParticles.ParticlesEnabled)

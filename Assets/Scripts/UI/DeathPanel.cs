@@ -5,10 +5,11 @@ using UnityEngine.EventSystems;
 
 public class DeathPanel : MonoBehaviour
 {
-    [SerializeField] private float timeBeforePanel = 1.5f;
+    [SerializeField] private float timeBeforePanel = 1f;
     [SerializeField] private Animator deathPanelAnim;
     [SerializeField] private TMP_Text deathReasonText;
     [SerializeField] private MenuSlider menuSlider;
+    [SerializeField] private AudioSource loseSound;
 
     private PlayerManager playerManagerScript;
 
@@ -64,6 +65,8 @@ public class DeathPanel : MonoBehaviour
             if (GameManager.Instance)
                 GameManager.Instance.AddMenu(menuSlider);
         }
+        if (loseSound)
+            loseSound.Play();
     }
 
     void Respawned(Vector3 iceRespawnPos, Vector3 playerRespawnPos)

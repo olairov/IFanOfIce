@@ -10,6 +10,7 @@ public class WinPanel : MonoBehaviour
     [SerializeField] private TMP_Text timeText;
     [SerializeField] private MenuSlider menuSlider;
     [SerializeField] private MenuSlider restartMenu;
+    [SerializeField] private AudioSource winSound;
 
     private PlayerManager playerManagerScript;
 
@@ -56,6 +57,8 @@ public class WinPanel : MonoBehaviour
             if (GameManager.Instance)
                 GameManager.Instance.AddMenu(menuSlider);
         }
+        if (winSound)
+            winSound.Play();
     }
 
     void Respawned(Vector3 iceRespawnPos, Vector3 playerRespawnPos)

@@ -4877,7 +4877,7 @@ AudioSource:
   m_GameObject: {fileID: 375143905349071414}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -4934066421002431175, guid: 66e4d82d7d5a1cf47aa91cc1fbfdaa01, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 72525166ff2d1e74f93558765bbb8c0e, type: 3}
   m_PlayOnAwake: 0
@@ -5145,7 +5145,7 @@ AudioSource:
   m_GameObject: {fileID: 1381573425904729938}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -4934066421002431175, guid: 66e4d82d7d5a1cf47aa91cc1fbfdaa01, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: c497169080d30fe4cabd61c50fb62f7f, type: 3}
   m_PlayOnAwake: 0
@@ -14982,6 +14982,7 @@ MonoBehaviour:
   minSize: 0.15
   yDiePosition: -10
   heightRespawnCorrectionRaycastDistance: 10
+  invulnerableStartTime: 3
   iceMat: {fileID: 2100000, guid: c783c2a59c112a14e8195ee91cd471d3, type: 2}
   coolColor: {r: 1, g: 1, b: 1, a: 1}
   heatedColor: {r: 0.8773585, g: 0.6398811, b: 0.5338644, a: 0.78431374}
