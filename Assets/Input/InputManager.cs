@@ -12,7 +12,7 @@ public class InputManager : MonoBehaviour
     public static InputDevice LastDevice { get; private set; }
     public static event Action<InputKind> Changed;
 
-    public static InputSystem_Actions inputSystem;
+    public static InputSystem_Actions inputSystem { get; private set; }
 
     private void Awake()
     {
@@ -32,6 +32,9 @@ public class InputManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (instance != this)
+            return;
+
         inputSystem.Player.Disable();
         inputSystem.UI.Disable();
     }

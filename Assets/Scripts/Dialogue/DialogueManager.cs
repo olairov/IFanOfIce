@@ -86,7 +86,7 @@ public class DialogueManager : MonoBehaviour
 
         if (!GameManager.Instance) return;
 
-        playerInterface = GameManager.Instance.PlayerInterface;
+        playerInterface = GameManager.Instance.playerInterface;
         playerScript = GameManager.Instance.playerManagerScript;
     }
 

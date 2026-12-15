@@ -25,8 +25,8 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
-        if (optionsMenu)
-            optionsSlider = optionsMenu.GetComponent<MenuSlider>()  ;
+        if (optionsMenu && !optionsSlider)
+            optionsSlider = optionsMenu.GetComponent<MenuSlider>();
     }
 
     public void StartGame()

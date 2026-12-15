@@ -18,8 +18,8 @@ public class GameManager : MonoBehaviour
     public Transform playerTransform { get { return PlayerTransform; } }
     [SerializeField] private PlayerManager PlayerManagerScript;
     public PlayerManager playerManagerScript { get { return PlayerManagerScript; } }
-    [SerializeField] private PlayerMovementController playerInterface;
-    public IPlayer PlayerInterface { get { return playerInterface; } }
+    [SerializeField] private PlayerMovementController PlayerInterface;
+    public IPlayer playerInterface { get { return PlayerInterface; } }
     [SerializeField] private PlayerRunning PlayerRunningScript;
     public PlayerRunning playerRunningScript { get { return PlayerRunningScript; } }
     [SerializeField] private FanSystem FanScript;

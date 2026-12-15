@@ -22,7 +22,8 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
     [SerializeField] private float timeToStartTutorial = 2f;
     [SerializeField] private float animationsLerpTime = 1f;
     [SerializeField] private float thermostatAnimationLerpTime = 0.5f;
-    [SerializeField] private float timeToShowText = 1.5f;
+    [SerializeField] private float timeToShowHeatingText = 3f;
+    [SerializeField] private float timeToShowCoolingText = 2f;
     [SerializeField] private float timeToShowNextInput = 1.5f;
     [SerializeField] private float bigThermostatSizeMultiplier = 3f;
     [SerializeField] private Vector2 bigThermostatMargins = Vector3.zero;
@@ -104,8 +105,8 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
             Thermostat.alpha = 1f;
             MakeVisible(Background, timeToAppear: animationsLerpTime);
-            MakeVisible(HeatingText, delay: timeToShowText, timeToAppear: animationsLerpTime);
-            MakeVisible(CoolInput, delay: timeToShowText + timeToShowNextInput, timeToAppear: animationsLerpTime);
+            MakeVisible(HeatingText, delay: timeToShowHeatingText, timeToAppear: animationsLerpTime);
+            MakeVisible(CoolInput, delay: timeToShowHeatingText + timeToShowNextInput, timeToAppear: animationsLerpTime);
 
             iceScript.StoppedCooling();
             fanScript.ToggleFan(FanSystem.FanState.Disabled);
@@ -136,7 +137,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
         }
 
         // Checking if the player presses continue to show the cooling tutorial.
-        if (Time.unscaledTime > timeWhenTutorialStarted + timeToShowText + timeToShowNextInput
+        if (Time.unscaledTime > timeWhenTutorialStarted + timeToShowHeatingText + timeToShowNextInput
             && input.Player.Attack.WasPressedThisFrame() && !coolingShown)
         {
             coolingShown = true;
@@ -144,8 +145,8 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
             MakeInvisible(HeatingText, timeToDisappear: animationsLerpTime);
             MakeInvisible(CoolInput, timeToDisappear: animationsLerpTime);
-            MakeVisible(CoolingText, delay: timeToShowText, timeToAppear: animationsLerpTime); ;
-            MakeVisible(NextInput, delay: timeToShowText + timeToShowNextInput, timeToAppear: animationsLerpTime);
+            MakeVisible(CoolingText, delay: timeToShowCoolingText, timeToAppear: animationsLerpTime); ;
+            MakeVisible(NextInput, delay: timeToShowCoolingText + timeToShowNextInput, timeToAppear: animationsLerpTime);
 
             iceScript.StartedCooling();
             iceScript.StartedCooling();
@@ -154,7 +155,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
         }
 
         // Checking if the player presses continue to end the tutorial.
-        if (Time.unscaledTime > timeWhenCoolingShown + timeToShowText + timeToShowNextInput
+        if (Time.unscaledTime > timeWhenCoolingShown + timeToShowCoolingText + timeToShowNextInput
             && input.UI.Submit.WasPressedThisFrame() && coolingShown)
         {
             MakeInvisible(Background, timeToDisappear: animationsLerpTime);
