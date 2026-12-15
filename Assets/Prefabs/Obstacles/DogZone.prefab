@@ -71,7 +71,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FollowDog
   barkSound: {fileID: 4237556198449887295}
   dogAnimator: {fileID: 8447194679113277698}
-  moveSpeed: 8
+  moveSpeed: 6
   rotationSpeed: 16
   stopDistance: 0.3
   raycastIgnoredMasks:
