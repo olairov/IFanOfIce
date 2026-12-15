@@ -69,7 +69,8 @@ public class IceBlock : MonoBehaviour
 
     void HeatingLerp()
     {
-        if (GameManager.Instance && GameManager.Instance.IsPaused)
+        if (GameManager.Instance && GameManager.Instance.IsPaused
+            || DialogueManager.Instance.IsOnDialogue())
             return;
 
         // Handle time until the cube starts loosing life.
@@ -91,7 +92,8 @@ public class IceBlock : MonoBehaviour
 
     void LoosingLife()
     {
-        if (!GameManager.Instance || GameManager.Instance.IsPaused)
+        if (!GameManager.Instance || GameManager.Instance.IsPaused
+            || DialogueManager.Instance.IsOnDialogue())
             return;
 
         // Damage if not being cooled

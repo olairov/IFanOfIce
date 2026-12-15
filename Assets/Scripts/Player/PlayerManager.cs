@@ -71,4 +71,14 @@ public class PlayerManager : MonoBehaviour
         if (cameraScript) cameraScript.locked = false;
         if (fanScript) fanScript.CanUseFan = true;
     }
+
+    public void DisableCamera()
+    {
+        cameraScript.gameObject.SetActive(false);
+    }
+
+    public void EnableCamera()
+    {
+        cameraScript.gameObject.SetActive(true);
+    }
 }

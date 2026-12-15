@@ -1257,9 +1257,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8284289357236484898}
     - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
+      propertyPath: PlayerCamera
+      value: 
+      objectReference: {fileID: 1091454978725912498}
+    - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
       propertyPath: optionsScript
       value: 
       objectReference: {fileID: 1989721078759352846}
+    - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
+      propertyPath: PlayerInterface
+      value: 
+      objectReference: {fileID: 1091454978119897499}
     - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
       propertyPath: PlayerTransform
       value: 
@@ -1448,6 +1456,11 @@ MonoBehaviour:
 --- !u!4 &1091454978119897501 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7452446910997790231, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
+  m_PrefabInstance: {fileID: 7514757896841850762}
+  m_PrefabAsset: {fileID: 0}
+--- !u!20 &1091454978725912498 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 7452446911461322808, guid: 5306ef086cdeda047ba51ed762324171, type: 3}
   m_PrefabInstance: {fileID: 7514757896841850762}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &6072097389960083930 stripped

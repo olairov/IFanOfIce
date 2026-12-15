@@ -130,7 +130,10 @@ public class DialogueManager : MonoBehaviour
         if (playerScript)
             playerScript.LockPlayer();
         if (playerInterface != null)
+        {
             playerInterface.SetVelocity(Vector3.zero);
+            playerInterface.BrakeMovement();
+        }
         input.Player.Disable();
 
         pendingLines.Clear();
