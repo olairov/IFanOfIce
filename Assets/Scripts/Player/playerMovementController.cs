@@ -921,7 +921,7 @@ public enum MovementType { Walking, Running, Tired }
 /// </summary>
 public interface IPlayer
 {
-    /// <summary> Check whether the player is GROUNDED and MOVING WITH INPUT. </summary>
+    /// <summary> Check whether the player is moving WITH INPUT. </summary>
     public bool IsMoving();
     /// <summary> Check if the player is grounded. </summary>
     public bool IsGrounded();

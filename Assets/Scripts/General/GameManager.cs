@@ -238,6 +238,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0.5f;
 
         GameLost?.Invoke(endReason);
+        input.Player.Disable();
     }
 
     public void EnterWinZone()
@@ -249,6 +250,7 @@ public class GameManager : MonoBehaviour
 
         int elapsedSeconds = (int)Time.time - secondsWhenStarted;
         GameWon?.Invoke(elapsedSeconds);
+        input.Player.Disable();
     }
 
     #endregion

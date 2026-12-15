@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -9,6 +10,7 @@ public class MenuSlider : MonoBehaviour
     [SerializeField] private float slideSpeed = 2;
     [SerializeField] private float slideDistance = 200;
     [SerializeField] private bool startIn;
+    [SerializeField] private float timeToWaitBeforeSelection = 0.5f;
     [SerializeField] private GameObject startSelectedButton;
 
     private float originalSlidedTransformPos;
@@ -63,14 +65,19 @@ public class MenuSlider : MonoBehaviour
         }
 
         if (startSelectedButton)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(startSelectedButton);
-        }
+            StartCoroutine(StartSelectedButtonDelayed());
 
         if (!canvasGroup) return;
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;
+    }
+
+    private IEnumerator StartSelectedButtonDelayed()
+    {
+        yield return new WaitForSecondsRealtime(timeToWaitBeforeSelection);
+
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(startSelectedButton);
     }
 
     public void SlideOut(bool snapToStart = false, bool skipAnimation = false)

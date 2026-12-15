@@ -1,5 +1,77 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &404351924237348471
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7321667797533670866}
+  - component: {fileID: 741713684469126530}
+  - component: {fileID: 3793312004500988352}
+  m_Layer: 0
+  m_Name: SprintTutorial
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7321667797533670866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 404351924237348471}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 256462891058141150}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &741713684469126530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 404351924237348471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb4844c9bb43b9b488567cd1cf9bcd4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SprintTutorial
+  defaultTimeToAppear: 0.5
+  defaultTimeToDisappear: 1.5
+  SprintInput: {fileID: 1544895553816176116}
+  InputFeedback: {fileID: 2733957034131989516}
+  TimeToUseSprintInput: 1.5
+  InputFeedbackFadeTime: 0.5
+--- !u!65 &3793312004500988352
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 404351924237348471}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 100, y: 50, z: 50}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1144970550643972499
 GameObject:
   m_ObjectHideFlags: 0
@@ -453,6 +525,7 @@ Transform:
   - {fileID: 2503088709147280190}
   - {fileID: 1539218671522404953}
   - {fileID: 1988850070165100992}
+  - {fileID: 7321667797533670866}
   m_Father: {fileID: 5640371530984808484}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2147050339829619264
@@ -1013,6 +1086,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!225 &1544895553816176116 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 629176539738947508, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1790388472725752110 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 365748406568145774, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
@@ -1040,6 +1118,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!225 &2733957034131989516 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 4051882349455162956, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &2938727449984911566 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3820090298976391822, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
