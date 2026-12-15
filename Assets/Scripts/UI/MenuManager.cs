@@ -79,8 +79,19 @@ public class MenuManager : MonoBehaviour
     public void DeleteGame()
     {
         PlayerPrefs.DeleteAll();
-        RestartGame();
+
+        GameManager.currentLevelSceneIndex = firstLevelSceneNum;
+        LocomotionTutorial.LocomotionTutorialEnded = false;
+        FanUsageTutorial.FanUsageTutorialEnded = false;
+        IceCoolingTutorial.IceCoolingTutorialEnded = false;
+        IceCoolingTutorial.IceCoolingTutorialStarted = false;
+        IceBreakingTutorial.IceBreakingTutorialEnded = false;
+        SprintTutorial.SprintTutorialEnded = false;
+
+        //RestartGame();
     }
+
+    /*
 
     // Esta última sección me la ha hecho claudia porque no veía ninguna manera de hacerlo:
     // Reseteo la app del juego para borrar todas las variables estáticas del juego, porque
@@ -120,4 +131,6 @@ public class MenuManager : MonoBehaviour
         }
     }
 #endif
+
+    */
 }

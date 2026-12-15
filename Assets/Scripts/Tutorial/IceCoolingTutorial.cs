@@ -32,8 +32,8 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
     private bool enteredTutorialZone = false;
 
-    public static bool IceCoolingTutorialStarted { get; private set; } = false;
-    public static bool IceCoolingTutorialEnded { get; private set; } = false;
+    public static bool IceCoolingTutorialStarted = false;
+    public static bool IceCoolingTutorialEnded = false;
     private bool coolingShown = false;
     private bool endingTutorial = false;
 

@@ -13,7 +13,7 @@ public class IceBreakingTutorial : CanvasGroupAlphaChanger
     [SerializeField] private float timeBeforeDisappearing = 2f;
     [SerializeField] private float HeatingThreshold = 0.75f;
 
-    public static bool IceBreakingTutorialEnded { get; private set; } = false;
+    public static bool IceBreakingTutorialEnded = false;
     private bool messageShown = false;
 
     void Start()

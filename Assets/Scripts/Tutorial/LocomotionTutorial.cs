@@ -14,7 +14,7 @@ public class LocomotionTutorial : CanvasGroupAlphaChanger
     [SerializeField] private float TimeToUseLookInput = 1f;
     [SerializeField] private float InputFeedbackFadeTime = 1f;
 
-    public static bool LocomotionTutorialEnded { get; private set; } = false;
+    public static bool LocomotionTutorialEnded = false;
     private float timeMoving = 0;
     private bool movingShown = false;
     private float timeLooking = 0;
@@ -49,7 +49,7 @@ public class LocomotionTutorial : CanvasGroupAlphaChanger
 
         // Movement Input
         if (input.Player.Move.IsPressed() && !movingShown &&
-            Time.time > timeToShowMovementInput)
+            Time.timeSinceLevelLoad > timeToShowMovementInput)
         {
             timeMoving += Time.deltaTime;
             MakeVisible(InputFeedback, timeToAppear: InputFeedbackFadeTime);
@@ -59,7 +59,7 @@ public class LocomotionTutorial : CanvasGroupAlphaChanger
                 MakeInvisible(MovementInput);
                 MakeVisible(LookInput, delay: timeToShowLookInput);
                 movingShown = true;
-                timeWhenEndedWalking = Time.time;
+                timeWhenEndedWalking = Time.timeSinceLevelLoad;
             }
         }
         else if (!movingShown)
@@ -67,7 +67,7 @@ public class LocomotionTutorial : CanvasGroupAlphaChanger
 
         // Look Input
         if (input.Player.Look.ReadValue<Vector2>() != Vector2.zero
-            && movingShown && Time.time > timeWhenEndedWalking + timeToShowLookInput)
+            && movingShown && Time.timeSinceLevelLoad > timeWhenEndedWalking + timeToShowLookInput)
         {
             timeLooking += Time.deltaTime;
             MakeVisible(InputFeedback, timeToAppear: InputFeedbackFadeTime);

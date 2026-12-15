@@ -17,9 +17,11 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
 
     private bool repelShowed = false;
     private bool attractShowed = false;
-    public static bool FanUsageTutorialEnded { get; private set; } = false;
+    public static bool FanUsageTutorialEnded = false;
     private float timeRepelling = 0;
     private float timeAttracting = 0;
+
+    private float timeWhenRepellingEnded = 0;
 
     private void Start()
     {
@@ -42,7 +44,8 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
             repelShowed = true;
         }
 
-        if (fanScript.GetFanState == FanSystem.FanState.Enabled)
+        if (fanScript.GetFanState == FanSystem.FanState.Enabled
+            && Time.timeSinceLevelLoad > repelButtonAppearDelay)
         {
             if (inputFeedback && !attractShowed)
                 MakeVisible(inputFeedback, timeToAppear: inputFeedbackFadeTime);
@@ -54,10 +57,15 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
         {
             if (repelBtn) MakeInvisible(repelBtn);
             if (attractBtn) MakeVisible(attractBtn, attractButtonAppearDelay);
+            if (inputFeedback)
+                MakeInvisible(inputFeedback, timeToDisappear: inputFeedbackFadeTime);
+
+            timeWhenRepellingEnded = Time.timeSinceLevelLoad;
             attractShowed = true;
         }
 
-        if (fanScript.GetFanState == FanSystem.FanState.Reverse && attractShowed)
+        if (fanScript.GetFanState == FanSystem.FanState.Reverse && attractShowed
+            && Time.timeSinceLevelLoad > timeWhenRepellingEnded + attractButtonAppearDelay)
         {
             if (inputFeedback && attractShowed && !FanUsageTutorialEnded)
                 MakeVisible(inputFeedback, timeToAppear: inputFeedbackFadeTime);

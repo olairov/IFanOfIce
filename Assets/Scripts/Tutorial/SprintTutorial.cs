@@ -10,7 +10,7 @@ public class SprintTutorial : CanvasGroupAlphaChanger
     [SerializeField] private float TimeToUseSprintInput = 1.5f;
     [SerializeField] private float InputFeedbackFadeTime = 0.5f;
 
-    public static bool SprintTutorialEnded { get; private set; } = false;
+    public static bool SprintTutorialEnded = false;
     private float timeSprinting = 0;
     private bool enteredSprintZone = false;
 
