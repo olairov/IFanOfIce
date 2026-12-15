@@ -1571,8 +1571,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6486764527808690899}
   m_HandleRect: {fileID: 2088233873347863041}
   m_Direction: 2
-  m_Value: 0.5
-  m_Size: 0.76065576
+  m_Value: 0.4999997
+  m_Size: 0.838262
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2469,6 +2469,7 @@ MonoBehaviour:
   slideSpeed: 2
   slideDistance: 200
   startIn: 0
+  timeToWaitBeforeSelection: 0
   startSelectedButton: {fileID: 7861429426145545904}
 --- !u!1 &4457278054011293892
 GameObject:
@@ -3888,7 +3889,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 3817954378507256668}
   m_Direction: 0
   m_MinValue: 0.2
-  m_MaxValue: 2
+  m_MaxValue: 3
   m_WholeNumbers: 0
   m_Value: 1
   m_OnValueChanged:

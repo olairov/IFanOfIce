@@ -3,17 +3,19 @@ using UnityEngine.Events;
 
 public class NPCInteraction : MonoBehaviour, Interactable
 {
-
-    [Header("Datos del NPC")]
+    [Header("Settings")]
     [SerializeField] private string NPCName = "NPC";
     [SerializeField] private DialogueLine[] dialogo, secondDialogue;
     [SerializeField] private Sprite NPCDialoguePicture;
     [SerializeField] private bool imGasStationWorker;
+    [SerializeField] private bool dancing = true;
+
 
     [Header("Refs")]
     [SerializeField] private GameObject WarningSymbol;
     [SerializeField] private AudioSource Sound;
     [SerializeField] private UnityEvent startEventsWhenAlreadyInteracted;
+    [SerializeField] private Animator animator;
 
     private DialogueManager manager;
 
@@ -34,7 +36,11 @@ public class NPCInteraction : MonoBehaviour, Interactable
             startEventsWhenAlreadyInteracted?.Invoke();
         }
 
-        if (WarningSymbol != null) WarningSymbol.SetActive(!introductionDone);
+        if (WarningSymbol != null)
+            WarningSymbol.SetActive(!introductionDone);
+
+        if (animator && dancing)
+            animator.SetBool("dancing", true);
     }
     public void Interact()
     {
