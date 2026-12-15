@@ -198,6 +198,7 @@ MonoBehaviour:
   DialoguePanel: {fileID: 6956929983133002365}
   TalkingCharacterNameText: {fileID: 7835367934063938744}
   DialogueText: {fileID: 1054676698649424465}
+  playerName: Victoria (You)
   PictureNPCImage: {fileID: 319375197446282773}
   PicturePlayerImage: {fileID: 2668044974506716793}
   NPCPicture: {fileID: 6320069694330341613}
@@ -306,7 +307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FanUsageTutorial
   defaultTimeToAppear: 0.5
-  defaultTimeToDisappear: 1.5
+  defaultTimeToDisappear: 0.9
   repelBtn: {fileID: 0}
   attractBtn: {fileID: 0}
   fanScript: {fileID: 7046620214218335883}
@@ -894,11 +895,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2758734568706126784, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
       propertyPath: m_Size
-      value: 0.978711
+      value: 0.9378666
       objectReference: {fileID: 0}
     - target: {fileID: 2758734568706126784, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
       propertyPath: m_Value
-      value: 0.5000023
+      value: 0.50000083
       objectReference: {fileID: 0}
     - target: {fileID: 3792571256509704685, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
       propertyPath: m_AnchorMax.y

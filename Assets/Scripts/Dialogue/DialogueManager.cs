@@ -28,6 +28,7 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private CanvasGroup DialoguePanel;
     [SerializeField] private TextMeshProUGUI TalkingCharacterNameText;
     [SerializeField] private TextMeshProUGUI DialogueText;
+    [SerializeField] private string playerName = "Victoria (You)";
 
     [Header("Talking Character Pictures")]
     [SerializeField] private Image PictureNPCImage;
@@ -172,7 +173,7 @@ public class DialogueManager : MonoBehaviour
         }
         else
         {
-            TalkingCharacterNameText.text = "Victoria";
+            TalkingCharacterNameText.text = playerName;
             AnimatePlayer();
         }
 

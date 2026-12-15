@@ -22,7 +22,10 @@ public class OptionsController : MonoBehaviour
 
     void Start()
     {
-        if (!optionsSliderScript) optionsSliderScript = GetComponent<MenuSlider>();
+        if (!optionsSliderScript)
+            optionsSliderScript = GetComponent<MenuSlider>();
+
+        RefreshSettings();
     }
 
     void RefreshSettings()

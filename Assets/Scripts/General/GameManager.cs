@@ -220,7 +220,7 @@ public class GameManager : MonoBehaviour
         return coins;
     }
 
-    public void AddCoins(int addedCoins)
+    public void AddCoins(int addedCoins = 1)
     {
         coins += addedCoins;
         PlayerPrefs.SetInt("money", coins);
