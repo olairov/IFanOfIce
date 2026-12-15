@@ -301,7 +301,8 @@ MonoBehaviour:
   timeToStartTutorial: 5
   animationsLerpTime: 0.7
   thermostatAnimationLerpTime: 0.25
-  timeToShowText: 1.5
+  timeToShowHeatingText: 3
+  timeToShowCoolingText: 2
   timeToShowNextInput: 3
   bigThermostatSizeMultiplier: 3
   bigThermostatMargins: {x: 180, y: 360}
@@ -682,6 +683,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6314975521971029594, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 8284289357236484898}
     - target: {fileID: 6439699819374880791, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
