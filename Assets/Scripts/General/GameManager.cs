@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -37,6 +38,7 @@ public class GameManager : MonoBehaviour
 
     [Header("ECONOMY")]
     private int coins;
+    public event Action<int> CoinsChanged;
 
     [Header("CHECKPOINT")]
     [SerializeField] private bool AllowPreviousCheckpoints;
@@ -147,6 +149,8 @@ public class GameManager : MonoBehaviour
             optionsScript.gameObject.SetActive(true);
         }
         input = InputManager.inputSystem;
+        if (input != null)
+            input.Player.Enable();
     }
 
     #endregion
@@ -223,7 +227,10 @@ public class GameManager : MonoBehaviour
     public void AddCoins(int addedCoins = 1)
     {
         coins += addedCoins;
+        if (coins < 0) coins = 0;
         PlayerPrefs.SetInt("money", coins);
+
+        CoinsChanged?.Invoke(coins);
     }
 
     #endregion
