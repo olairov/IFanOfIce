@@ -407,7 +407,9 @@ MonoBehaviour:
   ignoredMasks:
     serializedVersion: 2
     m_Bits: 780
+  usedRenderTexture: {fileID: 8400000, guid: 4755a92501ca76b4a8032d4d6d3ca3f8, type: 2}
   canvas: {fileID: 0}
+  playerCam: {fileID: 7452446911461322808}
   interactableIndicator: {fileID: 0}
   interactableCanvasGroup: {fileID: 0}
   interactableMargin: 200
@@ -647,7 +649,7 @@ Camera:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
+  m_TargetTexture: {fileID: 8400000, guid: 4755a92501ca76b4a8032d4d6d3ca3f8, type: 2}
   m_TargetDisplay: 0
   m_TargetEye: 3
   m_HDR: 1

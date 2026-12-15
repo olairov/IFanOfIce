@@ -1,14 +1,17 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InteractionRaycast : MonoBehaviour
 {
     [SerializeField] private float length;
     [SerializeField] private float radius;
     [SerializeField] private LayerMask ignoredMasks;
+    [SerializeField] private RenderTexture usedRenderTexture;
 
     [Header("UI")]
     [SerializeField] private RectTransform canvas;
+    [SerializeField] private Camera playerCam;
     [SerializeField] private RectTransform interactableIndicator;
     [SerializeField] private CanvasGroup interactableCanvasGroup;
     [SerializeField] private float interactableMargin = 200;
@@ -34,7 +37,7 @@ public class InteractionRaycast : MonoBehaviour
 
         if (hit.collider && hit.transform.TryGetComponent<Interactable>(out detectedInteractable))
         {
-            if (!interactableIndicator || !canvas || !interactableCanvasGroup)
+            if (!interactableIndicator || !canvas || !interactableCanvasGroup || !playerCam)
                 return;
 
             if (DialogueManager.Instance && DialogueManager.Instance.IsOnDialogue())
@@ -45,7 +48,12 @@ public class InteractionRaycast : MonoBehaviour
 
             interactableCanvasGroup.alpha = 1;
 
-            Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(Camera.main, hit.transform.position);
+            Vector2 rtPoint = RectTransformUtility.WorldToScreenPoint(playerCam, hit.transform.position);
+
+            // Normalize against the render texture, then expand to the real screen.
+            Vector2 screenPoint = new Vector2(
+                rtPoint.x / usedRenderTexture.width * Screen.width,
+                rtPoint.y / usedRenderTexture.height * Screen.height);
 
             // We convert the screen position to the local UI object's coordinate system,
             // checking if the conversion worked.
