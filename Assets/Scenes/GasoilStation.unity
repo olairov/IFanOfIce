@@ -6005,7 +6005,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00012207031, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &609538259
@@ -13237,8 +13237,8 @@ MonoBehaviour:
   slideSpeed: 2
   slideDistance: 200
   startIn: 0
-  timeToWaitBeforeSelection: 0.5
-  startSelectedButton: {fileID: 0}
+  timeToWaitBeforeSelection: 0
+  startSelectedButton: {fileID: 9084148220122846911}
 --- !u!114 &541102636911821541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15633,27 +15633,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteraction
   NPCName: Gas Station Worker
   dialogo:
-  - lineText: Bienvenida! Necesitas algo?
+  - lineText: Welcome! Do you need something?
     talkingCharacters: 0
     playedEvents:
       m_PersistentCalls:
         m_Calls: []
-  - lineText: "Este ventilador de aqu\xED."
+  - lineText: I'll take this fan.
     talkingCharacters: 1
     playedEvents:
       m_PersistentCalls:
         m_Calls: []
-  - lineText: "\xBFCon el fr\xEDo que hace?"
+  - lineText: With such a cold weather?
     talkingCharacters: 0
     playedEvents:
       m_PersistentCalls:
         m_Calls: []
-  - lineText: "S\xED, \xA1Tengo que empujar un cubo de hielo enorme!"
+  - lineText: Yeah, I've gotta push a huge ice block!
     talkingCharacters: 1
     playedEvents:
       m_PersistentCalls:
         m_Calls: []
-  - lineText: "Ah... \xA1Vale! Aqu\xED tienes."
+  - lineText: Ah... Alright! Here you have it.
     talkingCharacters: 0
     playedEvents:
       m_PersistentCalls:
@@ -15670,7 +15670,7 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-  - lineText: "\xA1Muchas gracias!"
+  - lineText: Thanks!
     talkingCharacters: 1
     playedEvents:
       m_PersistentCalls:
@@ -15712,7 +15712,7 @@ MonoBehaviour:
             m_BoolArgument: 1
           m_CallState: 2
   secondDialogue:
-  - lineText: Gracias por la compra!
+  - lineText: Thanks for the shopping!
     talkingCharacters: 0
     playedEvents:
       m_PersistentCalls:

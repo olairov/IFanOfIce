@@ -10,7 +10,7 @@ public class MenuSlider : MonoBehaviour
     [SerializeField] private float slideSpeed = 2;
     [SerializeField] private float slideDistance = 200;
     [SerializeField] private bool startIn;
-    [SerializeField] private float timeToWaitBeforeSelection = 0.5f;
+    [SerializeField] private float timeToWaitBeforeSelection = 0f;
     [SerializeField] private GameObject startSelectedButton;
 
     private float originalSlidedTransformPos;
