@@ -10,6 +10,7 @@ public class IceBlock : MonoBehaviour
     [SerializeField] private float minSize = 0.15f;
     [SerializeField] private float yDiePosition = -10;
     [SerializeField] private float heightRespawnCorrectionRaycastDistance = 10;
+    [SerializeField] private float invulnerableStartTime = 3f;
 
     [Header("Visuals")]
     [SerializeField] private Material iceMat;
@@ -19,6 +20,7 @@ public class IceBlock : MonoBehaviour
 
     [Header("Sounds")]
     [SerializeField] private AudioSource myBreakingSound;
+    [SerializeField] private AudioSource breakSound;
 
     [Header("References")]
     [SerializeField] private GameObject myMesh;
@@ -74,7 +76,7 @@ public class IceBlock : MonoBehaviour
             return;
 
         // Handle time until the cube starts loosing life.
-        if (IceCoolingTutorial.IceCoolingTutorialStarted)
+        if (IceCoolingTutorial.IceCoolingTutorialStarted && Time.time > invulnerableStartTime)
         {
             if (coolingSources > 0) heatingProcessLerp -= Time.unscaledDeltaTime / timeToStopMelting;
             else heatingProcessLerp += Time.unscaledDeltaTime / timeToStartMelting;
@@ -97,7 +99,8 @@ public class IceBlock : MonoBehaviour
             return;
 
         // Damage if not being cooled
-        if (coolingSources <= 0 && heatingProcessLerp >= 1)
+        if (coolingSources <= 0 && heatingProcessLerp >= 1
+            && Time.time > invulnerableStartTime)
         {
             if (IceCoolingTutorial.IceCoolingTutorialEnded)
                 GameManager.Instance.DamageIceBlock(Time.deltaTime * damagePerSecond);
@@ -107,7 +110,8 @@ public class IceBlock : MonoBehaviour
             if (myBreakingSound && !myBreakingSound.isPlaying)
                 myBreakingSound.Play();
         }
-        else if (myBreakingSound && myBreakingSound.isPlaying) myBreakingSound.Stop();
+        else if (myBreakingSound && myBreakingSound.isPlaying)
+            myBreakingSound.Stop();
     }
 
     void ChangeSize()
@@ -154,6 +158,17 @@ public class IceBlock : MonoBehaviour
         // If the player died and not the ice, the ice doesn't have to do anything
         if (deathReason == GameManager.DeathReason.PlayerDie) return;
 
+        if (breakSound)
+            breakSound.Play();
+
+        if (myBreakingSound && myBreakingSound.isPlaying)
+            myBreakingSound.Stop();
+
+        if (meltParticles && meltParticles.ParticlesEnabled)
+            meltParticles.DisableParticles();
+        if (coolingParticles && coolingParticles.ParticlesEnabled)
+            coolingParticles.DisableParticles();
+
         if (iceDeathParticles)
             Instantiate(iceDeathParticles, transform.position, Quaternion.identity);
 
@@ -163,8 +178,12 @@ public class IceBlock : MonoBehaviour
 
     private void Won(int tmp)
     {
-        // Disable the ice once inside the win zone
+        if (meltParticles && meltParticles.ParticlesEnabled)
+            meltParticles.DisableParticles();
+        if (coolingParticles && coolingParticles.ParticlesEnabled)
+            coolingParticles.DisableParticles();
 
+        // Disable the ice once inside the win zone
         if (myMesh) myMesh.SetActive(false);
         if (myRb) myRb.isKinematic = true;
     }
@@ -198,6 +217,24 @@ public class IceBlock : MonoBehaviour
         myRb.isKinematic = false;
         myRb.linearVelocity = Vector3.zero;
         myRb.angularVelocity = Vector3.zero;
+    }
+
+    public void LockIce()
+    {
+        if (GameManager.Instance && GameManager.Instance.GameOver
+            || GameManager.Instance.IsPaused)
+            return;
+
+        myRb.isKinematic = true;
+    }
+
+    public void UnlockIce()
+    {
+        if (GameManager.Instance && GameManager.Instance.GameOver
+            || GameManager.Instance.IsPaused)
+            return;
+
+        myRb.isKinematic = false;
     }
 
     private void OnDestroy()

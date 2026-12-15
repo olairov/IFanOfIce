@@ -61,6 +61,7 @@ public class DialogueManager : MonoBehaviour
     public bool CooldownGone => Time.time - CooldownBetweenDialogueUses >= timeWhenDialogueEnded;
 
     private PlayerManager playerScript;
+    private IceBlock iceScript;
     private IPlayer playerInterface;
     private InputSystem_Actions input;
 
@@ -88,6 +89,7 @@ public class DialogueManager : MonoBehaviour
 
         playerInterface = GameManager.Instance.playerInterface;
         playerScript = GameManager.Instance.playerManagerScript;
+        iceScript = GameManager.Instance.iceScript;
     }
 
     private void Update()
@@ -129,6 +131,8 @@ public class DialogueManager : MonoBehaviour
 
         if (playerScript)
             playerScript.LockPlayer();
+        if (iceScript)
+            iceScript.LockIce();
         if (playerInterface != null)
         {
             playerInterface.SetVelocity(Vector3.zero);
@@ -259,6 +263,8 @@ public class DialogueManager : MonoBehaviour
 
         if (playerScript)
             playerScript.UnlockPlayer();
+        if (iceScript)
+            iceScript.UnlockIce();
         input.Player.Enable();
 
         NPCPicture.localScale = Vector3.one * NormalScale;

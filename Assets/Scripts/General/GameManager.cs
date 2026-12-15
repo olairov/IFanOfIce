@@ -259,6 +259,7 @@ public class GameManager : MonoBehaviour
 
     private int gameLocksActive = 0;
     private bool gameLocked;
+    public bool GameLocked => gameLocked;
 
     public void LockGame()
     {
