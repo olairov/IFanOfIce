@@ -263,7 +263,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0.5f;
 
         int elapsedSeconds = (int)Time.time - secondsWhenStarted;
-        PlayerPrefs.SetInt("LevelCompleted:" + currentLevelNum, 0);
+        PlayerPrefs.SetInt("LevelCompleted:" + currentLevelNum, 1);
         GameWon?.Invoke(elapsedSeconds);
         input.Player.Disable();
     }

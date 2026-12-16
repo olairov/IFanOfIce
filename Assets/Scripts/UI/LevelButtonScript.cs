@@ -22,6 +22,19 @@ public class LevelButtonScript : MonoBehaviour
 
     void Start()
     {
+        LoadInfo();
+
+        if (MenuManager.Instance)
+            MenuManager.Instance.GameDeleted += LoadInfo;
+    }
+
+    private void OnDestroy()
+    {
+        MenuManager.Instance.GameDeleted -= LoadInfo;
+    }
+
+    private void LoadInfo()
+    {
         levelEnabled =
             PlayerPrefs.GetInt("LevelCompleted:" + (levelIndex - 1), 0) > 0
             || levelIndex <= 1;
@@ -57,19 +70,6 @@ public class LevelButtonScript : MonoBehaviour
             else
                 completedImage.alpha = 0;
         }
-
-        if (MenuManager.Instance)
-            MenuManager.Instance.GameDeleted += ResetCoins;
-    }
-
-    private void OnDestroy()
-    {
-        MenuManager.Instance.GameDeleted -= ResetCoins;
-    }
-
-    private void ResetCoins()
-    {
-        levelCoinsText.text = "0/" + totalCoinsInLevel.ToString();
     }
 
     public void LevelPressed()
