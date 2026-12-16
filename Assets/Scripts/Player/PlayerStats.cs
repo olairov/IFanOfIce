@@ -22,14 +22,14 @@ public class PlayerStats : ScriptableObject
     [SerializeField] public float TiredAcceleration = 5;
     [SerializeField] public float TiredDeceleration = 7;
 
-    [Header("Jumping")]    
+    [Header("Jumping")]
     [SerializeField] public float JumpForce = 6;
     [SerializeField] public float TiredJumpForce = 2;
     [SerializeField] public float SlideJumpForce = 3;
     [SerializeField] public float CoyoteTime = 0.15f;
     [SerializeField] public float JumpBufferingTime = 0.15f;
-                           
-    [Header("Airborne")]   
+    
+    [Header("Airborne")]
     [SerializeField] public float Gravity = -19.614f;
     [SerializeField] public float AirAcceleration = 3f;
     [SerializeField] public float AirDecceleration = 2f;
@@ -63,4 +63,5 @@ public class PlayerStats : ScriptableObject
     [SerializeField] public LayerMask GroundExclusionLayer;
     [SerializeField] public float GrounderDistance = 0.1f;
     [SerializeField] public float GroundSnapForce = 4;
+    [SerializeField] public float SlopeAngleConsideredWall = 75f;
 }

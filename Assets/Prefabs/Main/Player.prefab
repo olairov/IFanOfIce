@@ -163,7 +163,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   playerTransform: {fileID: 7452446910997790231}
   mouseSensitivity: 0.3
-  gamepadSensitivity: 3
+  gamepadSensitivity: 6
   minVerticalLookAngle: -70
   maxVerticalLookAngle: 65
   locked: 0
@@ -511,6 +511,7 @@ MonoBehaviour:
   staminaLostPerSpeed: 0.01
   maxStaminaLostPerSpeed: 0.3
   SlideStaminaLoseSpeed: 5
+  SlideStaminaDrainCooldown: 1
   playerScript: {fileID: 7452446910997790225}
 --- !u!54 &5455029795398927730
 Rigidbody:

@@ -1,5 +1,6 @@
-using UnityEngine;
 using System;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class PlayerMovementController : MonoBehaviour, IPlayer
 {
@@ -865,28 +866,62 @@ public class PlayerMovementController : MonoBehaviour, IPlayer
 
     #region Apply Velocity
 
+    //Normals of steep surfaces hit during the last controller.Move.
+    private List<Vector3> wallNormals = new List<Vector3>();
+
     /// <summary> Apply the velocity processed during the frame
     /// into the Character Controller's movement, together with
     /// the snap force velocity to keep the player grounded. </summary>
     private void ApplyVelocity()
     {
         Vector3 finalVelocity =
-            movementState.movement + movementState.dynamicVelocity;
+        movementState.movement + movementState.dynamicVelocity;
 
-        // We apply the ground snap force (will be 0 if not grounded).
         Vector3 groundSnapForce = Vector3.zero;
         if (groundState.grounded) groundSnapForce = Vector3.down * stats.GroundSnapForce;
-
         finalVelocity += groundSnapForce;
 
-        Debug.DrawRay(
-            transform.position,
-            finalVelocity,
-            Color.red,
-            0.03f);
+        Debug.DrawRay(transform.position, finalVelocity, Color.red, 0.03f);
 
-        // Applying the final movement to the controller.
+        // Clear the detected wall normals to allow the controller to detect the next ones
+        wallNormals.Clear();
         controller.Move(finalVelocity * Time.deltaTime);
+
+        CancelVelocityIntoWalls();
+    }
+
+    /// <summary> Called by the CharacterController during Move(). </summary>
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        // Only steep surfaces count as walls (ignore floors and walkable slopes).
+        if (Vector3.Angle(transform.up, hit.normal) < stats.SlopeAngleConsideredWall)
+            return;
+
+        wallNormals.Add(hit.normal);
+    }
+
+    /// <summary> Removes the part of the stored horizontal velocity that points
+    /// into a wall we just hit, so it doesn't keep "charging" against it. </summary>
+    private void CancelVelocityIntoWalls()
+    {
+        foreach (Vector3 normal in wallNormals)
+        {
+            // Horizontal direction the wall faces (points away from the wall).
+            Vector3 wallDir = Vector3.ProjectOnPlane(normal, Vector3.up);
+            if (wallDir.sqrMagnitude < 0.0001f) continue; // ceiling or near-flat
+            wallDir.Normalize();
+
+            // Stored input-driven velocity.
+            float into = Vector3.Dot(movementState.flatMovement, wallDir);
+            if (into < 0f)
+                movementState.flatMovement -= wallDir * into;
+
+            // Dynamic (knockback, jump pushes...) horizontal velocity.
+            Vector3 dyn = movementState.dynamicVelocity;
+            float dynInto = Vector3.Dot(new Vector3(dyn.x, 0, dyn.z), wallDir);
+            if (dynInto < 0f)
+                movementState.dynamicVelocity -= wallDir * dynInto;
+        }
     }
 
     #endregion

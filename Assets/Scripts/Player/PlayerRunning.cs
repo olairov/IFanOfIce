@@ -4,16 +4,17 @@ using System;
 public class PlayerRunning : MonoBehaviour
 {
     [Header("General Stats")]
-    [SerializeField] private float stamina = 1;
+    [SerializeField] private float stamina = 1f;
     [SerializeField] private bool infiniteStamina = false;
-    [SerializeField] private float secondsToLoseStamina = 3;
-    [SerializeField] private float secondsToWinStamina = 5;
-    [SerializeField] private float secondsToStartRecoveringStamina = 1;
+    [SerializeField] private float secondsToLoseStamina = 3f;
+    [SerializeField] private float secondsToWinStamina = 5f;
+    [SerializeField] private float secondsToStartRecoveringStamina = 1f;
 
     [Header("Slide Stamina")]
-    [SerializeField] private float staminaLostPerSpeed = 1;
+    [SerializeField] private float staminaLostPerSpeed = 1f;
     [SerializeField] private float maxStaminaLostPerSpeed = 0.3f;
-    [SerializeField] private float SlideStaminaLoseSpeed = 1;
+    [SerializeField] private float SlideStaminaLoseSpeed = 1f;
+    [SerializeField] private float SlideStaminaDrainCooldown = 1f;
     private float slideStaminaLeftToLose;
 
     [SerializeField] private MonoBehaviour playerScript;
@@ -22,6 +23,7 @@ public class PlayerRunning : MonoBehaviour
     private InputSystem_Actions input;
 
     private float momentWhenStoppedRunning;
+    private float momentWhenStartedSliding;
     private bool running = false, tired = false;
 
     public float Stamina { get { return stamina; } }
@@ -114,11 +116,16 @@ public class PlayerRunning : MonoBehaviour
 
     private void Slide(float startSlideSpeed)
     {
+        if (Time.time < momentWhenStartedSliding + SlideStaminaDrainCooldown)
+            return;
+
         slideStaminaLeftToLose += Mathf.Min(
             startSlideSpeed * staminaLostPerSpeed,
             maxStaminaLostPerSpeed);
 
         StartedWastingStamina?.Invoke();
+
+        momentWhenStartedSliding = Time.time;
     }
 
     public void RechargeStamina()
