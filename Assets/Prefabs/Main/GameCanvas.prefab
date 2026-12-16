@@ -8101,6 +8101,7 @@ MonoBehaviour:
   rectTransform: {fileID: 0}
   canvasGroup: {fileID: 0}
   canvas: {fileID: 0}
+  attentionGrabber: {fileID: 4685403471155265695}
   edgePadding: 90
   spriteRotationOffset: 0
   hideWhenTargetVisible: 1

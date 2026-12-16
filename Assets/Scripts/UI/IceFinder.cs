@@ -8,11 +8,14 @@ public class OffScreenArrowIndicator : MonoBehaviour
     [SerializeField] private RectTransform rectTransform;
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField]  private Canvas canvas;
+    [SerializeField] private Animator attentionGrabber;
 
     [Header("Settings")]
     [SerializeField] private float edgePadding = 60f;
     [SerializeField] private float spriteRotationOffset = 0f;
     [SerializeField] private bool hideWhenTargetVisible = true;
+
+    private bool arrowVisibleBefore = false;
 
     private void Awake()
     {
@@ -39,10 +42,20 @@ public class OffScreenArrowIndicator : MonoBehaviour
 
         if (isOnScreen && hideWhenTargetVisible)
         {
-            canvasGroup.alpha = 0f;
+            if (arrowVisibleBefore)
+            {
+                canvasGroup.alpha = 0f;
+                attentionGrabber.SetBool("enabled", false);
+                arrowVisibleBefore = false;
+            }
             return;
         }
-        canvasGroup.alpha = 1f;
+
+        if (!arrowVisibleBefore)
+        {
+            canvasGroup.alpha = 1f;
+            attentionGrabber.SetBool("enabled", true);
+        }
 
         // Direction in camera space: x = right, y = up. Works in front of AND behind the camera.
         Vector3 local = worldCamera.transform.InverseTransformPoint(target.position);
@@ -63,6 +76,8 @@ public class OffScreenArrowIndicator : MonoBehaviour
 
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f + spriteRotationOffset;
         rectTransform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+        arrowVisibleBefore = !isOnScreen;
     }
 
     private void SetUIPosition(Vector2 screenPoint)
