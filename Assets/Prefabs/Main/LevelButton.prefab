@@ -586,6 +586,7 @@ GameObject:
   - component: {fileID: 5093237709593732795}
   - component: {fileID: 64588430888545787}
   - component: {fileID: 2613873823572138456}
+  - component: {fileID: 5898081908452060815}
   m_Layer: 5
   m_Name: LevelButton
   m_TagString: Untagged
@@ -633,10 +634,12 @@ MonoBehaviour:
   levelIndex: 1
   levelName: Small Town
   totalCoinsInLevel: 10
+  disabledAlpha: 0.5
   levelNumberText: {fileID: 5587003877572628087}
   levelNameText: {fileID: 436541817739990433}
   levelCoinsText: {fileID: 7729158282816238608}
   completedImage: {fileID: 4132081784074785435}
+  levelGroup: {fileID: 5898081908452060815}
 --- !u!114 &64588430888545787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -710,6 +713,18 @@ MonoBehaviour:
   pressedSizeMultiplier: 0.8
   pressedSizeChangeSpeed: 30
   submitPressDuration: 0.2
+--- !u!225 &5898081908452060815
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7872649714558566367}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &8205688101603649867
 GameObject:
   m_ObjectHideFlags: 0

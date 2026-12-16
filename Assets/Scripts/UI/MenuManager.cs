@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,6 +15,8 @@ public class MenuManager : MonoBehaviour
     [Header("Levels")]
     [SerializeField] private int gasoilStationSceneNum = 1;
     [SerializeField] private int firstLevelSceneBuildNum = 2;
+
+    public event Action GameDeleted;
 
     private void Awake()
     {
@@ -67,8 +70,13 @@ public class MenuManager : MonoBehaviour
     public void LoadGame(int levelNum)
     {
         int loadedScene = levelNum;
-        int selectedLevel = firstLevelSceneBuildNum + levelNum - 1;
-        GameManager.currentLevelSceneIndex = selectedLevel;
+        int selectedSceneIndex = firstLevelSceneBuildNum + levelNum - 1;
+
+        // The scene doesn't exist
+        if (selectedSceneIndex >= SceneManager.sceneCountInBuildSettings)
+            return;
+
+        GameManager.currentLevelSceneIndex = selectedSceneIndex;
         GameManager.currentLevelNum = levelNum;
 
         if (PlayerPrefs.GetInt("GasStationIntroductionDone", 0) == 0)
@@ -77,7 +85,7 @@ public class MenuManager : MonoBehaviour
         }
         else
         {
-            loadedScene = selectedLevel;
+            loadedScene = selectedSceneIndex;
         }
         SceneManager.LoadScene(loadedScene);
     }
@@ -94,5 +102,7 @@ public class MenuManager : MonoBehaviour
         IceCoolingTutorial.IceCoolingTutorialStarted = false;
         IceBreakingTutorial.IceBreakingTutorialEnded = false;
         SprintTutorial.SprintTutorialEnded = false;
+
+        GameDeleted?.Invoke();
     }
 }
