@@ -54,7 +54,7 @@ public class InputManager : MonoBehaviour
         InputKind kind;
         if (device is Keyboard || device is Mouse) kind = InputKind.KeyboardMouse;
         else if (device is Gamepad || device is Joystick) kind = InputKind.Gamepad;
-        else return; // touch, pen, etc.: ignore (or add your own case)
+        else return;
 
         if (kind == Current) return;
 

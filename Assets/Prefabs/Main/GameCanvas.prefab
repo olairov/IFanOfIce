@@ -10413,6 +10413,7 @@ RectTransform:
   - {fileID: 9078719163307683445}
   - {fileID: 7320804460041619609}
   - {fileID: 4753503306752283609}
+  - {fileID: 3820090298976391822}
   - {fileID: 6291106594540304985}
   - {fileID: 2556210303738579870}
   - {fileID: 4366324740520312613}
@@ -10420,7 +10421,6 @@ RectTransform:
   - {fileID: 7060910586216455061}
   - {fileID: 9139153116756230914}
   - {fileID: 2096403233376838349}
-  - {fileID: 3820090298976391822}
   - {fileID: 4688347850307334812}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -12855,11 +12855,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1111764712275947502, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
       propertyPath: m_Size
-      value: 0.89071256
+      value: 0.838262
       objectReference: {fileID: 0}
     - target: {fileID: 1111764712275947502, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
       propertyPath: m_Value
-      value: 0.5000005
+      value: 0.4999997
       objectReference: {fileID: 0}
     - target: {fileID: 2088233873347863041, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
       propertyPath: m_AnchorMax.x

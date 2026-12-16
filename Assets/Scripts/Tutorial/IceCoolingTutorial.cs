@@ -12,6 +12,9 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
     [SerializeField] private CanvasGroup HeatingText;
     [SerializeField] private CanvasGroup CoolingText;
     [SerializeField] private RectTransform canvas;
+    [SerializeField] private RenderTexture usedRenderTexture;
+    
+    private Camera playerCam;
     private RectTransform thermostatRect;
     private FanSystem fanScript;
     private IceBlock iceScript;
@@ -66,12 +69,14 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
             iceScript = GameManager.Instance.iceScript;
             playerTransform = GameManager.Instance.playerTransform;
             playerManager = GameManager.Instance.playerManagerScript;
+            playerCam = GameManager.Instance.playerCamera;
         }
 
         thermostatRect = Thermostat.GetComponent<RectTransform>();
 
         if (!fanScript || !iceScript || !Background || !Thermostat || !NextInput || !CoolInput
-            || !canvas || !CoolingText || !HeatingText || !thermostatRect || !playerTransform)
+            || !canvas || !CoolingText || !HeatingText || !thermostatRect || !playerTransform
+            || !usedRenderTexture || !playerCam)
         {
             Debug.LogWarning("Ice Cooling Tutorial: Missing References. Destroying Object.");
             Destroy(gameObject);
@@ -207,7 +212,12 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
     private Vector2 WorldToAnchoredPos(Vector3 targetPos, Vector2 offset)
     {
-        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(Camera.main, targetPos);
+        Vector2 rtPoint = RectTransformUtility.WorldToScreenPoint(playerCam, targetPos);
+
+        // Normalize against the render texture, then expand to the real screen.
+        Vector2 screenPoint = new Vector2(
+            rtPoint.x / usedRenderTexture.width * Screen.width,
+            rtPoint.y / usedRenderTexture.height * Screen.height);
 
         // We convert the screen position to the local UI object's coordinate system,
         // checking if the conversion worked.

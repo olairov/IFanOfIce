@@ -36,16 +36,17 @@ public class PlayerLook : MonoBehaviour
     void Update()
     {
         if (Time.timeScale <= 0 || locked) return;
-
         // Get Look Input
-        Vector2 lookInput = input.Player.Look.ReadValue<Vector2>() * mouseSensitivity;
+        Vector2 lookInput = input.Player.Look.ReadValue<Vector2>();
 
         // Check whether to apply keyboard or controller sensitivity
-        bool usingController = input.Player.Look.activeControl?.device is Gamepad;
+        bool usingController = InputManager.Current == InputKind.Gamepad;
         float sensitivity = usingController
-            ? gamepadSensitivity * sensitivityMultiplyer
+            ? gamepadSensitivity * sensitivityMultiplyer * Time.deltaTime
             : mouseSensitivity * sensitivityMultiplyer;
         lookInput *= sensitivity;
+
+        Debug.Log(sensitivityMultiplyer + " - Controller: " + usingController);
 
         // Applying Vertical Camera Rotation - Max and Min are inverted because in euler, rotating upwards is negative.
         xRotation = Mathf.Clamp(xRotation - lookInput.y, -maxVerticalLookAngle, -minVerticalLookAngle);

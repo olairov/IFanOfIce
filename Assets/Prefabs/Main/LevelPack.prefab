@@ -507,6 +507,7 @@ MonoBehaviour:
   HeatingText: {fileID: 7939877431031137081}
   CoolingText: {fileID: 5629612679263091512}
   canvas: {fileID: 8671179214374015239}
+  usedRenderTexture: {fileID: 8400000, guid: 4755a92501ca76b4a8032d4d6d3ca3f8, type: 2}
   timeToStartTutorial: 5
   animationsLerpTime: 0.7
   thermostatAnimationLerpTime: 0.25
@@ -1071,11 +1072,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2758734568706126784, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
       propertyPath: m_Size
-      value: 0.9378666
+      value: 0.838262
       objectReference: {fileID: 0}
     - target: {fileID: 2758734568706126784, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
       propertyPath: m_Value
-      value: 0.50000083
+      value: 0.4999997
       objectReference: {fileID: 0}
     - target: {fileID: 3792571256509704685, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
       propertyPath: m_AnchorMax.y

@@ -14978,7 +14978,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timeToStartMelting: 2
   timeToStopMelting: 0.5
-  damagePerSecond: 0.05
+  damagePerSecond: 0.03
   minSize: 0.15
   yDiePosition: -10
   heightRespawnCorrectionRaycastDistance: 10

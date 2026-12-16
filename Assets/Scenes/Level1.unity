@@ -8079,7 +8079,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8854113894220450591, guid: fb06a042af93fa94f906486b55dc262c, type: 3}
       propertyPath: dialogo.Array.data[1].lineText
-      value: C'mon, throw the ice into drink so it's nice and cold!
+      value: C'mon, throw the ice into the drink so it's nice and cold!
       objectReference: {fileID: 0}
     - target: {fileID: 8854113894220450591, guid: fb06a042af93fa94f906486b55dc262c, type: 3}
       propertyPath: dialogo.Array.data[2].lineText
@@ -8097,7 +8097,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8854113894220450591, guid: fb06a042af93fa94f906486b55dc262c, type: 3}
       propertyPath: secondDialogue.Array.data[0].lineText
-      value: C'mon, throw the ice into drink so it's nice and cold!
+      value: C'mon, throw the ice into the drink so it's nice and cold!
       objectReference: {fileID: 0}
     - target: {fileID: 8854113894220450591, guid: fb06a042af93fa94f906486b55dc262c, type: 3}
       propertyPath: secondDialogue.Array.data[1].lineText
@@ -19053,7 +19053,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e0d3b822c1867d64b86e5bdcc28780bb, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.4
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -19780,7 +19780,7 @@ MonoBehaviour:
           w: -0.70710677
     - Position:
         x: -105.660164
-        y: -31.41
+        y: -31.460001
         z: 265.37253
       TangentIn:
         x: 0
@@ -19792,13 +19792,13 @@ MonoBehaviour:
         z: 22.871872
       Rotation:
         value:
-          x: 0.00043857412
+          x: 0.0004385756
           y: 0.7117801
-          z: 0.00013184923
+          z: 0.00013184862
           w: -0.7024023
     - Position:
         x: -155.90016
-        y: -31.32
+        y: -31.48
         z: 312.7925
       TangentIn:
         x: 0
@@ -19811,27 +19811,27 @@ MonoBehaviour:
       Rotation:
         value:
           x: -0.0005222877
-          y: -0.00000008313578
-          z: -0.0001591762
+          y: -0.00000008313612
+          z: -0.00015917666
           w: 0.99999994
     - Position:
         x: -157.92017
-        y: -31.34
+        y: -31.44
         z: 452.5425
       TangentIn:
         x: -0
         y: -0
-        z: -13.97646
+        z: -13.976461
       TangentOut:
         x: 0
         y: 0
-        z: 13.97646
+        z: 13.976461
       Rotation:
         value:
-          x: 0.000071523384
-          y: -0.007226641
-          z: 0.000004014399
-          w: 0.99997395
+          x: -0.00014311574
+          y: -0.00722664
+          z: 0.0000024633014
+          w: 0.9999739
     m_MetaData:
     - Mode: 4
       Tension: 0.5

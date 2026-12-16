@@ -9899,8 +9899,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d03d9462b0ec24429641015a117540c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaycastPusher
-  pushForce: 1800
-  playerPushForce: 100
+  pushForce: 1400
+  playerPushForce: 8
   rayDistance: 10
   castRadius: 1.2
   pushOrigin: {x: 0.3, y: 0.6, z: -0.5}

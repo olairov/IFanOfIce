@@ -72,6 +72,7 @@ public class IceBlock : MonoBehaviour
     void HeatingLerp()
     {
         if (GameManager.Instance && GameManager.Instance.IsPaused
+            || GameManager.Instance.GameOver
             || DialogueManager.Instance.IsOnDialogue())
             return;
 
@@ -95,6 +96,7 @@ public class IceBlock : MonoBehaviour
     void LoosingLife()
     {
         if (!GameManager.Instance || GameManager.Instance.IsPaused
+            || GameManager.Instance.GameOver
             || DialogueManager.Instance.IsOnDialogue())
             return;
 
