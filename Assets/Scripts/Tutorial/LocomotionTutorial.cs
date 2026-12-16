@@ -38,6 +38,8 @@ public class LocomotionTutorial : CanvasGroupAlphaChanger
         }
 
         MakeVisible(MovementInput, delay: timeToShowMovementInput);
+        if (MovementInput.TryGetComponent<Animator>(out Animator anim))
+            anim.SetBool("enabled", true);
 
         input = InputManager.inputSystem;
     }
@@ -57,7 +59,12 @@ public class LocomotionTutorial : CanvasGroupAlphaChanger
             if (timeMoving > TimeToUseMovementInput)
             {
                 MakeInvisible(MovementInput);
+                if (MovementInput.TryGetComponent<Animator>(out Animator anim1))
+                    anim1.SetBool("enabled", false);
                 MakeVisible(LookInput, delay: timeToShowLookInput);
+                if (LookInput.TryGetComponent<Animator>(out Animator anim2))
+                    anim2.SetBool("enabled", true);
+
                 movingShown = true;
                 timeWhenEndedWalking = Time.timeSinceLevelLoad;
             }
@@ -76,6 +83,9 @@ public class LocomotionTutorial : CanvasGroupAlphaChanger
             {
                 MakeInvisible(LookInput);
                 MakeInvisible(InputFeedback, timeToDisappear: InputFeedbackFadeTime);
+                if (LookInput.TryGetComponent<Animator>(out Animator anim))
+                    anim.SetBool("enabled", false);
+
                 LocomotionTutorialEnded = true;
                 PlayerPrefs.SetInt("LocomotionTutorialDone", 1);
             }

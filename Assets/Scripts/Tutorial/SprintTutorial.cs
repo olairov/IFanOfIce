@@ -50,6 +50,9 @@ public class SprintTutorial : CanvasGroupAlphaChanger
             {
                 MakeInvisible(SprintInput);
                 MakeInvisible(InputFeedback, timeToDisappear: InputFeedbackFadeTime);
+                if (SprintInput.TryGetComponent<Animator>(out Animator anim))
+                    anim.SetBool("enabled", false);
+
                 SprintTutorialEnded = true;
                 PlayerPrefs.SetInt("SprintTutorialDone", 1);
             }
@@ -64,6 +67,8 @@ public class SprintTutorial : CanvasGroupAlphaChanger
             return;
 
         MakeVisible(SprintInput);
+        if (SprintInput.TryGetComponent<Animator>(out Animator anim))
+            anim.SetBool("enabled", true);
         enteredSprintZone = true;
     }
 }

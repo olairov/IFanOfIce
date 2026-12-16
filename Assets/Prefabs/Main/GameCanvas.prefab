@@ -1692,6 +1692,7 @@ GameObject:
   - component: {fileID: 5640247341726422809}
   - component: {fileID: 6013212320885446394}
   - component: {fileID: 7395073846704332457}
+  - component: {fileID: 4879322025802112132}
   m_Layer: 5
   m_Name: FanPush
   m_TagString: Untagged
@@ -1747,6 +1748,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIDisplayedInputChanger
   keyboarDisplay: {fileID: 5939046987388989877}
   gamepadDisplay: {fileID: 4689008964552857882}
+--- !u!95 &4879322025802112132
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1379808925469037767}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7be37dc078699184f9e3667341787a1a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1406842215374397709
 GameObject:
   m_ObjectHideFlags: 0
@@ -2634,6 +2657,91 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &2134726945193119985
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7729476642769969820}
+  - component: {fileID: 5354881564600515210}
+  - component: {fileID: 3438063424915102800}
+  - component: {fileID: 7865676970837184962}
+  m_Layer: 5
+  m_Name: InputFeedback2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7729476642769969820
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134726945193119985}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9078719163307683445}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 600, y: 260}
+  m_SizeDelta: {x: 500, y: 500}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5354881564600515210
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134726945193119985}
+  m_CullTransparentMesh: 1
+--- !u!114 &3438063424915102800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134726945193119985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.37534595, g: 1, b: 0.28773582, a: 0.6666667}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 2800000, guid: da53ca1bb1663fb4cb8f5e059ddc8bb9, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!225 &7865676970837184962
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134726945193119985}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &2170590209786041668
 GameObject:
   m_ObjectHideFlags: 0
@@ -2645,6 +2753,7 @@ GameObject:
   - component: {fileID: 7709208949775673809}
   - component: {fileID: 3692083539599925180}
   - component: {fileID: 8970198783839291579}
+  - component: {fileID: 6620422896736156645}
   m_Layer: 5
   m_Name: Look
   m_TagString: Untagged
@@ -2700,6 +2809,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIDisplayedInputChanger
   keyboarDisplay: {fileID: 6870817407622086191}
   gamepadDisplay: {fileID: 3959830138249477438}
+--- !u!95 &6620422896736156645
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2170590209786041668}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7be37dc078699184f9e3667341787a1a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2206267368193440690
 GameObject:
   m_ObjectHideFlags: 0
@@ -4321,6 +4452,7 @@ GameObject:
   - component: {fileID: 7476987435913713244}
   - component: {fileID: 4933880730795118898}
   - component: {fileID: 4056381046186367154}
+  - component: {fileID: 1178745980654630614}
   m_Layer: 5
   m_Name: CoolInput
   m_TagString: Untagged
@@ -4376,6 +4508,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIDisplayedInputChanger
   keyboarDisplay: {fileID: 7078063328639082988}
   gamepadDisplay: {fileID: 942331196703948891}
+--- !u!95 &1178745980654630614
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3045753004460270627}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7be37dc078699184f9e3667341787a1a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3328417022136173371
 GameObject:
   m_ObjectHideFlags: 0
@@ -7208,6 +7362,7 @@ GameObject:
   - component: {fileID: 1385674459558666794}
   - component: {fileID: 2689351146608544417}
   - component: {fileID: 4442242819631838178}
+  - component: {fileID: 7502080769224104993}
   m_Layer: 5
   m_Name: Movement
   m_TagString: Untagged
@@ -7263,6 +7418,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIDisplayedInputChanger
   keyboarDisplay: {fileID: 4665523844110724803}
   gamepadDisplay: {fileID: 5883437552447630681}
+--- !u!95 &7502080769224104993
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5036715828393587423}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7be37dc078699184f9e3667341787a1a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5049896200292289303
 GameObject:
   m_ObjectHideFlags: 0
@@ -7986,6 +8163,7 @@ GameObject:
   - component: {fileID: 1618090340725916171}
   - component: {fileID: 8826538832419304956}
   - component: {fileID: 2605776168596879562}
+  - component: {fileID: 3970367053205598934}
   m_Layer: 5
   m_Name: InteractionIndicator
   m_TagString: Untagged
@@ -8041,6 +8219,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIDisplayedInputChanger
   keyboarDisplay: {fileID: 451001430223464072}
   gamepadDisplay: {fileID: 5760742009636249984}
+--- !u!95 &3970367053205598934
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5770778141095272807}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7be37dc078699184f9e3667341787a1a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5883437552447630681
 GameObject:
   m_ObjectHideFlags: 0
@@ -9160,6 +9360,7 @@ GameObject:
   - component: {fileID: 7159869150795309227}
   - component: {fileID: 9011741861127118007}
   - component: {fileID: 8295526890515082481}
+  - component: {fileID: 299714271988339449}
   m_Layer: 5
   m_Name: FanPull
   m_TagString: Untagged
@@ -9215,6 +9416,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIDisplayedInputChanger
   keyboarDisplay: {fileID: 2390786710553144622}
   gamepadDisplay: {fileID: 2415358103510878047}
+--- !u!95 &299714271988339449
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6566170190718590457}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7be37dc078699184f9e3667341787a1a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6692693834326665286
 GameObject:
   m_ObjectHideFlags: 0
@@ -12176,6 +12399,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4166151941855985021}
+  - {fileID: 7729476642769969820}
   - {fileID: 4944302687717684888}
   - {fileID: 2427517409614541110}
   - {fileID: 7476987435913713244}
@@ -12715,6 +12939,7 @@ GameObject:
   - component: {fileID: 7388452230443391830}
   - component: {fileID: 629176539738947508}
   - component: {fileID: 1616966909653035173}
+  - component: {fileID: 5139793408614783205}
   m_Layer: 5
   m_Name: Sprint
   m_TagString: Untagged
@@ -12770,6 +12995,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIDisplayedInputChanger
   keyboarDisplay: {fileID: 378940540912144617}
   gamepadDisplay: {fileID: 2129073867904449496}
+--- !u!95 &5139793408614783205
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9116336637355707202}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7be37dc078699184f9e3667341787a1a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &9218084922016206716
 GameObject:
   m_ObjectHideFlags: 0
@@ -12855,11 +13102,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1111764712275947502, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
       propertyPath: m_Size
-      value: 0.838262
+      value: 0.80947584
       objectReference: {fileID: 0}
     - target: {fileID: 1111764712275947502, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
       propertyPath: m_Value
-      value: 0.4999997
+      value: 0.49999973
       objectReference: {fileID: 0}
     - target: {fileID: 2088233873347863041, guid: 81ce14f004118e34e88fe883b2c6335f, type: 3}
       propertyPath: m_AnchorMax.x

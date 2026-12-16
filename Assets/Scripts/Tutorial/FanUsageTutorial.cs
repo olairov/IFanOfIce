@@ -41,6 +41,8 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
         if (repelBtn && !repelShowed)
         {
             MakeVisible(repelBtn, repelButtonAppearDelay);
+            if (repelBtn.TryGetComponent<Animator>(out Animator anim))
+                anim.SetBool("enabled", true);
             repelShowed = true;
         }
 
@@ -57,6 +59,10 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
         {
             if (repelBtn) MakeInvisible(repelBtn);
             if (attractBtn) MakeVisible(attractBtn, attractButtonAppearDelay);
+            if (attractBtn.TryGetComponent<Animator>(out Animator anim))
+                anim.SetBool("enabled", true);
+            if (repelBtn.TryGetComponent<Animator>(out Animator anim1))
+                anim1.SetBool("enabled", false);
             if (inputFeedback)
                 MakeInvisible(inputFeedback, timeToDisappear: inputFeedbackFadeTime);
 
@@ -78,6 +84,10 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
             if (attractBtn) MakeInvisible(attractBtn);
             if (inputFeedback)
                 MakeInvisible(inputFeedback, timeToDisappear: inputFeedbackFadeTime);
+
+            if (attractBtn.TryGetComponent<Animator>(out Animator anim))
+                anim.SetBool("enabled", false);
+
             PlayerPrefs.SetInt("FanTutorialDone", 1);
             FanUsageTutorialEnded = true;
         }

@@ -48,8 +48,8 @@ MonoBehaviour:
   defaultTimeToAppear: 0.5
   defaultTimeToDisappear: 1.5
   SprintInput: {fileID: 1544895553816176116}
-  InputFeedback: {fileID: 2733957034131989516}
-  TimeToUseSprintInput: 1.5
+  InputFeedback: {fileID: 8134527250014243714}
+  TimeToUseSprintInput: 0.8
   InputFeedbackFadeTime: 0.5
 --- !u!65 &3793312004500988352
 BoxCollider:
@@ -417,8 +417,8 @@ MonoBehaviour:
   inputFeedback: {fileID: 2733957034131989516}
   repelButtonAppearDelay: 1.5
   attractButtonAppearDelay: 1.7
-  requiredTimeRepelling: 1.8
-  requiredTimeAttracting: 1.8
+  requiredTimeRepelling: 1.6
+  requiredTimeAttracting: 1.2
   inputFeedbackFadeTime: 0.25
 --- !u!1 &4926223253599031550
 GameObject:
@@ -1682,6 +1682,11 @@ MonoBehaviour:
 --- !u!225 &7939877431031137081 stripped
 CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 8357491908321057145, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+  m_PrefabInstance: {fileID: 2147050339829619264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &8134527250014243714 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 7865676970837184962, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
   m_PrefabInstance: {fileID: 2147050339829619264}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &8671179214374015239 stripped

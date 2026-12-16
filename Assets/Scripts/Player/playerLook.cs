@@ -46,8 +46,6 @@ public class PlayerLook : MonoBehaviour
             : mouseSensitivity * sensitivityMultiplyer;
         lookInput *= sensitivity;
 
-        Debug.Log(sensitivityMultiplyer + " - Controller: " + usingController);
-
         // Applying Vertical Camera Rotation - Max and Min are inverted because in euler, rotating upwards is negative.
         xRotation = Mathf.Clamp(xRotation - lookInput.y, -maxVerticalLookAngle, -minVerticalLookAngle);
         transform.localEulerAngles = new Vector3(xRotation, 0, 0);

@@ -112,6 +112,8 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
             MakeVisible(Background, timeToAppear: animationsLerpTime);
             MakeVisible(HeatingText, delay: timeToShowHeatingText, timeToAppear: animationsLerpTime);
             MakeVisible(CoolInput, delay: timeToShowHeatingText + timeToShowNextInput, timeToAppear: animationsLerpTime);
+            if (CoolInput.TryGetComponent<Animator>(out Animator anim))
+                anim.SetBool("enabled", true);
 
             iceScript.StoppedCooling();
             fanScript.ToggleFan(FanSystem.FanState.Disabled);
@@ -152,6 +154,10 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
             MakeInvisible(CoolInput, timeToDisappear: animationsLerpTime);
             MakeVisible(CoolingText, delay: timeToShowCoolingText, timeToAppear: animationsLerpTime); ;
             MakeVisible(NextInput, delay: timeToShowCoolingText + timeToShowNextInput, timeToAppear: animationsLerpTime);
+            if (CoolInput.TryGetComponent<Animator>(out Animator anim1))
+                anim1.SetBool("enabled", false);
+            if (NextInput.TryGetComponent<Animator>(out Animator anim2))
+                anim2.SetBool("enabled", true);
 
             iceScript.StartedCooling();
             iceScript.StartedCooling();
@@ -166,6 +172,8 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
             MakeInvisible(Background, timeToDisappear: animationsLerpTime);
             MakeInvisible(CoolingText, timeToDisappear: animationsLerpTime);
             MakeInvisible(NextInput, timeToDisappear: animationsLerpTime);
+            if (NextInput.TryGetComponent<Animator>(out Animator anim))
+                anim.SetBool("enabled", false);
 
             timeWhenStartedEndingTutorial = Time.unscaledTime;
             endingTutorial = true;

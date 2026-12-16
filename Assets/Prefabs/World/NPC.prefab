@@ -68,8 +68,8 @@ MonoBehaviour:
   secondDialogue: []
   NPCDialoguePicture: {fileID: 21300000, guid: 4c31fb89b31ff6c4c8cc62b1ff06d77f, type: 3}
   imGasStationWorker: 0
-  animate: 1
-  WarningSymbol: {fileID: 4297483027456782850}
+  dancing: 1
+  WarningSymbol: {fileID: 2324831707425743387}
   Sound: {fileID: 8914508635406938729}
   startEventsWhenAlreadyInteracted:
     m_PersistentCalls:
