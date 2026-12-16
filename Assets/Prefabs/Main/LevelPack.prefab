@@ -1889,6 +1889,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1091454978119897499}
     - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
+      propertyPath: MusicAudioSource
+      value: 
+      objectReference: {fileID: 8586683397902482352}
+    - target: {fileID: 6340408795844387752, guid: 6a3004b835b71f3468905c00870012fb, type: 3}
       propertyPath: PlayerManagerScript
       value: 
       objectReference: {fileID: 6072097389960083930}

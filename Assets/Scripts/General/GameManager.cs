@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
     public FanSystem fanScript { get { return FanScript; } }
     [SerializeField] private IceBlock IceScript;
     public IceBlock iceScript { get { return IceScript; } }
+    [SerializeField] private AudioSource MusicAudioSource;
+    public AudioSource musicAudioSource { get { return MusicAudioSource; } }
 
     [Header("LIFE")]
     private float maxLife = 1;
