@@ -31,6 +31,7 @@ public class IceBlock : MonoBehaviour
     private float heatingProcessLerp = 0;
     public float HeatingProcessLerp { get { return heatingProcessLerp; } }
     public float TotalTimeToStartMelting { get { return timeToStartMelting; } }
+    public bool GettingCooled => coolingSources > 0;
 
     private Vector3 originalSize;
     private FanSystem fanScript;
@@ -79,7 +80,7 @@ public class IceBlock : MonoBehaviour
         // Handle time until the cube starts loosing life.
         if (IceCoolingTutorial.IceCoolingTutorialStarted && Time.time > invulnerableStartTime)
         {
-            if (coolingSources > 0) heatingProcessLerp -= Time.unscaledDeltaTime / timeToStopMelting;
+            if (GettingCooled) heatingProcessLerp -= Time.unscaledDeltaTime / timeToStopMelting;
             else heatingProcessLerp += Time.unscaledDeltaTime / timeToStartMelting;
             heatingProcessLerp = Mathf.Clamp01(heatingProcessLerp);
         }
@@ -101,7 +102,7 @@ public class IceBlock : MonoBehaviour
             return;
 
         // Damage if not being cooled
-        if (coolingSources <= 0 && heatingProcessLerp >= 1
+        if (!GettingCooled && heatingProcessLerp >= 1
             && Time.time > invulnerableStartTime)
         {
             if (IceCoolingTutorial.IceCoolingTutorialEnded)
@@ -139,9 +140,7 @@ public class IceBlock : MonoBehaviour
     public void StartedCooling()
     {
         coolingSources++;
-        if (coolingSources <= 0)
-            return;
-
+        Debug.Log(coolingSources);
         if (coolingParticles) coolingParticles.EnableParticles();
         if (meltParticles) meltParticles.DisableParticles();
     }
@@ -151,6 +150,9 @@ public class IceBlock : MonoBehaviour
         coolingSources--;
         if (coolingSources > 0)
             return;
+        
+        if(coolingSources < 0)
+            coolingSources = 0;
 
         if (coolingParticles) coolingParticles.DisableParticles();
     }

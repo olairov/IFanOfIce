@@ -115,6 +115,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
             if (CoolInput.TryGetComponent<Animator>(out Animator anim))
                 anim.SetBool("enabled", true);
 
+            
             iceScript.StoppedCooling();
             fanScript.ToggleFan(FanSystem.FanState.Disabled);
 
@@ -159,8 +160,8 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
             if (NextInput.TryGetComponent<Animator>(out Animator anim2))
                 anim2.SetBool("enabled", true);
 
-            iceScript.StartedCooling();
-            iceScript.StartedCooling();
+            if (!iceScript.GettingCooled)
+                iceScript.StartedCooling();
             fanScript.ToggleFan(FanSystem.FanState.Enabled);
             input.Player.Disable();
         }
