@@ -77,6 +77,7 @@ public class GameManager : MonoBehaviour
     }
     private int secondsWhenStarted;
     public static int currentLevelSceneIndex = 2;
+    public static int currentLevelNum = 1;
 
     [Header("UI")]
     [SerializeField] private OptionsController optionsScript;
@@ -118,28 +119,28 @@ public class GameManager : MonoBehaviour
 
     public void InitStats()
     {
-        if (PlayerPrefs.HasKey("CheckpointIdx:" + currentLevelSceneIndex))
+        if (PlayerPrefs.HasKey("CheckpointIdx:" + currentLevelNum))
         {
-            currentCheckpointIdx = PlayerPrefs.GetInt("CheckpointIdx:" + currentLevelSceneIndex);
+            currentCheckpointIdx = PlayerPrefs.GetInt("CheckpointIdx:" + currentLevelNum);
         }
         else
         {
             currentCheckpointIdx = -1;
-            PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelSceneIndex, 0);
+            PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelNum, 0);
         }
 
-        if (PlayerPrefs.HasKey("IceBlockLife:" + currentLevelSceneIndex))
+        if (PlayerPrefs.HasKey("IceBlockLife:" + currentLevelNum))
         {
-            iceBlockLife = PlayerPrefs.GetFloat("IceBlockLife:" + currentLevelSceneIndex);
+            iceBlockLife = PlayerPrefs.GetFloat("IceBlockLife:" + currentLevelNum);
         }
         else
         {
             iceBlockLife = maxLife;
-            PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelSceneIndex, iceBlockLife);
+            PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelNum, iceBlockLife);
         }
         iceBlockLifeWhenCheckpoint = iceBlockLife;
 
-        coins = PlayerPrefs.GetInt("money", 0);
+        coins = PlayerPrefs.GetInt("Money", 0);
         secondsWhenStarted = (int)Time.time;
         gameOver = dead = false;
     }
@@ -210,8 +211,8 @@ public class GameManager : MonoBehaviour
 
         if (!falseCheckpoint)
         {
-            PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelSceneIndex, currentCheckpointIdx);
-            PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelSceneIndex, iceBlockLife);
+            PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelNum, currentCheckpointIdx);
+            PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelNum, iceBlockLife);
         }
 
         Checkpoint?.Invoke();
@@ -230,7 +231,11 @@ public class GameManager : MonoBehaviour
     {
         coins += addedCoins;
         if (coins < 0) coins = 0;
-        PlayerPrefs.SetInt("money", coins);
+        PlayerPrefs.SetInt("Money", coins);
+
+        int coinsInThisLevel = addedCoins +
+            PlayerPrefs.GetInt("MoneyInLevel:" + currentLevelNum, 0);
+        PlayerPrefs.SetInt("MoneyInLevel:" + currentLevelNum, coinsInThisLevel);
 
         CoinsChanged?.Invoke(coins);
     }
@@ -258,6 +263,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0.5f;
 
         int elapsedSeconds = (int)Time.time - secondsWhenStarted;
+        PlayerPrefs.SetInt("LevelCompleted:" + currentLevelNum, 0);
         GameWon?.Invoke(elapsedSeconds);
         input.Player.Disable();
     }
@@ -370,8 +376,8 @@ public class GameManager : MonoBehaviour
     public void Restart()
     {
         input.Player.Enable();
-        PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelSceneIndex, 0);
-        PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelSceneIndex, maxLife);
+        PlayerPrefs.SetInt("CheckpointIdx:" + currentLevelNum, 0);
+        PlayerPrefs.SetFloat("IceBlockLife:" + currentLevelNum, maxLife);
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }

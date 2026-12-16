@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -36,6 +37,28 @@ public class UIFeedback : MonoBehaviour,
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
+    }
+
+    private void Start()
+    {
+        InputManager.Changed += InputMethodChanged;
+    }
+
+    private void OnDestroy()
+    {
+        InputManager.Changed -= InputMethodChanged;
+    }
+
+    private void InputMethodChanged(InputKind inputKind)
+    {
+        if (inputKind == InputKind.Gamepad)
+        {
+            hovered = false;
+        }
+        else if (inputKind == InputKind.KeyboardMouse)
+        {
+            OnDeselect(null);
+        }
     }
 
     private void LateUpdate()

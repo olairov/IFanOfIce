@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -36,6 +37,22 @@ public class MenuSlider : MonoBehaviour
             canvasGroup.interactable = false;
             canvasGroup.blocksRaycasts = false;
         }
+
+        InputManager.Changed += InputMethodChanged;
+    }
+
+    private void OnDestroy()
+    {
+        InputManager.Changed -= InputMethodChanged;
+    }
+
+    private void InputMethodChanged(InputKind inputKind)
+    {
+        if (inputKind == InputKind.KeyboardMouse || !startSelectedButton)
+            return;
+
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(startSelectedButton);
     }
 
     void Update()
@@ -64,8 +81,10 @@ public class MenuSlider : MonoBehaviour
             if (snapToStart) slideLerpValue = 0;
         }
 
-        if (startSelectedButton)
+        if (startSelectedButton && InputManager.Current == InputKind.Gamepad)
+        {
             StartCoroutine(StartSelectedButtonDelayed());
+        }
 
         if (!canvasGroup) return;
         canvasGroup.interactable = true;

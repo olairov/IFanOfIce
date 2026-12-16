@@ -6,14 +6,14 @@ public class MenuManager : MonoBehaviour
     static public MenuManager Instance;
 
     public MenuSlider mainMenuSlider;
-    public GameObject levelMenu;
+    public MenuSlider levelMenu;
 
     public OptionsController optionsMenu;
     public MenuSlider optionsSlider;
 
     [Header("Levels")]
     [SerializeField] private int gasoilStationSceneNum = 1;
-    [SerializeField] private int firstLevelSceneNum = 2;
+    [SerializeField] private int firstLevelSceneBuildNum = 2;
 
     private void Awake()
     {
@@ -32,13 +32,18 @@ public class MenuManager : MonoBehaviour
     public void StartGame()
     {
         if (mainMenuSlider) mainMenuSlider.SlideOut();
-        if (levelMenu) levelMenu.SetActive(true);
-        else LoadGame(1);
+        
+        if (levelMenu) levelMenu.SlideIn();
+        else
+        {
+            LoadGame(1);
+            Debug.Log("tf");
+        }
     }
 
     public void CloseLevelSelector()
     {
-        if (levelMenu) levelMenu.SetActive(false);
+        if (levelMenu) levelMenu.SlideOut();
         if (mainMenuSlider) mainMenuSlider.SlideIn();
     }
 
@@ -62,8 +67,9 @@ public class MenuManager : MonoBehaviour
     public void LoadGame(int levelNum)
     {
         int loadedScene = levelNum;
-        int selectedLevel = firstLevelSceneNum + levelNum - 1;
+        int selectedLevel = firstLevelSceneBuildNum + levelNum - 1;
         GameManager.currentLevelSceneIndex = selectedLevel;
+        GameManager.currentLevelNum = levelNum;
 
         if (PlayerPrefs.GetInt("GasStationIntroductionDone", 0) == 0)
         {
@@ -80,57 +86,13 @@ public class MenuManager : MonoBehaviour
     {
         PlayerPrefs.DeleteAll();
 
-        GameManager.currentLevelSceneIndex = firstLevelSceneNum;
+        GameManager.currentLevelSceneIndex = firstLevelSceneBuildNum;
+        GameManager.currentLevelNum = 1;
         LocomotionTutorial.LocomotionTutorialEnded = false;
         FanUsageTutorial.FanUsageTutorialEnded = false;
         IceCoolingTutorial.IceCoolingTutorialEnded = false;
         IceCoolingTutorial.IceCoolingTutorialStarted = false;
         IceBreakingTutorial.IceBreakingTutorialEnded = false;
         SprintTutorial.SprintTutorialEnded = false;
-
-        //RestartGame();
     }
-
-    /*
-
-    // Esta última sección me la ha hecho claudia porque no veía ninguna manera de hacerlo:
-    // Reseteo la app del juego para borrar todas las variables estáticas del juego, porque
-    // si no, no se resetea del todo:
-
-    public static void RestartGame()
-    {
-#if UNITY_EDITOR
-        Debug.LogWarning("AppRestarter: real restart is not possible in the editor, using fallback.");
-        RestartFallback();
-#elif UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX
-        RestartDesktop();
-#else
-        RestartFallback();
-#endif
-    }
-
-    private static void RestartFallback()
-    {
-        Debug.LogError("AppRestarter: The app could not be restarted.");
-        SceneManager.LoadScene(0);
-    }
-
-#if !UNITY_EDITOR && (UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX)
-    private static void RestartDesktop()
-    {
-        try
-        {
-            string exePath = Process.GetCurrentProcess().MainModule.FileName;
-            Process.Start(exePath);
-            Application.Quit();
-        }
-        catch (System.Exception e)
-        {
-            Debug.LogError("AppRestarter: restart failed: " + e.Message);
-            Fallback();
-        }
-    }
-#endif
-
-    */
 }

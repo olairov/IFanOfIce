@@ -18,7 +18,7 @@ public class Kebab : MonoBehaviour
         if (autoIndex)
             coinIndex = transform.GetSiblingIndex();
 
-        if (PlayerPrefs.GetInt("CoinGrabbed:" + GameManager.currentLevelSceneIndex
+        if (PlayerPrefs.GetInt("CoinGrabbed:" + GameManager.currentLevelNum
             + ":" + coinIndex, 0) == 1
             && !dontDisappearIfGrabbedBefore)
         {
@@ -44,7 +44,7 @@ public class Kebab : MonoBehaviour
             return;
 
         GameManager.Instance.AddCoins();
-        PlayerPrefs.SetInt("CoinGrabbed:" + GameManager.currentLevelSceneIndex
+        PlayerPrefs.SetInt("CoinGrabbed:" + GameManager.currentLevelNum
             + ":" + coinIndex, 1);
 
         if (grabParticles)

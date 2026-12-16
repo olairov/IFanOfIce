@@ -25,7 +25,7 @@ public class Checkpoint : MonoBehaviour
         if (!GameManager.Instance) return;
 
         int savedCheckpoint = Mathf.Max(0,
-            PlayerPrefs.GetInt("CheckpointIdx:" + GameManager.currentLevelSceneIndex, 0));
+            PlayerPrefs.GetInt("CheckpointIdx:" + GameManager.currentLevelNum, 0));
 
         if (GameManager.Instance.StartFromFirstCheckpoint && checkpointIndex == 0
             || forceStartingCheckpoint)
