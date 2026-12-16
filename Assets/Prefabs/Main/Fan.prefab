@@ -30055,7 +30055,7 @@ MonoBehaviour:
   reverseWindParticles: {fileID: 5111910201433799194}
   detectionLength: 5
   detectionRadius: 0.5
-  slopeForceMultiplier: 0
+  slopeForceMultiplier: 1
   forceMultiplierWhenSlowSpeed: 2
   slowSpeedHelperMaxSpeed: 2
   mobableMask:

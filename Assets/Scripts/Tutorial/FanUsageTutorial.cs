@@ -57,10 +57,10 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
         }
         if (timeRepelling > requiredTimeRepelling && !attractShowed)
         {
-            if (repelBtn) MakeInvisible(repelBtn);
             if (attractBtn) MakeVisible(attractBtn, attractButtonAppearDelay);
             if (attractBtn.TryGetComponent<Animator>(out Animator anim))
                 anim.SetBool("enabled", true);
+            if (repelBtn) MakeInvisible(repelBtn);
             if (repelBtn.TryGetComponent<Animator>(out Animator anim1))
                 anim1.SetBool("enabled", false);
             if (inputFeedback)
@@ -97,5 +97,25 @@ public class FanUsageTutorial : CanvasGroupAlphaChanger
             if (inputFeedback)
                 MakeInvisible(inputFeedback, timeToDisappear: inputFeedbackFadeTime);
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("IceBlock"))
+            return;
+
+        if (repelBtn) MakeInvisible(repelBtn);
+        if (repelBtn.TryGetComponent<Animator>(out Animator anim1))
+            anim1.SetBool("enabled", false);
+
+        if (attractBtn) MakeInvisible(attractBtn);
+        if (attractBtn.TryGetComponent<Animator>(out Animator anim))
+            anim.SetBool("enabled", false);
+
+        if (inputFeedback)
+            MakeInvisible(inputFeedback, timeToDisappear: inputFeedbackFadeTime);
+
+        PlayerPrefs.SetInt("FanTutorialDone", 1);
+        FanUsageTutorialEnded = true;
     }
 }

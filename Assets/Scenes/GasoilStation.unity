@@ -12011,17 +12011,7 @@ MonoBehaviour:
     playedEvents:
       m_PersistentCalls:
         m_Calls: []
-  - lineText: With such a cold weather?
-    talkingCharacters: 0
-    playedEvents:
-      m_PersistentCalls:
-        m_Calls: []
-  - lineText: Yeah, I've gotta push a huge ice block!
-    talkingCharacters: 1
-    playedEvents:
-      m_PersistentCalls:
-        m_Calls: []
-  - lineText: Ah... Alright! Here you have it.
+  - lineText: Alright! Here you have it.
     talkingCharacters: 0
     playedEvents:
       m_PersistentCalls:
