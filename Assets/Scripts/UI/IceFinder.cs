@@ -30,36 +30,29 @@ public class OffScreenArrowIndicator : MonoBehaviour
 
     private void LateUpdate()
     {
-        Vector3 screenPos = worldCamera.WorldToScreenPoint(target.position);
-        bool isBehindCamera = screenPos.z < 0f;
-
-        // Targets behind the camera get mirrored, so the arrow points the right way.
-        if (isBehindCamera)
-        {
-            screenPos.x = Screen.width - screenPos.x;
-            screenPos.y = Screen.height - screenPos.y;
-        }
+        Vector3 viewPos = worldCamera.WorldToViewportPoint(target.position);
+        bool isBehindCamera = viewPos.z < 0f;
 
         bool isOnScreen = !isBehindCamera
-            && screenPos.x >= 0f && screenPos.x <= Screen.width
-            && screenPos.y >= 0f && screenPos.y <= Screen.height;
+            && viewPos.x >= 0f && viewPos.x <= 1f
+            && viewPos.y >= 0f && viewPos.y <= 1f;
 
         if (isOnScreen && hideWhenTargetVisible)
         {
             canvasGroup.alpha = 0f;
             return;
         }
-
         canvasGroup.alpha = 1f;
 
-        // Direction from screen center towards the target.
-        Vector2 center = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
-        Vector2 dir = (Vector2)screenPos - center;
+        // Direction in camera space: x = right, y = up. Works in front of AND behind the camera.
+        Vector3 local = worldCamera.transform.InverseTransformPoint(target.position);
+        Vector2 dir = new Vector2(local.x, local.y);
 
-        // Target exactly behind the camera: pick a default direction.
+        // Target directly ahead/behind: pick a default direction.
         if (dir.sqrMagnitude < 0.0001f) dir = Vector2.down;
+        dir.Normalize();
 
-        // Scale the direction so it ends on the padded screen rectangle.
+        Vector2 center = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
         float halfW = center.x - edgePadding;
         float halfH = center.y - edgePadding;
         float scaleX = Mathf.Abs(dir.x) > 0.0001f ? halfW / Mathf.Abs(dir.x) : float.MaxValue;
@@ -68,7 +61,6 @@ public class OffScreenArrowIndicator : MonoBehaviour
 
         SetUIPosition(edgePos);
 
-        // Rotate to point along the direction (sprite assumed to point up).
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f + spriteRotationOffset;
         rectTransform.rotation = Quaternion.Euler(0f, 0f, angle);
     }

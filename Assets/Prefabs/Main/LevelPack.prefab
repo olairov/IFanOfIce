@@ -1252,6 +1252,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 8284289357236484898}
+    - target: {fileID: 6314975521971029594, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
+      propertyPath: worldCamera
+      value: 
+      objectReference: {fileID: 1091454978725912498}
     - target: {fileID: 6439699819374880791, guid: 17cd5032c7f76244f9d9c9b14ddac446, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
