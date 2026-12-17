@@ -178,11 +178,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kebab
   velocity: 500
-  rotatingModel: {fileID: 0}
+  rotatingModel: {fileID: 5560939003000677357}
   grabParticles: {fileID: 8160834268113939866, guid: b720666ef53dfb143a142ffb6e0ed5b5, type: 3}
   autoIndex: 1
   coinIndex: 0
   dontDisappearIfGrabbedBefore: 0
+  iceLifeRestored: 0.05
 --- !u!135 &7794858830673089682
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -9985,5 +9986,10 @@ PrefabInstance:
 --- !u!4 &5073230367956678999 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 16b304bc0ad8ed540beedade9a8ea047, type: 3}
+  m_PrefabInstance: {fileID: 4750459085503422140}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5560939003000677357 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 16b304bc0ad8ed540beedade9a8ea047, type: 3}
   m_PrefabInstance: {fileID: 4750459085503422140}
   m_PrefabAsset: {fileID: 0}

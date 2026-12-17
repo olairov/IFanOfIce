@@ -10,7 +10,9 @@ public class MenuManager : MonoBehaviour
     public MenuSlider levelMenu;
 
     public OptionsController optionsMenu;
+    public CreditsManager creditsMenu;
     public MenuSlider optionsSlider;
+    public MenuSlider creditsSlider;
 
     [Header("Levels")]
     [SerializeField] private int gasoilStationSceneNum = 1;
@@ -40,7 +42,6 @@ public class MenuManager : MonoBehaviour
         else
         {
             LoadGame(1);
-            Debug.Log("tf");
         }
     }
 
@@ -60,6 +61,19 @@ public class MenuManager : MonoBehaviour
     {
         if (mainMenuSlider) mainMenuSlider.SlideIn();
         if (optionsSlider) optionsSlider.SlideOut();
+    }
+
+    public void OpenCredits()
+    {
+        if (mainMenuSlider) mainMenuSlider.SlideOut();
+        if (creditsSlider) creditsSlider.SlideIn();
+        if (creditsMenu) creditsMenu.ResetText();
+    }
+
+    public void CloseCredits()
+    {
+        if (mainMenuSlider) mainMenuSlider.SlideIn();
+        if (creditsSlider) creditsSlider.SlideOut();
     }
 
     public void CloseGame()

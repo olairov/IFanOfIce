@@ -10,6 +10,7 @@ public class LevelButtonScript : MonoBehaviour
     [SerializeField] private string levelName = "LevelName";
     [SerializeField] private int totalCoinsInLevel = 10;
     [SerializeField] private float disabledAlpha = 0.5f;
+    [SerializeField] private bool WIP = false;
 
     [Header("References")]
     [SerializeField] private TMP_Text levelNumberText;
@@ -35,7 +36,7 @@ public class LevelButtonScript : MonoBehaviour
 
     private void LoadInfo()
     {
-        levelEnabled =
+        levelEnabled = !WIP &&
             PlayerPrefs.GetInt("LevelCompleted:" + (levelIndex - 1), 0) > 0
             || levelIndex <= 1;
 

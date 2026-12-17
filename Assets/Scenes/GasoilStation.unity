@@ -10701,6 +10701,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3408555954314897028, guid: a21b95207175464488aa454844eb790d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4695815690401214982, guid: a21b95207175464488aa454844eb790d, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -10786,6 +10790,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5912870717202290803, guid: a21b95207175464488aa454844eb790d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5970539141583771843, guid: a21b95207175464488aa454844eb790d, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}

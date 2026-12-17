@@ -54,10 +54,12 @@ public class UIFeedback : MonoBehaviour,
         if (inputKind == InputKind.Gamepad)
         {
             hovered = false;
+            navSelected = EventSystem.current != null &&
+                          EventSystem.current.currentSelectedGameObject == gameObject;
         }
-        else if (inputKind == InputKind.KeyboardMouse)
+        else
         {
-            OnDeselect(null);
+            navSelected = false;
         }
     }
 

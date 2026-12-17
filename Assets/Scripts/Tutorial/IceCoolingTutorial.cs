@@ -168,7 +168,7 @@ public class IceCoolingTutorial : CanvasGroupAlphaChanger
 
         // Checking if the player presses continue to end the tutorial.
         if (Time.unscaledTime > timeWhenCoolingShown + timeToShowCoolingText + timeToShowNextInput
-            && input.UI.Submit.WasPressedThisFrame() && coolingShown)
+            && input.UI.Submit.WasPressedThisFrame() && coolingShown && !endingTutorial)
         {
             MakeInvisible(Background, timeToDisappear: animationsLerpTime);
             MakeInvisible(CoolingText, timeToDisappear: animationsLerpTime);

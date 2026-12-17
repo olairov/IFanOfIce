@@ -51,8 +51,18 @@ public class MenuSlider : MonoBehaviour
         if (inputKind == InputKind.KeyboardMouse || !startSelectedButton)
             return;
 
-        EventSystem.current.SetSelectedGameObject(null);
-        EventSystem.current.SetSelectedGameObject(startSelectedButton);
+        // If not the active menu, ignore this.
+        if (canvasGroup && !canvasGroup.interactable) return;
+        if (!startSelectedButton.activeInHierarchy) return;
+
+        var es = EventSystem.current;
+        var current = es.currentSelectedGameObject;
+
+        // If this menu has something selected, ignore it.
+        if (current && current.activeInHierarchy && current.transform.IsChildOf(transform))
+            return;
+
+        es.SetSelectedGameObject(startSelectedButton);
     }
 
     void Update()
