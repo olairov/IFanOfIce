@@ -10,6 +10,7 @@ public class Kebab : MonoBehaviour
     [SerializeField] private bool autoIndex = true;
     [SerializeField] private int coinIndex = 0;
     [SerializeField] private bool dontDisappearIfGrabbedBefore = false;
+    [SerializeField] private float iceLifeRestored = 0.05f;
 
     private float randomStartDeviation;
 
@@ -43,7 +44,7 @@ public class Kebab : MonoBehaviour
         if (!other.CompareTag("IceBlock"))
             return;
 
-        GameManager.Instance.AddCoins();
+        GameManager.Instance.AddCoins(lifeAdded: iceLifeRestored);
         PlayerPrefs.SetInt("CoinGrabbed:" + GameManager.currentLevelNum
             + ":" + coinIndex, 1);
 

@@ -227,11 +227,16 @@ public class GameManager : MonoBehaviour
         return coins;
     }
 
-    public void AddCoins(int addedCoins = 1)
+    public void AddCoins(int addedCoins = 1, float lifeAdded = 0)
     {
+        if (gameOver)
+            return;
+
         coins += addedCoins;
         if (coins < 0) coins = 0;
         PlayerPrefs.SetInt("Money", coins);
+
+        DamageIceBlock(-lifeAdded);
 
         int coinsInThisLevel = addedCoins +
             PlayerPrefs.GetInt("MoneyInLevel:" + currentLevelNum, 0);
