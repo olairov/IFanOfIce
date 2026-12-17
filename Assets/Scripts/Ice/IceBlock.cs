@@ -140,7 +140,7 @@ public class IceBlock : MonoBehaviour
     public void StartedCooling()
     {
         coolingSources++;
-        Debug.Log(coolingSources);
+        
         if (coolingParticles) coolingParticles.EnableParticles();
         if (meltParticles) meltParticles.DisableParticles();
     }
